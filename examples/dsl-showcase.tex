@@ -2,9 +2,9 @@
 \usepackage[margin=1.8cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage{bpmnx-dsl}
+\usepackage{bpmnx}
 
-\title{\texttt{bpmnx-dsl}: Mermaid-Inspired Surface Syntax for \texttt{bpmnx}}
+\title{\texttt{bpmnx}: Mermaid-Inspired Surface Syntax (\texttt{bpmndiagram})}
 \author{Geraldo Xex\'eo}
 \date{December 2026}
 
@@ -87,5 +87,20 @@
   \flow[pos=0.5, right]{t1 ~>|Confirmation| cust.south -| t1}
 \end{bpmndiagram}
 \end{minipage}
+
+\section*{4. Mixing Surface DSL and Core TikZ Notation (\texttt{tikzpicture[bpmn dsl]})}
+
+\begin{center}
+\begin{tikzpicture}[bpmn dsl, node distance=1.1cm]
+  \bpmnset{colors=true}
+  \start{s}{Start}
+  \node[bpmn user task, right=of s] (t1) {Raw TikZ task};
+  \servicetask[right=of t1]{t2}{DSL service task}
+  \finish{e}{End}
+
+  \draw[bpmn sequence flow] (s) -- (t1);
+  \flow{t1 ->|Mixed!| t2 -> e}
+\end{tikzpicture}
+\end{center}
 
 \end{document}

@@ -1,19 +1,19 @@
-# `bpmnx-dsl`: High-Level Surface Syntax Proposal
+# `bpmnx` Surface Syntax Proposal (`bpmndiagram`)
 
 ## Architecture (Language-Engineering Framing)
 
-In compiler and Model-Driven Engineering (MDE) terms, `bpmnx` now separates three clean layers:
+In compiler and Model-Driven Engineering (MDE) terms, `bpmnx` separates three clean layers inside a **single package** (`bpmnx.sty`) and **single literate manual** (`bpmnx.dtx`):
 
 | Layer | Role | Implementation |
 | --- | --- | --- |
 | **Abstract Syntax** | OMG BPMN 2.0.2 metamodel concepts (Events, Activities, Gateways, Flows, Pools/Lanes, Artifacts) | Conceptual model |
-| **Core TikZ API (Target Notation)** | Low-level, explicit TikZ styles (`\node[bpmn user task]`, `\draw[bpmn sequence flow]`, `\bpmnpool`) | `bpmnx.sty` + `tikzlibrarybpmnx.code.tex` *(completely untouched)* |
-| **Surface Concrete Syntax (High-Level DSL)** | Human-oriented, Mermaid-inspired notation inside `\begin{bpmndiagram}` that **desugars** directly to the Core TikZ API | `bpmnx-dsl.sty` *(pure additive layer)* |
+| **Core TikZ API (Target Notation)** | Low-level, explicit TikZ styles (`\node[bpmn user task]`, `\draw[bpmn sequence flow]`, `\bpmnpool`) | `tikzlibrarybpmnx.code.tex` *(completely untouched)* |
+| **Surface Concrete Syntax (High-Level DSL)** | Human-oriented, Mermaid-inspired notation inside `\begin{bpmndiagram}` (or `\begin{tikzpicture}[bpmn dsl]`) that **desugars** directly to the Core TikZ API | `bpmnx.sty` (generated from `bpmnx.dtx`) |
 
-Because `bpmnx-dsl.sty` is a pure translation (desugaring) layer:
-- Existing `bpmnx` files and styles are **never modified**.
-- Raw TikZ `\node` and `\draw` commands still work seamlessly inside `bpmndiagram` as an escape hatch.
-- Pure TeX / `expl3` + `pgfkeys` — works in **pdfLaTeX, XeLaTeX, and LuaLaTeX** with zero extra packages.
+Because the surface DSL is a pure translation (desugaring) layer:
+- Existing TikZ styles and commands in `tikzlibrarybpmnx.code.tex` and `bpmnx.sty` are **completely preserved**.
+- You can freely **mix both notations** inside the same diagram (`\begin{bpmndiagram}` or `\begin{tikzpicture}[bpmn dsl]`).
+- Pure TeX / `expl3` + `pgfkeys` — works in **pdfLaTeX, XeLaTeX, and LuaLaTeX** with `\usepackage{bpmnx}` and zero extra packages.
 
 ---
 
@@ -39,7 +39,7 @@ Because `bpmnx-dsl.sty` is a pure translation (desugaring) layer:
 \end{tikzpicture}
 ```
 
-### High-Level Surface DSL (`bpmnx-dsl`)
+### High-Level Surface DSL (`\usepackage{bpmnx}`)
 ```latex
 \begin{bpmndiagram}[LR, colors, fit]
   \start[message]{s}{Order\\received}

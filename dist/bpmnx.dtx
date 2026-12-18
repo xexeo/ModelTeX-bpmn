@@ -612,6 +612,103 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % by default \cs{linewidth}, only when it is wider; narrower material keeps its natural
 % size. All examples of this manual are typeset with it.
 %
+% \section{Surface syntax (\texttt{bpmndiagram})}\label{sec:dsl}
+%
+% In language-engineering terms, \textsf{bpmnx} separates three layers:
+% the \emph{abstract syntax} (the OMG BPMN~2.0.2 metamodel),
+% the \emph{core \TikZ\ API} (\verb|\node[bpmn ...]|, \verb|\draw[bpmn ...]|, \cs{bpmnpool}),
+% and a \emph{surface concrete syntax} provided by the \texttt{bpmndiagram} environment.
+% Every command inside \texttt{bpmndiagram} desugars directly into standard core \TikZ\
+% calls without altering the underlying styles; raw \TikZ\ commands remain available inside
+% the same environment whenever finer control is needed. All surface commands are locally
+% scoped to \texttt{bpmndiagram} and never pollute the surrounding document namespace.
+%
+% \DescribeEnv{bpmndiagram}
+% \verb|\begin{bpmndiagram}[<options>] ... \end{bpmndiagram}| opens a \texttt{tikzpicture}
+% with automatic relative placement (\emph{auto-chaining}) inspired by Mermaid flowcharts.
+% Accepted options: direction (\texttt{LR} default, \texttt{TD}/\texttt{TB}, \texttt{RL},
+% \texttt{BT}), \texttt{gap=\meta{length}} (sets \texttt{node distance}, default 1.1\,cm),
+% \texttt{colors}/\texttt{nocolors}, \texttt{fit} (or \texttt{fit=\meta{width}} to wrap the
+% picture in \cs{bpmnfit}), \texttt{check crossings}, and any \cs{bpmnset} or \TikZ\ key.
+% Each node without an explicit placement option (\texttt{at}, \texttt{right}, \texttt{left},
+% \texttt{above}, \texttt{below}, \texttt{above right}, \texttt{below right}, \texttt{cell},
+% \texttt{lane}, \texttt{on}) is placed automatically after the previous node along the
+% diagram direction. Explicit placement repositions and advances the cursor;
+% \cs{cursor}\marg{id} (alias \cs{from}\marg{id}) moves the cursor to any existing node.
+%
+% \begin{table}[htbp]\centering\small
+% \caption{Surface DSL node commands (scoped inside \texttt{bpmndiagram})}\label{tab:dsl-nodes}
+% \begin{tabular}{@{}lll@{}}
+% \toprule
+% Category & Surface command & Core \TikZ\ style \\
+% \midrule
+% Events & \verb|\start[opts]{id}{caption}| & \texttt{bpmn start event} \\
+% (caption optional) & \verb|\catch[opts]{id}{caption}| & \texttt{bpmn intermediate catch event} \\
+%  & \verb|\throw[opts]{id}{caption}| & \texttt{bpmn intermediate throw event} \\
+%  & \verb|\boundary[opts]{id}{caption}| & \texttt{bpmn boundary event} (\texttt{on=n at side pos}) \\
+%  & \verb|\endevent[opts]{id}{caption}|, \cs{finish} & \texttt{bpmn end event} \\
+% \midrule
+% Activities & \verb|\task|, \verb|\usertask|, \verb|\servicetask| & \texttt{bpmn task}, \texttt{bpmn user/service task} \\
+%  & \verb|\manualtask|, \verb|\scripttask|, \verb|\ruletask| & \texttt{bpmn manual/script/business rule task} \\
+%  & \verb|\sendtask|, \verb|\receivetask| & \texttt{bpmn send/receive task} \\
+%  & \verb|\subprocess|, \verb|\callactivity|, \verb|\transaction| & \texttt{bpmn subprocess/call activity/transaction} \\
+% \midrule
+% Gateways & \verb|\xor|, \verb|\andgw|, \verb|\orgw| & \texttt{bpmn exclusive/parallel/inclusive gateway} \\
+% (caption optional) & \verb|\complexgw|, \verb|\eventgw| & \texttt{bpmn complex/event-based gateway} \\
+% \midrule
+% Data \& artifacts & \verb|\dataobject|, \verb|\datainput|, \verb|\dataoutput| & \texttt{bpmn data object/input/output} \\
+%  & \verb|\datastore|, \verb|\note[for=id]{n}{text}| & \texttt{bpmn data store}, \texttt{bpmn text annotation} \\
+%  & \verb|\pool{Title}{x,y}{w}{id/Label/h,...}| & \cs{bpmnpool} (nodes accept \texttt{lane=\{id\}\{x\}}) \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% Event triggers (\texttt{message}, \texttt{timer}, \texttt{error}, \texttt{escalation},
+% \texttt{signal}, \texttt{conditional}, \texttt{terminate}, \texttt{non-interrupting}),
+% activity markers (\texttt{loop}, \texttt{mi parallel}, \texttt{mi sequential},
+% \texttt{adhoc}), and caption positions (\texttt{caption above/left/right}) can be passed
+% directly as shorthand keys in \meta{opts}.
+%
+% \DescribeMacro{\flow}
+% \verb|\flow[<options>]{<chain>}| parses Mermaid-style arrow chains of arbitrary length
+% (e.g.\ \verb|\flow{s -> t1 -> g}|) and emits one \verb|\draw[bpmn ...]| per hop.
+% Inline edge labels follow any arrow between vertical bars (\verb|->|Yes\verb||).
+% Convenience shorthands \cs{msgflow} and \cs{assoc} default to message flows and directed
+% associations, respectively. Table~\ref{tab:dsl-arrows} lists all arrow operators.
+%
+% \begin{table}[htbp]\centering\small
+% \caption{Arrow operators in \cs{flow}, \cs{msgflow}, and \cs{assoc}}\label{tab:dsl-arrows}
+% \begin{tabular}{@{}lll@{}}
+% \toprule
+% Operator & Desugars to & BPMN connector \\
+% \midrule
+% \verb|a -> b| & \verb|\draw[bpmn sequence flow] (a) -- (b);| & Sequence flow \\
+% \verb|a |-> b|, \verb|a -|> b| & \verb|...| \texttt{|-} / \texttt{-|} \verb|...| & Orthogonal sequence flow \\
+% \verb|a => b| & \verb|\draw[bpmn default flow] (a) -- (b);| & Default flow (slash tick) \\
+% \verb|a |=> b|, \verb|a -|=> b| & \verb|...| \texttt{|-} / \texttt{-|} \verb|...| & Orthogonal default flow \\
+% \verb|a <>-> b| & \verb|\draw[bpmn conditional flow] (a) -- (b);| & Conditional flow (diamond) \\
+% \verb|a ~> b| or \verb|a -.-> b| & \verb|\draw[bpmn message flow] (a) -- (b);| & Message flow (dashed) \\
+% \verb|a ..> b|, \verb|a .. b| & \texttt{bpmn directed association} / \texttt{association} & Data / text association \\
+% \verb|a ->|text\verb|| b| & \verb|... node[bpmn label, ...] {text}| & Inline edge label \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
+%
+% \begin{center}
+% \begin{bpmndiagram}[LR, colors, fit]
+%   \start[message]{s}{Order\\received}
+%   \usertask{t1}{Verify order}
+%   \xor[caption right]{g}{In stock?}
+%   \servicetask[above right=0.5cm and 1.2cm of g]{t2}{Ship goods}
+%   \endevent{e1}{Shipped}
+%   \sendtask[below right=0.5cm and 1.2cm of g]{t3}{Notify delay}
+%   \endevent[error]{e2}{Backorder}
+%   \flow{s -> t1 -> g}
+%   \flow{g |->|Yes| t2 -> e1}
+%   \flow[pos=0.75, below]{g |=>|No| t3 -> e2}
+% \end{bpmndiagram}
+% \end{center}
+%
 % \section{Automatic checks}\label{sec:checks}
 %
 % \paragraph{Task size.} With \verb|equal task sizes=true| (default), activity text
@@ -879,6 +976,496 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
     \fi
     \fbox{\ttfamily\detokenize{#2}?}}%
   \endgroup}
+%    \end{bpmnxcode}
+% \iffalse
+%</package>
+% \fi
+%
+% \subsection{Surface DSL translation layer}\label{sec:impl-dsl}
+%
+% The \texttt{bpmndiagram} environment and its scoped commands (\cs{start}, \cs{usertask},
+% \cs{xor}, \cs{flow}, etc.) live directly in \texttt{bpmnx.sty} as a pure desugaring layer
+% built on \texttt{pgfkeys} and the \LaTeX3 kernel (\texttt{expl3}). Each node command
+% expands to \verb|\node[bpmn ...]| and each hop of \cs{flow} expands to
+% \verb|\draw[bpmn ...]|, leaving \texttt{tikzlibrarybpmnx.code.tex} untouched.
+% \iffalse
+%<*package>
+% \fi
+%    \begin{bpmnxcode}[style=bpmnxtex]
+%% ---------- Surface DSL (bpmndiagram) ----------
+\newsavebox\bpmnx@dsl@box
+\newif\ifbpmnx@dsl@fit
+\newif\ifbpmnx@dsl@placed
+\newif\ifbpmnx@dsl@haslast
+\newif\ifbpmnx@dsl@usedefaultflow
+\newif\ifbpmnx@dsl@usecondflow
+\newif\ifbpmnx@dsl@usemsgflow
+\newif\ifbpmnx@dsl@useassocflow
+\newif\ifbpmnx@dsl@usedirassocflow
+\newif\ifbpmnx@dsl@customroute
+
+\def\bpmnx@dsl@dir{right}
+\def\bpmnx@dsl@gap{1.1cm}
+\def\bpmnx@dsl@fitwidth{\linewidth}
+\def\bpmnx@dsl@last{}
+\def\bpmnx@dsl@capstyle{bpmn caption}
+\def\bpmnx@dsl@notefor{}
+\def\bpmnx@dsl@tikzopts{}
+\def\bpmnx@dsl@nodeextra{}
+\def\bpmnx@dsl@flowextra{}
+\def\bpmnx@dsl@flowlabel{}
+\def\bpmnx@dsl@flowlabelopts{}
+\def\bpmnx@dsl@routeopts{}
+\def\bpmnx@dsl@tildearrow{~>}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \bpmnx@dsl@appendopt #1 #2
+  {
+    \tl_if_empty:NTF #1
+      { \tl_set:Nn #1 {#2} }
+      { \tl_put_right:Nn #1 { , #2 } }
+  }
+\ExplSyntaxOff
+
+\pgfqkeys{/bpmn/dsl/env}{
+  LR/.code={\def\bpmnx@dsl@dir{right}},
+  RL/.code={\def\bpmnx@dsl@dir{left}},
+  TD/.code={\def\bpmnx@dsl@dir{below}},
+  TB/.code={\def\bpmnx@dsl@dir{below}},
+  BT/.code={\def\bpmnx@dsl@dir{above}},
+  direction/.is choice,
+  direction/LR/.code={\def\bpmnx@dsl@dir{right}},
+  direction/RL/.code={\def\bpmnx@dsl@dir{left}},
+  direction/TD/.code={\def\bpmnx@dsl@dir{below}},
+  direction/TB/.code={\def\bpmnx@dsl@dir{below}},
+  direction/BT/.code={\def\bpmnx@dsl@dir{above}},
+  gap/.store in=\bpmnx@dsl@gap,
+  node distance/.store in=\bpmnx@dsl@gap,
+  colors/.code={\bpmnset{colors=true}},
+  nocolors/.code={\bpmnset{colors=false}},
+  fit/.code={\bpmnx@dsl@fittrue\if\relax\detokenize{#1}\relax\else\def\bpmnx@dsl@fitwidth{#1}\fi},
+  fit/.default={},
+  max width/.code={\bpmnx@dsl@fittrue\def\bpmnx@dsl@fitwidth{#1}},
+  check crossings/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@tikzopts{bpmn check crossings}},
+  grid x/.code={\bpmnset{grid x=#1}},
+  grid y/.code={\bpmnset{grid y=#1}},
+  task width/.code={\bpmnset{task width=#1}},
+  task height/.code={\bpmnset{task height=#1}},
+  font/.code={\bpmnset{font=#1}},
+  .unknown/.code={%
+    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \ifx\pgfkeysnovalue#1%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@tikzopts\expandafter{\bpmnx@dsl@ukey}%
+    \else
+      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@tikzopts\expandafter{\bpmnx@dsl@upair}%
+    \fi
+  },
+}
+
+\pgfqkeys{/bpmn/dsl/node}{
+  at/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{at={#1}}},
+  right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{right=#1}},
+  right/.default={of \bpmnx@dsl@last},
+  left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{left=#1}},
+  left/.default={of \bpmnx@dsl@last},
+  above/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above=#1}},
+  above/.default={of \bpmnx@dsl@last},
+  below/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below=#1}},
+  below/.default={of \bpmnx@dsl@last},
+  above right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above right=#1}},
+  above right/.default={of \bpmnx@dsl@last},
+  below right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below right=#1}},
+  below right/.default={of \bpmnx@dsl@last},
+  above left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above left=#1}},
+  above left/.default={of \bpmnx@dsl@last},
+  below left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below left=#1}},
+  below left/.default={of \bpmnx@dsl@last},
+  cell/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn cell={#1}{#2}}},
+  lane/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn in lane={#1}{#2}}},
+  in lane/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn in lane={#1}{#2}}},
+  on/.code args={#1 at #2 #3}{\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn attach=#1 at #2 #3}},
+  trigger/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=#1}},
+  none/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=none}},
+  message/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=message}},
+  timer/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=timer}},
+  conditional/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=conditional}},
+  signal/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=signal}},
+  multiple/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=multiple}},
+  parallel multiple/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=parallel multiple}},
+  error/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=error}},
+  escalation/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=escalation}},
+  cancel/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=cancel}},
+  compensation/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=compensation}},
+  link/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=link}},
+  terminate/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=terminate}},
+  non-interrupting/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn non-interrupting}},
+  markers/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers={#1}}},
+  loop/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=loop}},
+  mi parallel/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=miparallel}},
+  mi sequential/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=misequential}},
+  adhoc/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=adhoc}},
+  compensation marker/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=compensationmarker}},
+  collection/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn collection}},
+  caption below/.code={\def\bpmnx@dsl@capstyle{bpmn caption}},
+  caption above/.code={\def\bpmnx@dsl@capstyle{bpmn caption above}},
+  caption left/.code={\def\bpmnx@dsl@capstyle{bpmn caption left}},
+  caption right/.code={\def\bpmnx@dsl@capstyle{bpmn caption right}},
+  caption shift/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn caption shift={#1}}},
+  for/.store in=\bpmnx@dsl@notefor,
+  .unknown/.code={%
+    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \ifx\pgfkeysnovalue#1%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@ukey}%
+    \else
+      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@upair}%
+    \fi
+  },
+}
+
+\pgfqkeys{/bpmn/dsl/flow}{
+  default/.code={\bpmnx@dsl@usedefaultflowtrue},
+  cond/.code={\bpmnx@dsl@usecondflowtrue},
+  conditional/.code={\bpmnx@dsl@usecondflowtrue},
+  message/.code={\bpmnx@dsl@usemsgflowtrue},
+  assoc/.code={\bpmnx@dsl@useassocflowtrue},
+  directed assoc/.code={\bpmnx@dsl@usedirassocflowtrue},
+  label/.store in=\bpmnx@dsl@flowlabel,
+  above/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{above=#1}},
+  above/.default={1pt},
+  below/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{below=#1}},
+  below/.default={1pt},
+  left/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{left=#1}},
+  left/.default={1pt},
+  right/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{right=#1}},
+  right/.default={1pt},
+  pos/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{pos=#1}},
+  midway/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{midway}},
+  near start/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{near start}},
+  near end/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{near end}},
+  sloped/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{sloped}},
+  hvh/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn hvh={#1}}},
+  vhv/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn vhv={#1}}},
+  via/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn via={#1}}},
+  bend left/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bend left=#1}},
+  bend left/.default={20},
+  bend right/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bend right=#1}},
+  bend right/.default={20},
+  out/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{out=#1}},
+  in/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{in=#1}},
+  .unknown/.code={%
+    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \ifx\pgfkeysnovalue#1%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@flowextra\expandafter{\bpmnx@dsl@ukey}%
+    \else
+      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
+      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@flowextra\expandafter{\bpmnx@dsl@upair}%
+    \fi
+  },
+}
+
+\ExplSyntaxOn
+\cs_new_protected:Npn \bpmnx_dsl_emit_box:nnnnn #1 #2 #3 #4 #5
+  {
+    \bpmnx@dsl@placedfalse
+    \tl_clear:N \bpmnx@dsl@nodeextra
+    \def\bpmnx@dsl@notefor{}
+    \pgfqkeys{/bpmn/dsl/node}{#2}
+    \ifbpmnx@dsl@placed
+      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+    \else
+      \ifbpmnx@dsl@haslast
+        \tl_set:Nx \l_tmpa_tl { #1 , \bpmnx@dsl@dir = of~\bpmnx@dsl@last , \exp_not:V \bpmnx@dsl@nodeextra }
+      \else
+        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+      \fi
+    \fi
+    \use:x { \exp_not:N \node [ \exp_not:V \l_tmpa_tl ] (#3) { \exp_not:n {#4} } ; }
+    \int_compare:nNnT {#5} = {1}
+      {
+        \tl_set:Nn \bpmnx@dsl@last {#3}
+        \bpmnx@dsl@haslasttrue
+      }
+  }
+
+\cs_new_protected:Npn \bpmnx_dsl_emit_captioned:nnnnn #1 #2 #3 #4 #5
+  {
+    \bpmnx@dsl@placedfalse
+    \tl_clear:N \bpmnx@dsl@nodeextra
+    \def\bpmnx@dsl@capstyle{bpmn~caption}
+    \pgfqkeys{/bpmn/dsl/node}{#2}
+    \tl_if_blank:nF {#4}
+      {
+        \edef\bpmnx@dsl@capopt{\bpmnx@dsl@capstyle={\unexpanded{#4}}}
+        \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@capopt}
+      }
+    \ifbpmnx@dsl@placed
+      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+    \else
+      \ifbpmnx@dsl@haslast
+        \tl_set:Nx \l_tmpa_tl { #1 , \bpmnx@dsl@dir = of~\bpmnx@dsl@last , \exp_not:V \bpmnx@dsl@nodeextra }
+      \else
+        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+      \fi
+    \fi
+    \use:x { \exp_not:N \node [ \exp_not:V \l_tmpa_tl ] (#3) {} ; }
+    \int_compare:nNnT {#5} = {1}
+      {
+        \tl_set:Nn \bpmnx@dsl@last {#3}
+        \bpmnx@dsl@haslasttrue
+      }
+  }
+
+\cs_new_protected:Npn \bpmnx_dsl_opt_caption:nnnn #1 #2 #3 #4
+  {
+    \peek_catcode:NTF \c_group_begin_token
+      { \bpmnx_dsl_opt_caption_yes:nnnnn {#1}{#2}{#3}{#4} }
+      { \bpmnx_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{}{#4} }
+  }
+\cs_new_protected:Npn \bpmnx_dsl_opt_caption_yes:nnnnn #1 #2 #3 #4 #5
+  { \bpmnx_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{#5}{#4} }
+
+\tl_new:N \l__bpmnx_flow_tl
+\tl_new:N \l__bpmnx_src_tl
+\tl_new:N \l__bpmnx_dst_tl
+\tl_new:N \l__bpmnx_style_tl
+\tl_new:N \l__bpmnx_op_tl
+\tl_new:N \l__bpmnx_lbl_tl
+\tl_new:N \l__bpmnx_lblopts_tl
+\tl_new:N \l__bpmnx_default_style_tl
+
+\cs_new_protected:Npn \__bpmnx_arrow_mark:nn #1 #2 {}
+
+\cs_new_protected:Npn \bpmnx_dsl_flow:nnn #1 #2 #3
+  {
+    \bpmnx@dsl@usedefaultflowfalse
+    \bpmnx@dsl@usecondflowfalse
+    \bpmnx@dsl@usemsgflowfalse
+    \bpmnx@dsl@useassocflowfalse
+    \bpmnx@dsl@usedirassocflowfalse
+    \bpmnx@dsl@customroutefalse
+    \tl_clear:N \bpmnx@dsl@flowextra
+    \tl_clear:N \bpmnx@dsl@flowlabel
+    \tl_clear:N \bpmnx@dsl@flowlabelopts
+    \tl_clear:N \bpmnx@dsl@routeopts
+    \tl_set:Nn \l__bpmnx_default_style_tl {#1}
+    \pgfqkeys{/bpmn/dsl/flow}{#2}
+    \ifbpmnx@dsl@usedefaultflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~default~flow} \fi
+    \ifbpmnx@dsl@usecondflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~conditional~flow} \fi
+    \ifbpmnx@dsl@usemsgflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~message~flow} \fi
+    \ifbpmnx@dsl@useassocflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~association} \fi
+    \ifbpmnx@dsl@usedirassocflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~directed~association} \fi
+    \tl_set:Nn \l__bpmnx_flow_tl {#3}
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -|=> } { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {-|} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { |=> }  { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {|-} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -|> }  { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {-|} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { |-> }  { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {|-} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { <>-> } { \__bpmnx_arrow_mark:nn {bpmn~conditional~flow} {--} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -.-> } { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { => }   { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {--} }
+    \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \bpmnx@dsl@tildearrow { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { ..> }  { \__bpmnx_arrow_mark:nn {bpmn~directed~association} {--} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { .. }   { \__bpmnx_arrow_mark:nn {bpmn~association} {--} }
+    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -> }   { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {--} }
+    \exp_after:wN \__bpmnx_parse_first:w \l__bpmnx_flow_tl \__bpmnx_arrow_mark:nn {END}{} \q_stop
+  }
+
+\cs_new_protected:Npn \__bpmnx_parse_first:w #1 \__bpmnx_arrow_mark:nn #2 #3 #4 \q_stop
+  {
+    \tl_set:Nn \l__bpmnx_src_tl {#1}
+    \tl_trim_spaces:N \l__bpmnx_src_tl
+    \str_if_eq:nnF {#2} {END}
+      { \__bpmnx_parse_hop:nnn {#2} {#3} {#4} }
+  }
+
+\cs_new_protected:Npn \__bpmnx_parse_hop:nnn #1 #2 #3
+  {
+    \str_if_eq:nnTF {#1} {USE_DEFAULT}
+      { \tl_set_eq:NN \l__bpmnx_style_tl \l__bpmnx_default_style_tl }
+      { \tl_set:Nn \l__bpmnx_style_tl {#1} }
+    \tl_set:Nn \l__bpmnx_op_tl {#2}
+    \__bpmnx_split_next:w #3 \q_stop
+  }
+
+\cs_new_protected:Npn \__bpmnx_split_next:w #1 \__bpmnx_arrow_mark:nn #2 #3 #4 \q_stop
+  {
+    \tl_set:Nn \l__bpmnx_dst_tl {#1}
+    \tl_trim_spaces:N \l__bpmnx_dst_tl
+    \tl_clear:N \l__bpmnx_lbl_tl
+    \exp_args:NV \__bpmnx_extract_label:n \l__bpmnx_dst_tl
+    \tl_if_empty:NT \l__bpmnx_lbl_tl
+      { \tl_set_eq:NN \l__bpmnx_lbl_tl \bpmnx@dsl@flowlabel }
+    \__bpmnx_emit_hop:
+    \tl_set_eq:NN \l__bpmnx_src_tl \l__bpmnx_dst_tl
+    \str_if_eq:nnF {#2} {END}
+      { \__bpmnx_parse_hop:nnn {#2} {#3} {#4} }
+  }
+
+\cs_new_protected:Npn \__bpmnx_extract_label:n #1
+  {
+    \tl_if_head_eq_charcode:nNT {#1} |
+      { \__bpmnx_grab_pipe:w #1 \q_stop }
+  }
+
+\cs_new_protected:Npn \__bpmnx_grab_pipe:w | #1 | #2 \q_stop
+  {
+    \tl_set:Nn \l__bpmnx_lbl_tl {#1}
+    \tl_set:Nn \l__bpmnx_dst_tl {#2}
+    \tl_trim_spaces:N \l__bpmnx_dst_tl
+  }
+
+\cs_new_protected:Npn \__bpmnx_emit_hop:
+  {
+    \tl_if_empty:NTF \bpmnx@dsl@flowextra
+      { \tl_set_eq:NN \l_tmpa_tl \l__bpmnx_style_tl }
+      { \tl_set:Nx \l_tmpa_tl { \exp_not:V \l__bpmnx_style_tl , \exp_not:V \bpmnx@dsl@flowextra } }
+    \tl_if_empty:NTF \l__bpmnx_lbl_tl
+      { \tl_clear:N \l_tmpb_tl }
+      {
+        \tl_if_empty:NTF \bpmnx@dsl@flowlabelopts
+          {
+            \str_if_eq:VnTF \l__bpmnx_op_tl {|-}
+              { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, pos=0.75, above=1pt} }
+              {
+                \str_if_eq:VnTF \l__bpmnx_op_tl {-|}
+                  { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, pos=0.25, above=1pt} }
+                  { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, midway, above=1pt} }
+              }
+          }
+          { \tl_set:Nx \l__bpmnx_lblopts_tl { bpmn~label , \exp_not:V \bpmnx@dsl@flowlabelopts } }
+        \tl_set:Nx \l_tmpb_tl
+          { node [ \exp_not:V \l__bpmnx_lblopts_tl ] { \exp_not:V \l__bpmnx_lbl_tl } }
+      }
+    \ifbpmnx@dsl@customroute
+      \use:x
+        {
+          \exp_not:N \draw [ \exp_not:V \l_tmpa_tl ]
+            (\exp_not:V \l__bpmnx_src_tl)
+            to [ \exp_not:V \bpmnx@dsl@routeopts ]
+            \exp_not:V \l_tmpb_tl
+            (\exp_not:V \l__bpmnx_dst_tl) ;
+        }
+    \else
+      \use:x
+        {
+          \exp_not:N \draw [ \exp_not:V \l_tmpa_tl ]
+            (\exp_not:V \l__bpmnx_src_tl)
+            \exp_not:V \l__bpmnx_op_tl
+            (\exp_not:V \l__bpmnx_dst_tl)
+            \exp_not:V \l_tmpb_tl ;
+        }
+    \fi
+  }
+
+\cs_new_protected:Npn \bpmnx@dsl@activate
+  {
+    \DeclareDocumentCommand \cursor { m }
+      { \tl_set:Nn \bpmnx@dsl@last {##1} \bpmnx@dsl@haslasttrue }
+    \DeclareDocumentCommand \from { m }
+      { \tl_set:Nn \bpmnx@dsl@last {##1} \bpmnx@dsl@haslasttrue }
+    \DeclareDocumentCommand \start { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~start~event} {##1} {##2} {1} }
+    \DeclareDocumentCommand \catch { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~intermediate~catch~event} {##1} {##2} {1} }
+    \DeclareDocumentCommand \throw { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~intermediate~throw~event} {##1} {##2} {1} }
+    \DeclareDocumentCommand \boundary { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~boundary~event} {##1} {##2} {0} }
+    \DeclareDocumentCommand \endevent { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
+    \DeclareDocumentCommand \finish { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
+    \DeclareDocumentCommand \task { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \usertask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~user~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \servicetask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~service~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \manualtask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~manual~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \scripttask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~script~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \sendtask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~send~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \receivetask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~receive~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \ruletask { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~business~rule~task} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \subprocess { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~subprocess} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \callactivity { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~call~activity} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \transaction { O{} m m }
+      { \bpmnx_dsl_emit_box:nnnnn {bpmn~transaction} {##1} {##2} {##3} {1} }
+    \DeclareDocumentCommand \xor { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~exclusive~gateway} {##1} {##2} {1} }
+    \DeclareDocumentCommand \andgw { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~parallel~gateway} {##1} {##2} {1} }
+    \DeclareDocumentCommand \orgw { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~inclusive~gateway} {##1} {##2} {1} }
+    \DeclareDocumentCommand \complexgw { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~complex~gateway} {##1} {##2} {1} }
+    \DeclareDocumentCommand \eventgw { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~event-based~gateway} {##1} {##2} {1} }
+    \DeclareDocumentCommand \dataobject { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~object} {##1} {##2} {0} }
+    \DeclareDocumentCommand \datainput { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~input} {##1} {##2} {0} }
+    \DeclareDocumentCommand \dataoutput { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~output} {##1} {##2} {0} }
+    \DeclareDocumentCommand \datastore { O{} m }
+      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~store} {##1} {##2} {0} }
+    \DeclareDocumentCommand \note { O{} m m }
+      {
+        \bpmnx_dsl_emit_box:nnnnn {bpmn~text~annotation} {##1} {##2} {##3} {0}
+        \tl_if_empty:NF \bpmnx@dsl@notefor
+          { \draw[bpmn~association] (##2.west) -- (\bpmnx@dsl@notefor); }
+      }
+    \DeclareDocumentCommand \pool { O{} m m m m }
+      { \bpmnpool[##1]{##2}{##3}{##4}{##5} }
+    \DeclareDocumentCommand \flow { O{} m }
+      { \bpmnx_dsl_flow:nnn {bpmn~sequence~flow} {##1} {##2} }
+    \DeclareDocumentCommand \msgflow { O{} m }
+      { \bpmnx_dsl_flow:nnn {bpmn~message~flow} {##1} {##2} }
+    \DeclareDocumentCommand \assoc { O{} m }
+      { \bpmnx_dsl_flow:nnn {bpmn~directed~association} {##1} {##2} }
+  }
+
+\NewDocumentEnvironment{bpmndiagram}{ O{} }
+  {
+    \begingroup
+    \bpmnx@dsl@fitfalse
+    \bpmnx@dsl@haslastfalse
+    \def\bpmnx@dsl@dir{right}
+    \def\bpmnx@dsl@gap{1.1cm}
+    \def\bpmnx@dsl@fitwidth{\linewidth}
+    \tl_clear:N \bpmnx@dsl@tikzopts
+    \tl_clear:N \bpmnx@dsl@last
+    \pgfqkeys{/bpmn/dsl/env}{#1}
+    \ifbpmnx@dsl@fit
+      \begin{lrbox}{\bpmnx@dsl@box}
+    \fi
+    \tl_if_empty:NTF \bpmnx@dsl@tikzopts
+      { \begin{tikzpicture}[node~distance=\bpmnx@dsl@gap] }
+      {
+        \use:x
+          {
+            \exp_not:N \begin{tikzpicture}[node~distance=\exp_not:V \bpmnx@dsl@gap, \exp_not:V \bpmnx@dsl@tikzopts]
+          }
+      }
+    \bpmnx@dsl@activate
+  }
+  {
+    \end{tikzpicture}
+    \ifbpmnx@dsl@fit
+      \end{lrbox}
+      \bpmnfit[\bpmnx@dsl@fitwidth]{\usebox\bpmnx@dsl@box}
+    \fi
+    \endgroup
+  }
+\ExplSyntaxOff
+\tikzset{bpmn dsl/.style={execute at begin picture={\bpmnx@dsl@haslastfalse\bpmnx@dsl@activate}}}
 %    \end{bpmnxcode}
 % \iffalse
 %</package>
