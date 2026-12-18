@@ -324,6 +324,8 @@
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { -.-> } { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { => }   { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {--} }
     \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \bpmnx@dsl@tildearrow { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_set:Nx \l_tmpa_tl { \c_tilde_str > }
+    \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \l_tmpa_tl { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { ..> }  { \__bpmnx_arrow_mark:nn {bpmn~directed~association} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { .. }   { \__bpmnx_arrow_mark:nn {bpmn~association} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { -> }   { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {--} }

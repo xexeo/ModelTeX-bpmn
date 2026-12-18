@@ -676,6 +676,11 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % Convenience shorthands \cs{msgflow} and \cs{assoc} default to message flows and directed
 % associations, respectively. Table~\ref{tab:dsl-arrows} lists all arrow operators.
 %
+% \paragraph{Language independence.}
+% No diagram text is hardcoded: all node captions and edge labels are user-supplied and
+% inherit the document's active language and hyphenation rules (including under
+% \textsf{babel}).
+%
 % \begin{table}[htbp]\centering\small
 % \caption{Arrow operators in \cs{flow}, \cs{msgflow}, and \cs{assoc}}\label{tab:dsl-arrows}
 % \begin{tabular}{@{}lll@{}}
@@ -1265,6 +1270,8 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { -.-> } { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { => }   { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {--} }
     \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \bpmnx@dsl@tildearrow { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_set:Nx \l_tmpa_tl { \c_tilde_str > }
+    \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \l_tmpa_tl { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { ..> }  { \__bpmnx_arrow_mark:nn {bpmn~directed~association} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { .. }   { \__bpmnx_arrow_mark:nn {bpmn~association} {--} }
     \tl_replace_all:Nnn \l__bpmnx_flow_tl { -> }   { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {--} }
