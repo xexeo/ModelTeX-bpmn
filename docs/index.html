@@ -351,39 +351,42 @@
         </p>
 
         <div class="preview-box" aria-label="Sample BPMN 2.0 swimlane diagram">
-          <svg viewBox="0 0 820 220" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+          <svg viewBox="0 0 820 265" width="760" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
             <!-- Pool & lanes -->
-            <rect x="10" y="10" width="800" height="200" fill="#FFFFFF" stroke="#303C40" stroke-width="1.6"/>
-            <rect x="10" y="10" width="32" height="200" fill="#EAF2F3" stroke="#303C40" stroke-width="1.2"/>
-            <text x="26" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#16474D" transform="rotate(-90 26 110)">Order Process</text>
-            <rect x="42" y="10" width="28" height="100" fill="#F5F7F8" stroke="#303C40" stroke-width="1"/>
-            <text x="56" y="60" text-anchor="middle" font-size="10" fill="#303C40" transform="rotate(-90 56 60)">Customer</text>
-            <rect x="42" y="110" width="28" height="100" fill="#F5F7F8" stroke="#303C40" stroke-width="1"/>
-            <text x="56" y="160" text-anchor="middle" font-size="10" fill="#303C40" transform="rotate(-90 56 160)">Store</text>
-            <line x1="70" y1="110" x2="810" y2="110" stroke="#303C40" stroke-width="1"/>
+            <rect x="10" y="10" width="800" height="245" fill="#FFFFFF" stroke="#303C40" stroke-width="1.6"/>
+            <rect x="10" y="10" width="32" height="245" fill="#EAF2F3" stroke="#303C40" stroke-width="1.2"/>
+            <text x="26" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#16474D" transform="rotate(-90 26 132)">Order Process</text>
+            <rect x="42" y="10" width="28" height="96" fill="#F5F7F8" stroke="#303C40" stroke-width="1"/>
+            <text x="56" y="58" text-anchor="middle" font-size="10" fill="#303C40" transform="rotate(-90 56 58)">Customer</text>
+            <rect x="42" y="106" width="28" height="149" fill="#F5F7F8" stroke="#303C40" stroke-width="1"/>
+            <text x="56" y="180" text-anchor="middle" font-size="10" fill="#303C40" transform="rotate(-90 56 180)">Store</text>
+            <line x1="70" y1="106" x2="810" y2="106" stroke="#303C40" stroke-width="1"/>
 
             <!-- Start event -->
-            <circle cx="115" cy="60" r="15" fill="#EAF2F3" stroke="#16474D" stroke-width="1.8"/>
-            <text x="115" y="92" text-anchor="middle" font-size="10" fill="#303C40">Start</text>
+            <circle cx="115" cy="58" r="15" fill="#EAF2F3" stroke="#16474D" stroke-width="1.8"/>
+            <text x="115" y="90" text-anchor="middle" font-size="10" fill="#303C40">Start</text>
 
             <!-- Task 1 -->
-            <rect x="180" y="34" width="120" height="52" rx="7" fill="#EAF2F3" stroke="#16474D" stroke-width="1.6"/>
-            <text x="240" y="57" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">Submit</text>
-            <text x="240" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">order</text>
+            <rect x="180" y="32" width="120" height="52" rx="7" fill="#EAF2F3" stroke="#16474D" stroke-width="1.6"/>
+            <text x="240" y="55" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">Submit</text>
+            <text x="240" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">order</text>
 
             <!-- Task 2 -->
-            <rect x="355" y="134" width="125" height="52" rx="7" fill="#EAF2F3" stroke="#16474D" stroke-width="1.6"/>
-            <text x="417" y="157" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">Process</text>
-            <text x="417" y="172" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">payment</text>
+            <rect x="355" y="131" width="125" height="52" rx="7" fill="#EAF2F3" stroke="#16474D" stroke-width="1.6"/>
+            <text x="417" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">Process</text>
+            <text x="417" y="169" text-anchor="middle" font-size="11" font-weight="600" fill="#16474D">payment</text>
 
-            <!-- Gateway -->
-            <polygon points="560,138 582,160 560,182 538,160" fill="#FBF4E4" stroke="#9A6B16" stroke-width="1.6"/>
-            <path d="M553,153 L567,167 M567,153 L553,167" stroke="#16474D" stroke-width="2.4" stroke-linecap="round"/>
-            <text x="560" y="198" text-anchor="middle" font-size="10" fill="#303C40">Approved?</text>
+            <!-- Gateway (unlabelled; conditions on outgoing flows) -->
+            <polygon points="545,135 567,157 545,179 523,157" fill="#FBF4E4" stroke="#9A6B16" stroke-width="1.6"/>
+            <path d="M538,150 L552,164 M552,150 L538,164" stroke="#16474D" stroke-width="2.4" stroke-linecap="round"/>
 
-            <!-- End event -->
-            <circle cx="715" cy="160" r="15" fill="#FBF0EE" stroke="#8C3B2B" stroke-width="3.6"/>
-            <text x="715" y="192" text-anchor="middle" font-size="10" fill="#303C40">Done</text>
+            <!-- End event 1: Done -->
+            <circle cx="740" cy="157" r="15" fill="#FBF0EE" stroke="#8C3B2B" stroke-width="3.6"/>
+            <text x="740" y="187" text-anchor="middle" font-size="10" fill="#303C40">Done</text>
+
+            <!-- End event 2: Rejected -->
+            <circle cx="740" cy="218" r="15" fill="#FBF0EE" stroke="#8C3B2B" stroke-width="3.6"/>
+            <text x="740" y="248" text-anchor="middle" font-size="10" fill="#303C40">Rejected</text>
 
             <!-- Sequence flows -->
             <defs>
@@ -391,11 +394,13 @@
                 <path d="M0,1 L9,5 L0,9 z" fill="#303C40"/>
               </marker>
             </defs>
-            <line x1="130" y1="60" x2="177" y2="60" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
-            <polyline points="300,60 328,60 328,160 352,160" fill="none" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
-            <line x1="480" y1="160" x2="535" y2="160" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
-            <line x1="582" y1="160" x2="696" y2="160" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
-            <text x="638" y="152" text-anchor="middle" font-size="10" fill="#303C40">yes</text>
+            <line x1="130" y1="58" x2="177" y2="58" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
+            <polyline points="300,58 328,58 328,157 352,157" fill="none" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="480" y1="157" x2="520" y2="157" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
+            <line x1="567" y1="157" x2="721" y2="157" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
+            <text x="644" y="149" text-anchor="middle" font-size="10" fill="#303C40">Approved</text>
+            <polyline points="545,179 545,218 721,218" fill="none" stroke="#303C40" stroke-width="1.4" marker-end="url(#arr)"/>
+            <text x="644" y="210" text-anchor="middle" font-size="10" fill="#303C40">Not approved</text>
           </svg>
         </div>
 
@@ -405,23 +410,22 @@
 \usepackage[colors]{bpmnx}
 
 \begin{document}
-\bpmnfit[\linewidth]{%
-\begin{tikzpicture}
-  \bpmnpool{Order Process}{0,4.8}{15}{
-    cust/Customer/2.4,
-    shop/Store/2.4
+\begin{bpmndiagram}[fit]
+  \pool{Order Process}{0,5.6}{15.5}{
+    cust/Customer/2.2,
+    shop/Store/3.4
   }
-  \node[bpmn start event, bpmn in lane={cust}{2.2}, bpmn caption={Start}] (s) {};
-  \node[bpmn user task, bpmn in lane={cust}{5.2}] (t1) {Submit\\order};
-  \node[bpmn service task, bpmn in lane={shop}{8.8}] (t2) {Process\\payment};
-  \node[bpmn exclusive gateway, bpmn in lane={shop}{11.8}, bpmn caption={Approved?}] (g) {};
-  \node[bpmn end event, bpmn in lane={shop}{14.0}, bpmn caption={Done}] (e) {};
+  \start[lane={cust}{2.2}]{s}{Start}
+  \usertask[lane={cust}{5.2}]{t1}{Submit\\order}
+  \servicetask[lane={shop}{8.5}, yshift=4mm]{t2}{Process\\payment}
+  \xor[right=1.1cm of t2]{g}
+  \endevent[right=2.4cm of g]{e1}{Done}
+  \endevent[below=1.1cm of e1]{e2}{Rejected}
 
-  \draw[bpmn sequence flow] (s) -- (t1);
-  \draw[bpmn sequence flow] (t1) -- (t2);
-  \draw[bpmn sequence flow] (t2) -- (g);
-  \draw[bpmn sequence flow] (g) -- node[bpmn label, above] {yes} (e);
-\end{tikzpicture}}
+  \flow{s -> t1 -|> t2 -> g}
+  \flow{g ->|Approved| e1}
+  \flow[pos=0.75, above]{g |->|Not approved| e2}
+\end{bpmndiagram}
 \end{document}</pre>
         </div>
       </div>
