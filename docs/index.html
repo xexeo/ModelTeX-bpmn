@@ -226,18 +226,23 @@
       font-weight: 600;
       color: var(--ink-dark);
       list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      display: block;
+      position: relative;
+      padding-right: 28px;
+      text-align: left;
+      line-height: 1.45;
     }
     details.faq-item summary::-webkit-details-marker { display: none; }
     details.faq-item summary::after {
       content: "+";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
       font-size: 1.2rem;
       font-weight: 700;
       color: var(--amber);
-      flex-shrink: 0;
+      line-height: 1;
     }
     details.faq-item[open] summary::after { content: "\2212"; }
     details.faq-item .faq-body {
