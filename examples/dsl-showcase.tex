@@ -1,0 +1,91 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{bpmnx-dsl}
+
+\title{\texttt{bpmnx-dsl}: Mermaid-Inspired Surface Syntax for \texttt{bpmnx}}
+\author{Geraldo Xex\'eo}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{1. Order Fulfillment (LR Auto-Chaining, Branching, Inline Labels)}
+
+\begin{center}
+\begin{bpmndiagram}[LR, colors, fit]
+  \start[message]{s}{Order\\received}
+  \usertask{t1}{Verify order}
+  \xor[caption right]{g}{In stock?}
+  \servicetask[above right=0.5cm and 1.2cm of g]{t2}{Ship goods}
+  \endevent{e1}{Shipped}
+  \sendtask[below right=0.5cm and 1.2cm of g]{t3}{Notify delay}
+  \endevent[error]{e2}{Backorder}
+
+  \flow{s -> t1 -> g}
+  \flow{g |->|Yes| t2 -> e1}
+  \flow[pos=0.75, below]{g |=>|No| t3 -> e2}
+\end{bpmndiagram}
+\end{center}
+
+\section*{2. Parallel Split/Join, Boundary Timer, Data Object, and Annotation}
+
+\begin{center}
+\begin{bpmndiagram}[LR, colors, fit]
+  \start{s}
+  \usertask{t1}{Receive claim}
+  \boundary[timer, on=t1 at bottom 0.35, caption right]{b1}{48h}
+  \andgw{p1}
+  \servicetask[above right=0.5cm and 1.0cm of p1]{t2}{Check policy}
+  \ruletask[below right=0.5cm and 1.0cm of p1]{t3}{Score risk}
+  \andgw[below right=0.5cm and 1.0cm of t2]{p2}
+  \usertask[loop]{t4}{Approve payout}
+  \finish{e1}{Paid}
+
+  \sendtask[below=1.2cm of t1]{esc}{Escalate SLA}
+  \finish[escalation]{e2}
+
+  \dataobject[above=0.8cm of t1, caption above]{d1}{Claim form}
+  \note[for=t4, above=0.7cm of t4]{n1}{Requires manager\\sign-off}
+
+  \flow{s -> t1 -> p1}
+  \flow{p1 |-> t2 -|> p2}
+  \flow{p1 |-> t3 -|> p2}
+  \flow{p2 -> t4 -> e1}
+  \flow{b1 -> esc -> e2}
+  \assoc{d1 ..> t1}
+\end{bpmndiagram}
+\end{center}
+
+\section*{3. Top-Down (\texttt{TD}) Pipeline and Pool with Lanes}
+
+\begin{minipage}[t]{0.30\linewidth}
+\centering
+\textbf{Top-Down (\texttt{TD})}\par\medskip
+\begin{bpmndiagram}[TD, colors, gap=0.7cm, fit]
+  \start[timer, caption right]{s}{Daily 02:00}
+  \scripttask{t1}{Extract data}
+  \servicetask{t2}{Transform}
+  \finish{e}{Loaded}
+  \flow{s -> t1 -> t2 -> e}
+\end{bpmndiagram}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.66\linewidth}
+\centering
+\textbf{Pool, Lanes, and Message Flow (\texttt{\textasciitilde>})}\par\medskip
+\begin{bpmndiagram}[colors, fit]
+  \node[bpmn black box pool, minimum width=11.5cm] (cust) at (5.75, 1.3) {Customer};
+  \pool{Order Handling}{0,0}{11.5}{sales/Sales/2.4, ops/Ops/2.4}
+  \start[message, lane={sales}{2.4}]{s}{Order}
+  \usertask[lane={sales}{5.0}]{t1}{Confirm}
+  \servicetask[lane={ops}{5.0}]{t2}{Dispatch}
+  \finish[lane={ops}{8.5}]{e}{Done}
+
+  \flow{s -> t1 -> t2 -> e}
+  \flow[pos=0.5, right]{cust.south -| s ~> s}
+  \flow[pos=0.5, right]{t1 ~>|Confirmation| cust.south -| t1}
+\end{bpmndiagram}
+\end{minipage}
+
+\end{document}
