@@ -1,0 +1,35 @@
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.dvi
+*.fdb_latexmk
+*.fls
+*.glo
+*.gls
+*.hd
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+texput.log
+
+# Generated example fragments & cached .bpmn outputs
+bpmnx-ex-*.tex
+bpmnx-ex-*.bpmn
+bpmnx-doc.sty
+bpmnx.bib
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.bak*
+__pycache__/

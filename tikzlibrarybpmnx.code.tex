@@ -1,0 +1,535 @@
+\usetikzlibrary{arrows.meta,shapes.geometric,calc,positioning,fit,backgrounds,%
+  decorations.markings,intersections}
+\def\bpmnset#1{\pgfqkeys{/bpmn}{#1}}
+\newif\ifbpmn@colors
+\newif\ifbpmn@equal
+\newif\ifbpmn@check
+\newcount\bpmn@nflows
+\pgfqkeys{/bpmn}{
+  line width/.store in=\bpmn@lw,          line width=0.8pt,
+  end line width/.store in=\bpmn@endlw,   end line width=2.4pt,
+  event size/.store in=\bpmn@eventsize,   event size=8mm,
+  gateway size/.store in=\bpmn@gwsize,    gateway size=10mm,
+  task width/.store in=\bpmn@taskw,       task width=2.6cm,
+  task height/.store in=\bpmn@taskh,      task height=1.5cm,
+  task corner/.store in=\bpmn@taskr,      task corner=2mm,
+  type icon size/.store in=\bpmn@typesize, type icon size=3.8mm,
+  marker size/.store in=\bpmn@marksize,   marker size=3mm,
+  font/.store in=\bpmn@font,              font=\small,
+  label font/.store in=\bpmn@labelfont,   label font=\footnotesize,
+  line color/.store in=\bpmn@line,        line color=black,
+  background/.store in=\bpmn@bg,          background=white,
+  glyph color/.store in=\bpmn@glyph,      glyph color=black,
+  task fill/.store in=\bpmn@taskfill,     task draw/.store in=\bpmn@taskdraw,
+  start fill/.store in=\bpmn@startfill,   start draw/.store in=\bpmn@startdraw,
+  intermediate fill/.store in=\bpmn@interfill, intermediate draw/.store in=\bpmn@interdraw,
+  end fill/.store in=\bpmn@endfill,       end draw/.store in=\bpmn@enddraw,
+  gateway fill/.store in=\bpmn@gwfill,    gateway draw/.store in=\bpmn@gwdraw,
+  data fill/.store in=\bpmn@datafill,
+  pool band fill/.store in=\bpmn@bandfill,
+  pool band width/.store in=\bpmn@bandw,  pool band width=8mm,
+  grid x/.store in=\bpmn@gx, grid x=3cm,
+  grid y/.store in=\bpmn@gy, grid y=2cm,
+  choreography band fill/.store in=\bpmn@chorfill,
+  colors/.is choice,
+  colors/true/.code={\bpmn@colorstrue\pgfqkeys{/bpmn}{
+      task fill=blue!7, task draw=blue!45!black,
+      start fill=green!15, start draw=green!45!black,
+      intermediate fill=yellow!25, intermediate draw=orange!75!black,
+      end fill=red!15, end draw=red!65!black,
+      gateway fill=yellow!20, gateway draw=orange!70!black,
+      data fill=white, pool band fill=gray!12, choreography band fill=gray!25}},
+  colors/false/.code={\bpmn@colorsfalse\pgfqkeys{/bpmn}{
+      task fill=\bpmn@bg, task draw=\bpmn@line,
+      start fill=\bpmn@bg, start draw=\bpmn@line,
+      intermediate fill=\bpmn@bg, intermediate draw=\bpmn@line,
+      end fill=\bpmn@bg, end draw=\bpmn@line,
+      gateway fill=\bpmn@bg, gateway draw=\bpmn@line,
+      data fill=\bpmn@bg, pool band fill=\bpmn@bg, choreography band fill=gray!25}},
+  colors/.default=true,
+  equal task sizes/.is if=bpmn@equal, equal task sizes=true,
+  colors=false,
+}
+\tikzset{bpmn after/.style={append after command={\pgfextra{%
+  \let\bpmn@n\tikzlastnode\pgfinterruptpath#1\endpgfinterruptpath}}}}
+\pgfqkeys{/bpmn/icon}{
+  size/.store in=\bpmn@is, size=3.6mm,
+  filled/.store in=\bpmn@ifill, filled=0,
+  line width/.store in=\bpmn@ilw, line width=0.5pt,
+}
+\def\bpmnicon{\pgfutil@ifnextchar[\bpmn@icon{\bpmn@icon[]}}
+\def\bpmn@icon[#1]#2{{%
+  \pgfqkeys{/bpmn/icon}{#1}%
+  \ifnum\bpmn@ifill=1 \def\bpmn@gf{\bpmn@glyph}\def\bpmn@gi{\bpmn@bg}%
+  \else \def\bpmn@gf{\bpmn@bg}\def\bpmn@gi{\bpmn@glyph}\fi
+  \begin{tikzpicture}[baseline=-0.6ex, x=\bpmn@is, y=\bpmn@is, line width=\bpmn@ilw,
+      draw=\bpmn@glyph, line join=round, every path/.append style={solid}]
+    \useasboundingbox (-0.5,-0.5) rectangle (0.5,0.5);
+    \expandafter\ifx\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\relax
+      \pgfutil@packagewarning{bpmnx}{Unknown icon: #2}%
+    \else\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\fi
+  \end{tikzpicture}}}
+\expandafter\def\csname bpmn@alias@business rule\endcsname{businessrule}
+\def\bpmn@pluspath#1#2{(-#1,-#2)--(#1,-#2)--(#1,-#1)--(#2,-#1)--(#2,#1)--(#1,#1)
+  --(#1,#2)--(-#1,#2)--(-#1,#1)--(-#2,#1)--(-#2,-#1)--(-#1,-#1)--cycle}
+\def\bpmn@pentagon#1{(90:#1)--(162:#1)--(234:#1)--(306:#1)--(18:#1)--cycle}
+\def\bpmn@glyph@none{}
+\def\bpmn@glyph@message{%
+  \filldraw[fill=\bpmn@gf] (-0.48,-0.32) rectangle (0.48,0.32);
+  \draw[draw=\bpmn@gi] (-0.48,0.32)--(0,-0.04)--(0.48,0.32);}
+\def\bpmn@glyph@timer{%
+  \filldraw[fill=\bpmn@bg] (0,0) circle (0.47);
+  \foreach \a in {0,30,...,330}{\draw[line width=0.7\pgflinewidth] (\a:0.35)--(\a:0.45);}
+  \draw[line cap=round] (0,0)--(75:0.3) (0,0)--(10:0.22);}
+\def\bpmn@glyph@escalation{%
+  \filldraw[fill=\bpmn@gf] (0,0.46)--(0.3,-0.44)--(0,-0.12)--(-0.3,-0.44)--cycle;}
+\def\bpmn@glyph@conditional{%
+  \filldraw[fill=\bpmn@bg] (-0.32,-0.44) rectangle (0.32,0.44);
+  \foreach \y in {0.26,0.09,-0.09,-0.26}{\draw (-0.2,\y)--(0.2,\y);}}
+\def\bpmn@glyph@link{%
+  \filldraw[fill=\bpmn@gf] (-0.44,-0.14)--(0.06,-0.14)--(0.06,-0.34)--(0.46,0)
+    --(0.06,0.34)--(0.06,0.14)--(-0.44,0.14)--cycle;}
+\def\bpmn@glyph@error{%
+  \filldraw[fill=\bpmn@gf] (-0.42,-0.44)--(-0.17,0.36)--(0.1,-0.02)--(0.42,0.44)
+    --(0.17,-0.34)--(-0.1,0.06)--cycle;}
+\def\bpmn@glyph@cancel{%
+  \filldraw[fill=\bpmn@gf, rotate=45] \bpmn@pluspath{0.1}{0.5};}
+\def\bpmn@glyph@compensation{%
+  \filldraw[fill=\bpmn@gf] (-0.46,0)--(0,0.3)--(0,-0.3)--cycle;
+  \filldraw[fill=\bpmn@gf] (0,0)--(0.46,0.3)--(0.46,-0.3)--cycle;}
+\def\bpmn@glyph@signal{%
+  \filldraw[fill=\bpmn@gf] (90:0.47)--(210:0.47)--(330:0.47)--cycle;}
+\def\bpmn@glyph@multiple{\filldraw[fill=\bpmn@gf] \bpmn@pentagon{0.45};}
+\def\bpmn@glyph@parallelmultiple{\filldraw[fill=\bpmn@bg] \bpmn@pluspath{0.13}{0.46};}
+\def\bpmn@glyph@terminate{\fill[\bpmn@glyph] (0,0) circle (0.5);}
+\def\bpmn@glyph@user{%
+  \filldraw[fill=\bpmn@bg, rounded corners=0.04] (-0.44,-0.48)--(-0.44,-0.2)
+     .. controls (-0.44,0.02) and (-0.24,0.06) .. (-0.12,0.06)--(0.12,0.06)
+     .. controls (0.24,0.06) and (0.44,0.02) .. (0.44,-0.2)--(0.44,-0.48)--cycle;
+  \draw (-0.12,0.06)--(0,-0.12)--(0.12,0.06);
+  \draw (-0.26,-0.48)--(-0.26,-0.28) (0.26,-0.48)--(0.26,-0.28);
+  \filldraw[fill=\bpmn@bg] (0,0.26) circle (0.2);
+  \fill[\bpmn@glyph] (-0.2,0.28) arc[start angle=180,end angle=0,radius=0.2]
+     .. controls (0.12,0.3) and (-0.1,0.38) .. cycle;}
+\def\bpmn@glyph@manual{%
+  \begin{scope}[shift={(-0.5,-0.4)}, x={(0.05,0)}, y={(0,0.05)}, line join=round,
+      line cap=round]
+  % silhouette: palm + four staggered fingers + thumb
+  \filldraw[fill=\bpmn@bg, rounded corners=0.8]
+    (3.4,1) -- (13.6,1) -- (13.6,3.3) -- (15.8,3.3) -- (15.8,5.7) -- (17.4,5.7)
+    -- (17.4,8.1) -- (19.6,8.1) -- (19.6,10.5) -- (10.4,10.5)
+    -- (12.2,13.9) -- (10.2,14.8) -- (7.2,11.6) -- (3.4,11.6) -- cycle;
+  % finger separators
+  \draw (9.6,3.3)--(13.2,3.3) (9.6,5.7)--(15.4,5.7) (9.6,8.1)--(17,8.1);
+  % cuff
+  \filldraw[fill=\bpmn@bg, rounded corners=0.5] (0,0.4) rectangle (3.4,12.2);
+  \end{scope}}
+\def\bpmn@gear#1#2#3{%
+  \begin{scope}[shift={(#1)}]
+  \pgfmathsetmacro\bpmn@gstep{360/#3}%
+  \pgfmathsetmacro\bpmn@gin{0.74*#2}%
+  \filldraw[fill=\bpmn@bg, line join=round]
+    \foreach \k [evaluate=\k as \bpmn@ga using \k*\bpmn@gstep] in {1,...,#3}{%
+      (\bpmn@ga-0.34*\bpmn@gstep:\bpmn@gin)
+      -- (\bpmn@ga-0.2*\bpmn@gstep:#2) -- (\bpmn@ga+0.2*\bpmn@gstep:#2)
+      -- (\bpmn@ga+0.34*\bpmn@gstep:\bpmn@gin)
+      arc[start angle=\bpmn@ga+0.34*\bpmn@gstep, end angle=\bpmn@ga+0.66*\bpmn@gstep,
+          radius=\bpmn@gin]
+    } -- cycle;
+  \filldraw[fill=\bpmn@bg] (0,0) circle (0.3*#2);
+  \end{scope}}
+\def\bpmn@glyph@service{\bpmn@gear{0.16,-0.17}{0.3}{8}\bpmn@gear{-0.12,0.12}{0.36}{8}}
+\def\bpmn@glyph@script{%
+  \filldraw[fill=\bpmn@bg,
+      line join=round] (-0.22,0.46) .. controls (-0.46,0.3) and (-0.04,-0.06) .. (-0.3,-0.46)
+    -- (0.22,-0.46) .. controls (0.46,-0.3) and (0.04,0.06) .. (0.3,0.46) -- cycle;
+  \foreach \y in {0.26,0.1,-0.06,-0.22}{\draw (-0.2+0.1*\y,\y)--(0.16+0.1*\y,\y);}}
+\def\bpmn@glyph@send{\def\bpmn@gf{\bpmn@glyph}\def\bpmn@gi{\bpmn@bg}\bpmn@glyph@message}
+\def\bpmn@glyph@receive{\def\bpmn@gf{\bpmn@bg}\def\bpmn@gi{\bpmn@glyph}\bpmn@glyph@message}
+\def\bpmn@glyph@businessrule{%
+  \filldraw[fill=\bpmn@bg] (-0.48,-0.36) rectangle (0.48,0.36);
+  \fill[\bpmn@glyph!40] (-0.48,0.14) rectangle (0.48,0.36);
+  \draw (-0.48,-0.36) rectangle (0.48,0.36) (-0.48,0.14)--(0.48,0.14)
+        (-0.48,-0.11)--(0.48,-0.11) (-0.2,0.14)--(-0.2,-0.36);}
+\def\bpmn@glyph@loop{%
+  \draw[line cap=round] (235:0.36) arc[start angle=235, end angle=-45, radius=0.36];
+  \fill[\bpmn@glyph] (235:0.36) ++(-0.2,0.06) -- ++(0.24,-0.18) -- ++(0.06,0.3) -- cycle;}
+\def\bpmn@glyph@miparallel{\draw[line width=1.8\pgflinewidth] (-0.25,-0.42)--(-0.25,0.42)
+    (0,-0.42)--(0,0.42) (0.25,-0.42)--(0.25,0.42);}
+\def\bpmn@glyph@misequential{\draw[line width=1.8\pgflinewidth] (-0.42,-0.25)--(0.42,-0.25)
+    (-0.42,0)--(0.42,0) (-0.42,0.25)--(0.42,0.25);}
+\def\bpmn@glyph@adhoc{\draw[line width=1.6\pgflinewidth] (-0.46,0) sin (-0.23,0.17) cos (0,0)
+    sin (0.23,-0.17) cos (0.46,0);}
+\def\bpmn@glyph@subprocess{\draw (-0.46,-0.46) rectangle (0.46,0.46) (-0.28,0)--(0.28,0)
+    (0,-0.28)--(0,0.28);}
+\def\bpmn@glyph@compensationmarker{\def\bpmn@gf{\bpmn@bg}\bpmn@glyph@compensation}
+\def\bpmn@glyph@datainput{\def\bpmn@gf{\bpmn@bg}\bpmn@glyph@link}
+\def\bpmn@glyph@dataoutput{\def\bpmn@gf{\bpmn@glyph}\bpmn@glyph@link}
+\def\bpmn@glyph@collection{\bpmn@glyph@miparallel}
+\def\bpmn@glyph@gwexclusive{\fill[\bpmn@glyph, rotate=45] \bpmn@pluspath{0.085}{0.44};}
+\def\bpmn@glyph@gwparallel{\fill[\bpmn@glyph] \bpmn@pluspath{0.085}{0.46};}
+\def\bpmn@glyph@gwinclusive{\draw[line width=2.4\pgflinewidth] (0,0) circle (0.32);}
+\def\bpmn@glyph@gwcomplex{\draw[line width=2.2\pgflinewidth, line cap=butt]
+  (-0.44,0)--(0.44,0) (0,-0.44)--(0,0.44) (-0.31,-0.31)--(0.31,0.31)
+      (-0.31,0.31)--(0.31,-0.31);}
+\def\bpmn@glyph@gweventbased{\draw (0,0) circle (0.44) (0,0) circle (0.37)
+    \bpmn@pentagon{0.22};}
+\def\bpmn@glyph@gweventbasedstart{\draw (0,0) circle (0.44) \bpmn@pentagon{0.22};}
+\def\bpmn@glyph@gwparallelevent{\draw (0,0) circle (0.44) \bpmn@pluspath{0.07}{0.25};}
+\tikzset{
+  bpmn activity/.style={draw=\bpmn@taskdraw, fill=\bpmn@taskfill, line width=\bpmn@lw,
+    rectangle, rounded corners=\bpmn@taskr, minimum width=\bpmn@taskw,
+        minimum height=\bpmn@taskh,
+    align=center, inner sep=1mm, font=\bpmn@font, execute at begin node={\hyphenpenalty=10000},
+    /utils/exec={\ifbpmn@equal\tikzset{text width=\bpmn@taskw-5mm,
+        bpmn after=\bpmn@checksize}\fi}},
+  bpmn task/.style={bpmn activity},
+  bpmn task type/.style={label={[anchor=north west, inner sep=0pt, xshift=1.3mm,
+      yshift=-1.3mm]north west:{\bpmnicon[size=\bpmn@typesize,
+      line width={0.6*\bpmn@lw}]{#1}}}},
+  bpmn user task/.style={bpmn task, bpmn task type=user},
+  bpmn manual task/.style={bpmn task, bpmn task type=manual},
+  bpmn service task/.style={bpmn task, bpmn task type=service},
+  bpmn script task/.style={bpmn task, bpmn task type=script},
+  bpmn send task/.style={bpmn task, bpmn task type=send},
+  bpmn receive task/.style={bpmn task, bpmn task type=receive},
+  bpmn business rule task/.style={bpmn task, bpmn task type=businessrule},
+  bpmn markers/.code={\bpmn@bottommarkers{#1}},
+  bpmn subprocess/.style={bpmn activity, bpmn markers=subprocess},
+  bpmn call activity/.style={bpmn activity, line width={2.5*\bpmn@lw}},
+  bpmn transaction/.style={bpmn activity, double=\bpmn@taskfill, double distance=1.6pt},
+  bpmn event subprocess/.style={bpmn activity, dotted, bpmn markers=subprocess},
+  bpmn expanded subprocess/.style={draw=\bpmn@taskdraw, line width=\bpmn@lw,
+    rounded corners=\bpmn@taskr, inner sep=4mm},
+  bpmn expanded event subprocess/.style={bpmn expanded subprocess, dotted},
+  bpmn expanded transaction/.style={bpmn expanded subprocess, double, double distance=1.6pt},
+}
+\newif\ifbpmn@mlreg
+\gdef\bpmn@ml{,}
+\def\bpmn@markerorder{loop,miparallel,misequential,compensationmarker,adhoc,subprocess}
+\def\bpmn@bottommarkers#1{%
+  \foreach \bpmn@m in {#1}{\xdef\bpmn@ml{\bpmn@ml\bpmn@m,}}%
+  \ifbpmn@mlreg\else
+    \global\bpmn@mlregtrue
+    \tikzset{execute at end node={\bpmn@markroom},
+      label={[anchor=south, inner sep=0pt, yshift=1mm]south:{\bpmn@typesetmarkers}}}%
+  \fi}
+\def\bpmn@typesetmarkers{%
+  \let\bpmn@sep\relax
+  \foreach \bpmn@m in \bpmn@markerorder{%
+    \edef\bpmn@tmp{\noexpand\pgfutil@in@{,\bpmn@m,}{\bpmn@ml}}\bpmn@tmp
+    \ifpgfutil@in@
+      \bpmn@sep\bpmnicon[size=\bpmn@marksize, line width={0.6*\bpmn@lw}]{\bpmn@m}%
+      \global\let\bpmn@sep\bpmn@marksep
+    \fi}%
+  \global\let\bpmn@sep\relax
+  \gdef\bpmn@ml{,}\global\bpmn@mlregfalse}
+\def\bpmn@marksep{\hspace{0.7mm}}
+\def\bpmn@markroom{%
+  \ifinner
+    \pgfmathsetlengthmacro\bpmn@tmp{\bpmn@marksize+1.2mm}%
+    \rule[-\bpmn@tmp]{0pt}{\bpmn@tmp}%
+  \else
+    \par\nointerlineskip\kern\dimexpr\bpmn@marksize+1.2mm\relax
+  \fi}
+\def\bpmn@checksize{%
+  \pgfpointdiff{\pgfpointanchor{\bpmn@n}{south west}}{\pgfpointanchor{\bpmn@n}{north east}}%
+  \pgfmathsetmacro\bpmn@dw{\pgf@x-\bpmn@taskw-2*\bpmn@lw}%
+  \pgfmathsetmacro\bpmn@dh{\pgf@y-\bpmn@taskh-2*\bpmn@lw}%
+  \pgfmathparse{(\bpmn@dw>0.5||\bpmn@dh>0.5)?1:0}%
+  \ifnum\pgfmathresult=1
+    \pgfutil@packagewarning{bpmnx}{Activity larger than the standard size
+      (\bpmn@taskw\space x \bpmn@taskh): text too long? Shorten the
+      text or adjust 'task width'/'task height'}%
+  \fi}
+\def\bpmn@position{start}
+\tikzset{
+  bpmn event/.style={circle, minimum size=\bpmn@eventsize, inner sep=0pt, line width=\bpmn@lw},
+  bpmn start event/.style={bpmn event, draw=\bpmn@startdraw, fill=\bpmn@startfill,
+    /utils/exec=\def\bpmn@position{start}},
+  bpmn start event non-interrupting/.style={bpmn start event, bpmn non-interrupting,
+    /utils/exec=\def\bpmn@position{startnonint}},
+  bpmn start event interrupting/.style={bpmn start event,
+      /utils/exec=\def\bpmn@position{startint}},
+  bpmn intermediate/.style={bpmn event, draw=\bpmn@interdraw, fill=\bpmn@interfill,
+    double=\bpmn@interfill, double distance=1.1pt, line width={0.6*\bpmn@lw}},
+  bpmn intermediate catch event/.style={bpmn intermediate,
+      /utils/exec=\def\bpmn@position{catch}},
+  bpmn intermediate throw event/.style={bpmn intermediate,
+      /utils/exec=\def\bpmn@position{throw}},
+  bpmn boundary event/.style={bpmn intermediate, /utils/exec=\def\bpmn@position{boundary}},
+  bpmn boundary event non-interrupting/.style={bpmn intermediate, bpmn non-interrupting,
+    /utils/exec=\def\bpmn@position{boundarynonint}},
+  bpmn end event/.style={bpmn event, draw=\bpmn@enddraw, fill=\bpmn@endfill,
+    line width=\bpmn@endlw, minimum size=\bpmn@eventsize-\bpmn@endlw+\bpmn@lw,
+    /utils/exec=\def\bpmn@position{end}},
+  bpmn non-interrupting/.style={dash pattern=on 2.2pt off 1.6pt},
+  bpmn trigger/.code={%
+    \bpmn@checktrigger{#1}%
+    \edef\bpmn@tmp{\noexpand\tikzset{label={[anchor=center, inner sep=0pt]center:{%
+      \noexpand\bpmnicon[size={0.58*\noexpand\bpmn@eventsize}, filled=\bpmn@filled,
+         line width={0.6*\noexpand\bpmn@lw}]{#1}}}}}\bpmn@tmp},
+  % placement of boundary events
+  bpmn attach/.code args={#1 at #2 #3}{\bpmn@attach{#1}{#2}{#3}},
+  bpmn attach/.default={},
+}
+\def\bpmn@attach#1#2#3{%
+  \csname bpmn@side@#2\endcsname{#1}%
+  \tikzset{at={($(\bpmn@sa)!#3!(\bpmn@sb)$)}}}
+\def\bpmn@side@bottom#1{\def\bpmn@sa{#1.south west}\def\bpmn@sb{#1.south east}}
+\def\bpmn@side@top#1{\def\bpmn@sa{#1.north west}\def\bpmn@sb{#1.north east}}
+\def\bpmn@side@left#1{\def\bpmn@sa{#1.south west}\def\bpmn@sb{#1.north west}}
+\def\bpmn@side@right#1{\def\bpmn@sa{#1.south east}\def\bpmn@sb{#1.north east}}
+\def\bpmn@glyphname#1{\expandafter\ifx\csname bpmn@alias@#1\endcsname\relax #1\else\csname
+    bpmn@alias@#1\endcsname\fi}
+\expandafter\def\csname bpmn@alias@parallel multiple\endcsname{parallelmultiple}
+\def\bpmn@pthrow{throw}\def\bpmn@pend{end}
+\def\bpmn@filled{\ifx\bpmn@position\bpmn@pthrow 1\else\ifx\bpmn@position\bpmn@pend 1\else
+    0\fi\fi}
+\def\bpmn@allowed@start{,none,message,timer,conditional,signal,multiple,parallel multiple,}
+\def\bpmn@allowed@startint{,message,timer,escalation,conditional,error,compensation,%
+  signal,multiple,parallel multiple,}
+\def\bpmn@allowed@startnonint{,message,timer,escalation,conditional,signal,multiple,parallel
+    multiple,}
+\def\bpmn@allowed@catch{,message,timer,conditional,link,signal,multiple,parallel multiple,}
+\def\bpmn@allowed@boundary{,message,timer,error,escalation,cancel,compensation,%
+  conditional,signal,multiple,parallel multiple,}
+\def\bpmn@allowed@boundarynonint{,message,timer,escalation,conditional,signal,multiple,parallel
+    multiple,}
+\def\bpmn@allowed@throw{,none,message,escalation,compensation,link,signal,multiple,}
+\def\bpmn@allowed@end{,none,message,error,escalation,cancel,compensation,signal,%
+  terminate,multiple,}
+\def\bpmn@checktrigger#1{%
+  \edef\bpmn@tmp{\noexpand\pgfutil@in@{,#1,}{\csname
+      bpmn@allowed@\bpmn@position\endcsname}}\bpmn@tmp
+  \ifpgfutil@in@\else
+    \pgfutil@packagewarning{bpmnx}{Trigger '#1' is not allowed at position '\bpmn@position'
+        (OMG BPMN 2.0.2)}%
+  \fi}
+\tikzset{
+  bpmn gateway/.style={diamond, aspect=1, minimum size=\bpmn@gwsize, inner sep=0pt,
+    draw=\bpmn@gwdraw, fill=\bpmn@gwfill, line width=\bpmn@lw},
+  bpmn gateway marker/.style={label={[anchor=center,
+      inner sep=0pt]center:{\bpmnicon[size={0.5*\bpmn@gwsize}, filled=1,
+      line width={0.6*\bpmn@lw}]{gw#1}}}},
+  bpmn exclusive gateway/.style={bpmn gateway, bpmn gateway marker=exclusive},
+  bpmn exclusive gateway unmarked/.style={bpmn gateway},
+  bpmn inclusive gateway/.style={bpmn gateway, bpmn gateway marker=inclusive},
+  bpmn parallel gateway/.style={bpmn gateway, bpmn gateway marker=parallel},
+  bpmn complex gateway/.style={bpmn gateway, bpmn gateway marker=complex},
+  bpmn event-based gateway/.style={bpmn gateway, bpmn gateway marker=eventbased},
+  bpmn exclusive event-based gateway/.style={bpmn gateway,
+      bpmn gateway marker=eventbasedstart},
+  bpmn parallel event-based gateway/.style={bpmn gateway, bpmn gateway marker=parallelevent},
+}
+\tikzset{
+  bpmn data object/.style={rectangle, draw=none, minimum width=7mm, minimum height=9.5mm,
+      inner sep=0pt,
+    bpmn after={\bpmn@drawdataobject}},
+  bpmn data input/.style={bpmn data object, label={[anchor=north west, inner sep=0pt,
+      xshift=0.8mm, yshift=-0.8mm]north west:{\bpmnicon[size=2.6mm,
+      line width={0.6*\bpmn@lw}]{datainput}}}},
+  bpmn data output/.style={bpmn data object, label={[anchor=north west, inner sep=0pt,
+      xshift=0.8mm, yshift=-0.8mm]north west:{\bpmnicon[size=2.6mm,
+      line width={0.6*\bpmn@lw}]{dataoutput}}}},
+  bpmn collection/.style={label={[anchor=south, inner sep=0pt,
+      yshift=0.8mm]south:{\bpmnicon[size=2.6mm, line width={0.6*\bpmn@lw}]{collection}}}},
+  bpmn data store/.style={rectangle, draw=none, minimum width=11mm, minimum height=10mm,
+      inner sep=0pt,
+    bpmn after={\bpmn@drawdatastore}},
+}
+\def\bpmn@drawdataobject{%
+  \filldraw[draw=\bpmn@line, fill=\bpmn@datafill, line width=\bpmn@lw, line join=round]
+    (\bpmn@n.south west)--(\bpmn@n.north west)--($(\bpmn@n.north east)+(-2.5mm,0)$)
+    --($(\bpmn@n.north east)+(0,-2.5mm)$)--(\bpmn@n.south east)--cycle;
+  \draw[draw=\bpmn@line, line width=\bpmn@lw, line join=round]
+    ($(\bpmn@n.north east)+(-2.5mm,0)$)--($(\bpmn@n.north
+        east)+(-2.5mm,-2.5mm)$)--($(\bpmn@n.north east)+(0,-2.5mm)$);}
+\def\bpmn@drawdatastore{%
+  \begin{scope}[draw=\bpmn@line, line width=\bpmn@lw]
+  \pgfpointdiff{\pgfpointanchor{\bpmn@n}{south west}}{\pgfpointanchor{\bpmn@n}{north east}}%
+  \pgfmathsetlengthmacro\bpmn@rx{0.5*\pgf@x}\pgfmathsetlengthmacro\bpmn@ry{0.14*\pgf@y}%
+  \filldraw[fill=\bpmn@datafill] ($(\bpmn@n.north west)+(0,-\bpmn@ry)$)
+     -- ($(\bpmn@n.south west)+(0,\bpmn@ry)$) arc[start angle=180,end angle=360,x
+         radius=\bpmn@rx,y radius=\bpmn@ry]
+     -- ($(\bpmn@n.north east)+(0,-\bpmn@ry)$) arc[start angle=0,end angle=180,x
+         radius=\bpmn@rx,y radius=\bpmn@ry] -- cycle;
+  \draw ($(\bpmn@n.north west)+(0,-\bpmn@ry)$) arc[start angle=180,end angle=360,x
+      radius=\bpmn@rx,y radius=\bpmn@ry];
+  \draw ($(\bpmn@n.north west)+(0,-{2*\bpmn@ry})$) arc[start angle=180,end angle=360,x
+      radius=\bpmn@rx,y radius=\bpmn@ry];
+  \draw ($(\bpmn@n.north west)+(0,-{3*\bpmn@ry})$) arc[start angle=180,end angle=360,x
+      radius=\bpmn@rx,y radius=\bpmn@ry];
+  \end{scope}}
+\tikzset{
+  bpmn text annotation/.style={rectangle, draw=none, align=left, inner sep=1.5mm,
+      font=\bpmn@labelfont,
+    bpmn after={\draw[draw=\bpmn@line, line width=\bpmn@lw]
+      ($(\bpmn@n.north west)+(3mm,0)$)--(\bpmn@n.north west)--(\bpmn@n.south
+          west)--+(3mm,0);}},
+  bpmn group/.style={draw=\bpmn@line, line width=\bpmn@lw, rounded corners=\bpmn@taskr,
+    dash pattern=on 6pt off 2pt on 1pt off 2pt, inner sep=3mm},
+}
+\tikzset{
+  bpmn flow base/.style={draw=\bpmn@line, line width=\bpmn@lw, rounded corners=1.5mm,
+    /utils/exec={\ifbpmn@check\global\advance\bpmn@nflows by 1
+      \tikzset{name path global/.expanded=bpmnflow\the\bpmn@nflows}\fi}},
+  % routes with intermediate points (use with to[...])
+  bpmn hvh/.style={to path={(\tikztostart) -- (\tikztostart -| #1) -- (\tikztotarget -| #1) --
+      (\tikztotarget) \tikztonodes}},
+  bpmn vhv/.style={to path={(\tikztostart) -- (\tikztostart |- #1) -- (\tikztotarget |- #1) --
+      (\tikztotarget) \tikztonodes}},
+  bpmn via/.code={\def\bpmn@vp{}\bpmn@parsevia#1;\bpmn@stop;%
+    \expandafter\bpmn@setvia\expandafter{\bpmn@vp}},
+  bpmn check crossings/.style={execute at begin picture={\global\bpmn@nflows=0
+      \global\bpmn@checktrue},
+    execute at end picture={\bpmn@docheck\global\bpmn@checkfalse}},
+  bpmn sequence flow/.style={bpmn flow base, -{Triangle[length=2.4mm,width=1.8mm]}},
+  bpmn conditional flow/.style={bpmn flow base,
+      {Diamond[open,length=3.2mm,width=2.2mm,fill=\bpmn@bg]}-%
+      {Triangle[length=2.4mm,width=1.8mm]}},
+  bpmn default flow/.style={bpmn sequence flow, postaction={decorate, decoration={markings,
+    mark=at position 3.5mm with {\draw[line width=\bpmn@lw]
+        (-0.9mm,-1.4mm)--(0.9mm,1.4mm);}}}},
+  bpmn message flow/.style={bpmn flow base, dash pattern=on 4pt off 2pt,
+    {Circle[open,length=1.8mm,fill=\bpmn@bg]}-%
+    {Triangle[open,length=2.4mm,width=1.8mm,fill=\bpmn@bg]}},
+  bpmn association/.style={bpmn flow base, dotted, line cap=round},
+  bpmn directed association/.style={bpmn association,
+      -{Straight Barb[length=1.6mm,width=2.4mm]}},
+  bpmn bidirectional association/.style={bpmn association,
+      {Straight Barb[length=1.6mm,width=2.4mm]}-{Straight Barb[length=1.6mm,width=2.4mm]}},
+  bpmn data association/.style={bpmn directed association},
+  bpmn conversation link/.style={draw=\bpmn@line, line width={0.5*\bpmn@lw}, double=\bpmn@bg,
+      double distance=1.4pt},
+  bpmn label/.style={font=\bpmn@labelfont, inner sep=1.5pt, align=center},
+  % element labels
+  bpmn caption/.style={label={[bpmn label, align=center, anchor=north,
+      bpmn caption apply]south:#1}},
+  bpmn caption above/.style={label={[bpmn label, align=center, anchor=south,
+      bpmn caption apply]north:#1}},
+  bpmn caption left/.style={label={[bpmn label, align=center, anchor=east,
+      bpmn caption apply]west:#1}},
+  bpmn caption right/.style={label={[bpmn label, align=center, anchor=west,
+      bpmn caption apply]east:#1}},
+  % shift of the element label (before or after 'bpmn caption')
+  bpmn caption shift/.code={\gdef\bpmn@capshift{#1}},
+  % node coordinates ignore 'shift', so the label is moved on the canvas
+  bpmn caption apply/.code={\edef\bpmn@tmp{\noexpand\tikzset{transform canvas={shift={\bpmn@capshift}}}}%
+    \bpmn@tmp\gdef\bpmn@capshift{(0,0)}},
+  bpmn title/.style={label={[anchor=north, inner sep=1.5mm, font=\bpmn@font,
+      align=center]north:#1}},
+  % grid placement
+  bpmn cell/.style 2 args={at={(#1*\bpmn@gx,-#2*\bpmn@gy)}},
+}
+\gdef\bpmn@capshift{(0,0)}
+\def\bpmn@stopmark{\bpmn@stop}
+\def\bpmn@parsevia#1;{\def\bpmn@arg{#1}\ifx\bpmn@arg\bpmn@stopmark\else
+  \expandafter\def\expandafter\bpmn@vp\expandafter{\bpmn@vp -- #1}%
+  \expandafter\bpmn@parsevia\fi}
+\def\bpmn@setvia#1{\tikzset{to path={(\tikztostart) #1 -- (\tikztotarget) \tikztonodes}}}
+\def\bpmn@docheck{%
+  \ifnum\bpmn@nflows>1
+  \foreach \bpmn@i in {1,...,\the\bpmn@nflows}{%
+    \foreach \bpmn@j in {1,...,\the\bpmn@nflows}{%
+      \ifnum\bpmn@j>\bpmn@i
+        \edef\bpmn@tmp{\noexpand\path[name intersections={of=bpmnflow\bpmn@i\space and
+            bpmnflow\bpmn@j, total=\noexpand\bpmn@t}]
+          \noexpand\pgfextra{\noexpand\xdef\noexpand\bpmn@tot{\noexpand\bpmn@t}};}\bpmn@tmp
+        \ifnum\bpmn@tot>0
+          \pgfutil@packagewarning{bpmnx}{Flows \bpmn@i\space and \bpmn@j\space
+            (drawing order) cross or touch at \bpmn@tot\space point(s)}%
+        \fi
+      \fi}}%
+  \fi}
+\newcommand\bpmnpool[5][]{%
+  \begin{scope}[#1]
+  \pgfmathsetmacro\bpmn@x{\bpmn@firstof#3\@nil}\pgfmathsetmacro\bpmn@y{\bpmn@secondof#3\@nil}%
+  \pgfmathsetmacro\bpmn@w{#4}%
+  \gdef\bpmn@ycur{\bpmn@y}\gdef\bpmn@nl{0}%
+  \foreach \bpmn@id/\bpmn@lab/\bpmn@h in {#5}{\xdef\bpmn@nl{\the\numexpr\bpmn@nl+1\relax}}%
+  % total height
+  \gdef\bpmn@htot{0}\foreach \bpmn@id/\bpmn@lab/\bpmn@h in
+      {#5}{\pgfmathsetmacro\bpmn@t{\bpmn@htot+\bpmn@h}\xdef\bpmn@htot{\bpmn@t}}%
+  \pgfmathsetmacro\bpmn@ybot{\bpmn@y-\bpmn@htot}%
+  \coordinate (bpmn pool sw) at (\bpmn@x,\bpmn@ybot);
+  \coordinate (bpmn pool ne) at (\bpmn@x+\bpmn@w,\bpmn@y);
+  \filldraw[draw=\bpmn@line, fill=\bpmn@bandfill, line width=\bpmn@lw]
+    (bpmn pool sw) rectangle ($(\bpmn@x,\bpmn@y)+(\bpmn@bandw,0)$);
+  \draw[draw=\bpmn@line, line width={1.2*\bpmn@lw}] (bpmn pool sw) rectangle (bpmn pool ne);
+  \node[bpmn band label,
+      text width={\bpmn@htot cm-2mm}] at ($(bpmn pool
+      sw)!0.5!(\bpmn@x,\bpmn@y)+({0.5*\bpmn@bandw},0)$) {#2};
+  \ifnum\bpmn@nl>1 \def\bpmn@lanes{1}\else\def\bpmn@lanes{0}\fi
+  \foreach \bpmn@id/\bpmn@lab/\bpmn@h [count=\bpmn@k] in {#5}{%
+    \pgfmathsetmacro\bpmn@yb{\bpmn@ycur-\bpmn@h}%
+    \pgfmathsetmacro\bpmn@yc{\bpmn@ycur-\bpmn@h/2}%
+    \coordinate (\bpmn@id) at (0,\bpmn@yc);
+    \coordinate (\bpmn@id-top) at (0,\bpmn@ycur);
+    \coordinate (\bpmn@id-bottom) at (0,\bpmn@yb);
+    \ifnum\bpmn@lanes=1
+      \filldraw[draw=\bpmn@line, fill=\bpmn@bandfill, line width=\bpmn@lw]
+        ($(\bpmn@x,\bpmn@yb)+(\bpmn@bandw,0)$) rectangle
+            ($(\bpmn@x,\bpmn@ycur)+({2*\bpmn@bandw},0)$);
+      \node[bpmn band label, font=\bpmn@labelfont,
+          text width={\bpmn@h cm-2mm}] at ($(\bpmn@x,\bpmn@yc)+({1.5*\bpmn@bandw},0)$)
+          {\bpmn@lab};
+      \ifnum\bpmn@k>1 \draw[draw=\bpmn@line,
+          line width=\bpmn@lw] ($(\bpmn@x,\bpmn@ycur)+(\bpmn@bandw,0)$) --
+          (\bpmn@x+\bpmn@w,\bpmn@ycur);\fi
+    \fi
+    \xdef\bpmn@ycur{\bpmn@yb}}%
+  \end{scope}}
+\newcommand\bpmnpoolbox[4][]{%
+  \begin{scope}[#1]
+  \path #2 coordinate (bpmn@psw) #3 coordinate (bpmn@pne);
+  \filldraw[draw=\bpmn@line, fill=\bpmn@bandfill, line width=\bpmn@lw]
+    (bpmn@psw) rectangle ($(bpmn@psw|-bpmn@pne)+(\bpmn@bandw,0)$);
+  \draw[draw=\bpmn@line, line width={1.2*\bpmn@lw}] (bpmn@psw) rectangle (bpmn@pne);
+  \bpmn@bandheight{bpmn@psw}{bpmn@pne}%
+  \node[bpmn band label, text width=\bpmn@bh] at
+    ($(bpmn@psw)!0.5!(bpmn@psw|-bpmn@pne)+({0.5*\bpmn@bandw},0)$) {#4};
+  \end{scope}}
+\newcommand\bpmnlanebox[4][]{%
+  \begin{scope}[#1]
+  \path #2 coordinate (bpmn@lsw) #3 coordinate (bpmn@lne);
+  \filldraw[draw=\bpmn@line, fill=\bpmn@bandfill, line width=\bpmn@lw]
+    (bpmn@lsw) rectangle ($(bpmn@lsw|-bpmn@lne)+(\bpmn@bandw,0)$);
+  \draw[draw=\bpmn@line, line width=\bpmn@lw] (bpmn@lsw) rectangle (bpmn@lne);
+  \bpmn@bandheight{bpmn@lsw}{bpmn@lne}%
+  \node[bpmn band label, font=\bpmn@labelfont, text width=\bpmn@bh] at
+    ($(bpmn@lsw)!0.5!(bpmn@lsw|-bpmn@lne)+({0.5*\bpmn@bandw},0)$) {#4};
+  \end{scope}}
+\def\bpmn@bandheight#1#2{%
+  \pgfpointdiff{\pgfpointanchor{#1}{center}}{\pgfpointanchor{#2}{center}}%
+  \pgfmathsetlengthmacro\bpmn@bh{abs(\pgf@y)-2mm}}
+\def\bpmn@firstof#1,#2\@nil{#1}
+\def\bpmn@secondof#1,#2\@nil{#2}
+\tikzset{
+  % pool and lane label: rotated, centred, broken at the band height
+  bpmn band label/.style={rotate=90, font=\bpmn@font, align=center, inner sep=1pt},
+  bpmn in lane/.style 2 args={at={($(#1)+(#2,0)$)}},
+  bpmn black box pool/.style={rectangle, draw=\bpmn@line, line width={1.2*\bpmn@lw},
+      fill=\bpmn@bg,
+    minimum height=1cm, font=\bpmn@font},
+}
+\tikzset{
+  bpmn choreography task/.style 2 args={rectangle, rounded corners=\bpmn@taskr,
+      draw=\bpmn@line,
+    line width=\bpmn@lw, fill=\bpmn@bg, minimum width=\bpmn@taskw, minimum height=2.2cm,
+    text width=\bpmn@taskw-4mm, align=center, font=\bpmn@font,
+    path picture={\fill[\bpmn@chorfill] ($(path picture bounding box.south west)$) rectangle
+       ($(path picture bounding box.south east)+(0,5mm)$);
+       \draw[draw=\bpmn@line, line width=\bpmn@lw]
+         ($(path picture bounding box.north west)+(0,-5mm)$)--($(path picture bounding
+             box.north east)+(0,-5mm)$)
+         ($(path picture bounding box.south west)+(0,5mm)$)--($(path picture bounding box.south
+             east)+(0,5mm)$);
+       \node[font=\bpmn@labelfont] at ($(path picture bounding box.north)+(0,-2.5mm)$) {#1};
+       \node[font=\bpmn@labelfont] at ($(path picture bounding box.south)+(0,2.5mm)$) {#2};}},
+  bpmn conversation/.style={regular polygon, regular polygon sides=6, shape border rotate=30,
+    minimum size=1.1cm, inner sep=0pt, draw=\bpmn@line, line width=\bpmn@lw, fill=\bpmn@bg},
+  bpmn sub-conversation/.style={bpmn conversation, label={[anchor=south, inner sep=0pt,
+      yshift=1mm]south:{\bpmnicon[size=2.4mm, line width={0.6*\bpmn@lw}]{subprocess}}}},
+  bpmn call conversation/.style={bpmn conversation, line width={2.5*\bpmn@lw}},
+}

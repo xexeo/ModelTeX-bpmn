@@ -1,0 +1,11 @@
+% Compila a referência rápida no Overleaf (Menu > Main document: referencia-rapida.tex).
+% Extrai do bpmnx.dtx só o que a folha precisa e depois a compõe.
+\begingroup
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\generate{\file{bpmnx.sty}{\from{bpmnx.dtx}{package}}
+          \file{tikzlibrarybpmnx.code.tex}{\from{bpmnx.dtx}{library}}
+          \file{bpmnx-quickref.tex}{\from{bpmnx.dtx}{quickref}}}
+\endgroup
+\input{bpmnx-quickref.tex}

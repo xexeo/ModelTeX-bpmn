@@ -1,0 +1,54 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{bpmnx}[2026/12/11 v1.0 BPMN 2.0 diagrams with TikZ]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\newif\ifbpmnx@colors
+\DeclareOption{colors}{\bpmnx@colorstrue}
+\DeclareOption{nocolors}{\bpmnx@colorsfalse}
+\ProcessOptions\relax
+\usetikzlibrary{bpmnx}
+\ifbpmnx@colors\bpmnset{colors=true}\fi
+\newsavebox\bpmnx@fitbox
+\newcommand\bpmnfit[2][\linewidth]{%
+  \sbox\bpmnx@fitbox{#2}%
+  \ifdim\wd\bpmnx@fitbox>#1\relax\resizebox{#1}{!}{\usebox\bpmnx@fitbox}%
+  \else\usebox\bpmnx@fitbox\fi}
+\pgfkeys{/bpmn/include/.cd,
+  scale/.store in=\bpmnx@i@scale,
+  font/.store in=\bpmnx@i@font,
+  colors/.store in=\bpmnx@i@colors, colors/.default=true,
+  diagram/.store in=\bpmnx@i@diagram,
+  width/.store in=\bpmnx@i@width,
+  max width/.store in=\bpmnx@i@maxwidth}
+\newcommand\bpmnxsep{\par\medskip}
+\newcommand\bpmnxpicture[1]{%
+  \ifx\bpmnx@i@width\@empty
+    \ifx\bpmnx@i@maxwidth\@empty #1%
+    \else\bpmnfit[\bpmnx@i@maxwidth]{#1}\fi
+  \else\resizebox{\bpmnx@i@width}{!}{#1}\fi}
+\let\bpmnx@i@width\@empty
+\let\bpmnx@i@maxwidth\@empty
+\newcommand\includebpmn[2][]{%
+  \begingroup
+  \pgfqkeys{/bpmn/include}{scale=0.025, font=footnotesize, colors=false,
+    diagram=all, width=, max width=, #1}%
+  \def\bpmnx@i@all{all}%
+  \ifx\bpmnx@i@diagram\bpmnx@i@all
+    \edef\bpmnx@i@file{#2.tex}%
+  \else
+    \edef\bpmnx@i@file{#2-\bpmnx@i@diagram.tex}%
+  \fi
+  \ifdefined\directlua
+    \directlua{bpmnx_lua = bpmnx_lua or require("bpmnx")
+      bpmnx_lua.cache("\luaescapestring{#2}", "\bpmnx@i@scale",
+        "\luaescapestring{\bpmnx@i@font}", "\bpmnx@i@colors" == "true")}%
+  \fi
+  \IfFileExists{\bpmnx@i@file}{\catcode`\%=14\relax\input{\bpmnx@i@file}}{%
+    \ifdefined\directlua
+      \PackageError{bpmnx}{Could not read #2}{See the bpmnx messages in the log.}%
+    \else
+      \PackageWarning{bpmnx}{Missing \bpmnx@i@file. Compile once with LuaLaTeX
+        or run: texlua bpmnx.lua #2 --cache}%
+    \fi
+    \fbox{\ttfamily\detokenize{#2}?}}%
+  \endgroup}

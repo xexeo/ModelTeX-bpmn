@@ -1,0 +1,129 @@
+\documentclass[a4paper,landscape,10pt]{article}
+\usepackage[T1]{fontenc}
+\ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage[margin=1.1cm]{geometry}
+\usepackage{bpmnx}
+\usepackage{multicol,array,booktabs}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\newcommand\s[2][]{\tikz[baseline=(q.base)]{\bpmnset{task width=2.1cm, task height=0.95cm,
+  font=\scriptsize, event size=6.5mm, gateway size=8mm}\node[#2] (q) {#1};}}
+\newcommand\f[1]{\tikz[baseline=-0.6ex]\draw[#1] (0,0) -- (1.3,0);}
+\newcommand\row[2]{#1 & \texttt{\scriptsize #2}\\}
+\newcommand\head[1]{\multicolumn{2}{@{}l}{\bfseries\color{black!70}#1}\\[1pt]}
+\newcommand\hd[1]{\par\smallskip{\bfseries\color{black!70}#1}\par}
+\begin{document}
+\IfFileExists{images/bpmnx-logo.png}{\raisebox{-0.22\height}{\includegraphics[height=8mm]{images/bpmnx-logo.png}}}{{\Large\bfseries bpmnx}} \hfill {\small Quick reference -- BPMN 2.0 diagrams with Ti\emph{k}Z \quad
+\texttt{\textbackslash usepackage[colors]\{bpmnx\}}}\par\smallskip\hrule\medskip
+\begin{multicols*}{3}\small
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\head{Activities (\texttt{bpmn \dots})}
+\row{\s[Task]{bpmn task}}{task}
+\row{\s[User]{bpmn user task}}{user task}
+\row{\s[Manual]{bpmn manual task}}{manual task}
+\row{\s[Service]{bpmn service task}}{service task}
+\row{\s[Script]{bpmn script task}}{script task}
+\row{\s[Send]{bpmn send task}}{send task}
+\row{\s[Receive]{bpmn receive task}}{receive task}
+\row{\s[Rule]{bpmn business rule task}}{business rule task}
+\row{\s[Sub]{bpmn subprocess}}{subprocess}
+\row{\s[Call]{bpmn call activity}}{call activity}
+\row{\s[Transaction]{bpmn transaction}}{transaction}
+\row{\s[Event]{bpmn event subprocess}}{event subprocess}
+\row{\s[Markers]{bpmn task, bpmn markers={loop,compensationmarker}}}{markers=\{loop, miparallel, misequential, compensationmarker, adhoc, subprocess\}}
+\end{tabular}
+
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\head{Events: position + \texttt{bpmn trigger=\dots}}
+\row{\s{bpmn start event, bpmn trigger=message}}{start event}
+\row{\s{bpmn start event non-interrupting, bpmn trigger=timer}}{start event non-interrupting}
+\row{\s{bpmn intermediate catch event, bpmn trigger=signal}}{intermediate catch event}
+\row{\s{bpmn intermediate throw event, bpmn trigger=signal}}{intermediate throw event}
+\row{\s{bpmn boundary event, bpmn trigger=error}}{boundary event}
+\row{\s{bpmn boundary event non-interrupting, bpmn trigger=escalation}}{boundary event non-interrupting}
+\row{\s{bpmn end event, bpmn trigger=terminate}}{end event}
+\end{tabular}
+
+{\scriptsize Triggers: none, message, timer, conditional, link, signal, error,
+escalation, compensation, cancel, multiple, parallel multiple, terminate.
+Boundary event: \texttt{bpmn attach=\{node at bottom 0.8\}} (sides: bottom, top,
+left, right; fraction 0--1).}
+
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\head{Gateways}
+\row{\s{bpmn exclusive gateway}}{exclusive gateway}
+\row{\s{bpmn exclusive gateway unmarked}}{exclusive gateway unmarked}
+\row{\s{bpmn inclusive gateway}}{inclusive gateway}
+\row{\s{bpmn parallel gateway}}{parallel gateway}
+\row{\s{bpmn complex gateway}}{complex gateway}
+\row{\s{bpmn event-based gateway}}{event-based gateway}
+\row{\s{bpmn exclusive event-based gateway}}{exclusive event-based gateway}
+\row{\s{bpmn parallel event-based gateway}}{parallel event-based gateway}
+\head{Data and artifacts}
+\row{\s{bpmn data object}}{data object}
+\row{\s{bpmn data input}\ \s{bpmn data output}}{data input, data output}
+\row{\s{bpmn data object, bpmn collection}}{collection}
+\row{\s{bpmn data store}}{data store}
+\row{\s[Note]{bpmn text annotation}}{text annotation}
+\row{\tikz\draw[bpmn group] (0,0) rectangle (1.2,0.6);}{group (with fit)}
+\end{tabular}
+
+\begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
+\head{Connectors}
+\row{\f{bpmn sequence flow}}{sequence flow}
+\row{\f{bpmn conditional flow}}{conditional flow}
+\row{\f{bpmn default flow}}{default flow}
+\row{\f{bpmn message flow}}{message flow}
+\row{\f{bpmn association}}{association}
+\row{\f{bpmn directed association}}{directed / data association}
+\row{\f{bpmn conversation link}}{conversation link}
+\end{tabular}
+
+\hd{Placement}
+{\scriptsize
+\texttt{at (x,y)} -- absolute\\
+\texttt{right=of a} -- relative\\
+\texttt{bpmn cell=\{c\}\{r\}} -- grid (\texttt{grid x}, \texttt{grid y})\\
+\texttt{bpmn in lane=\{id\}\{x\}} -- centre of a lane\\
+\texttt{bpmn attach=\{n at bottom 0.8\}} -- boundary event\\[3pt]}
+\hd{Routes}
+{\scriptsize
+\verb!(a) -| (b)!, \verb!(a) |- (b)!, \verb!(a) -- (x,y) -- (b)!\\
+\verb!(a) to[bpmn hvh={x,0}] (b)!, \verb!to[bpmn vhv={0,y}]!\\
+\verb!(a) to[bpmn via={(x1,y1);(x2,y2)}] (b)!\\[3pt]}
+\hd{Labels}
+{\scriptsize
+\texttt{bpmn caption=\{\dots\}} (below), \texttt{bpmn caption above/left/right}\\
+\texttt{bpmn caption shift=\{(dx,dy)\}} moves the label\\
+\texttt{bpmn title=\{\dots\}} (expanded subprocess)\\
+\verb!node[bpmn label, above, pos=0.3] {yes}! on connectors\\[3pt]}
+\hd{Pools and lanes}
+{\scriptsize
+\verb!\bpmnpool{Name}{x,y}{width}{id/Lane/height, ...}!\\
+names break at the band height; \verb!\\! forces a break\\
+\verb!\bpmnpoolbox{(x1,y1)}{(x2,y2)}{Name}!, \verb!\bpmnlanebox!\\
+\verb!\node[bpmn black box pool] {Customer};!\\[3pt]}
+\hd{Colours}
+{\scriptsize
+\verb!\bpmnset{colors}! / \verb!colors=false!\\
+\texttt{task, start, intermediate, end, gateway} \texttt{fill/draw}\\
+per box: \verb!\node[bpmn task, fill=..., draw=...]!\\[3pt]}
+\hd{Checks}
+{\scriptsize
+\texttt{equal task sizes} (default): warning for large boxes\\
+\verb!\begin{tikzpicture}[bpmn check crossings]!\\
+invalid trigger for the position: warning\\[3pt]}
+\hd{Icons and fitting}
+{\scriptsize \verb!\bpmnicon[size=5mm, filled=1]{message}! \bpmnicon[size=4mm,filled=1]{message}
+\bpmnicon[size=4mm]{manual} \bpmnicon[size=4mm]{service} \bpmnicon[size=4mm]{user}\\
+\verb!\bpmnfit[\linewidth]{...}! scales down only if wider\\[3pt]}
+\hd{Models from other tools}
+{\scriptsize \verb!\includebpmn[max width=\linewidth]{model.bpmn}! (LuaLaTeX)\\
+options: \texttt{scale}, \texttt{font}, \texttt{colors}, \texttt{diagram=N}, \texttt{width}\\
+pdfLaTeX: run \verb!texlua bpmnx.lua model.bpmn --cache! first\\
+\verb!texlua bpmnx.lua model.bpm --standalone! (writes .tex)\\
+reads .bpmn (bpmn.io, Camunda), .bpm (Bizagi) and XPDL 2.2}
+\end{multicols*}
+\end{document}

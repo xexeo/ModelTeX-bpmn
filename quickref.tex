@@ -1,0 +1,13 @@
+%% quickref.tex -- compiles the quick reference on Overleaf
+%% (Menu > Main document: quickref.tex). Extracts from bpmnx.dtx only what the
+%% sheet needs and typesets it. Keep this file in the project next to bpmnx.dtx.
+\begingroup
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\nopreamble\nopostamble
+\generate{\file{bpmnx.sty}{\from{bpmnx.dtx}{package}}
+          \file{tikzlibrarybpmnx.code.tex}{\from{bpmnx.dtx}{library}}
+          \file{bpmnx-quickref.tex}{\from{bpmnx.dtx}{quickref}}}
+\endgroup
+\input{bpmnx-quickref.tex}
