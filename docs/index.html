@@ -211,6 +211,51 @@
     th { background: var(--tint); color: var(--ink-dark); font-weight: 600; }
     tr:last-child td { border-bottom: none; }
 
+    /* FAQ accordion */
+    .faq-list { display: grid; gap: 12px; }
+    details.faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      transition: border-color .15s;
+    }
+    details.faq-item[open] { border-color: var(--ink); }
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--ink-dark);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+    details.faq-item[open] summary::after { content: "\2212"; }
+    details.faq-item .faq-body {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+    details.faq-item .faq-body p + p { margin-top: 8px; }
+    details.faq-item code {
+      background: var(--tint);
+      color: var(--ink-dark);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+    }
+
     /* Footer */
     footer {
       padding: 36px 0;
@@ -241,6 +286,7 @@
         <a href="#features">Features</a>
         <a href="#quickstart">Quick Start</a>
         <a href="#docs">Documentation</a>
+        <a href="#faq">FAQ</a>
         <a href="https://github.com/xexeo/bpmnx" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
@@ -418,6 +464,83 @@
             </tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="faq" class="alt">
+      <div class="container">
+        <h2>Compatibility, Notations &amp; FAQ</h2>
+        <p class="section-sub">
+          Practical answers on notation layers, mixing syntax, <code>babel</code> compatibility, package-clash safety, and TeX engines.
+        </p>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How do the Core TikZ API and the Mermaid-inspired surface syntax relate, and can they be mixed?</summary>
+            <div class="faq-body">
+              <p>
+                In language-engineering terms, <code>bpmnx</code> separates three layers inside a single package and single manual: the <strong>abstract syntax</strong> (OMG BPMN 2.0.2 metamodel), the <strong>core TikZ API</strong> (<code>\node[bpmn ...]</code>, <code>\draw[bpmn ...]</code>, <code>\bpmnpool</code>), and the <strong>surface concrete syntax</strong> (<code>bpmndiagram</code>, included in <code>bpmnx.sty</code>) with human-friendly commands like <code>\start</code>, <code>\usertask</code>, <code>\xor</code>, and chained <code>\flow{a -&gt; b -&gt; c}</code>.
+              </p>
+              <p>
+                Because every surface command desugars 1-to-1 into standard <code>\node[bpmn ...]</code> and <code>\draw[bpmn ...]</code> calls, both notations can be mixed freely inside the same <code>bpmndiagram</code> or inside <code>\begin{tikzpicture}[bpmn dsl]</code>.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>Does <code>bpmnx</code> work with and without <code>babel</code>?</summary>
+            <div class="faq-body">
+              <p>
+                Yes. <code>bpmnx</code> hardcodes no natural-language text inside diagrams—all node captions and edge labels are user-supplied and inherit your document's active language and hyphenation rules. It works out of the box without <code>babel</code> and with <code>babel</code> languages that do not activate <code>&lt;</code>, <code>&gt;</code>, or <code>|</code> (such as <code>english</code>, <code>portuguese</code>, and <code>brazilian</code>). Message-flow arrows (<code>~&gt;</code>) accept both active and inactive tildes.
+              </p>
+              <p>
+                TikZ's <code>babel</code> library (<code>\usetikzlibrary{babel}</code>) is intentionally <strong>not</strong> loaded automatically, because its node-label re-tokenization changes the category code of <code>@</code> and conflicts with internal <code>\bpmn@</code> macros in <code>tikzlibrarybpmnx.code.tex</code>. If you use a <code>babel</code> language with active <code>&lt;</code> or <code>&gt;</code> shorthands (such as <code>spanish</code>), simply disable the conflicting shorthands—for example with <code>\usepackage[spanish,es-noquoting]{babel}</code> or <code>\shorthandoff{&lt;&gt;}</code> around the diagram.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will short DSL commands like <code>\start</code>, <code>\task</code>, <code>\note</code>, or <code>\flow</code> clash with other packages?</summary>
+            <div class="faq-body">
+              <p>
+                No. Globally, the surface layer defines only the <code>bpmndiagram</code> environment and the <code>bpmn dsl</code> TikZ style, while all internal helpers use <code>\bpmnx@dsl@</code> and <code>\bpmnx_dsl_</code> prefixes.
+              </p>
+              <p>
+                Short commands (<code>\start</code>, <code>\task</code>, <code>\note</code>, <code>\flow</code>, etc.) are bound strictly inside the local group of <code>bpmndiagram</code> (or <code>tikzpicture[bpmn dsl]</code>) and are restored automatically when the environment ends—so packages such as <code>beamer</code>, <code>amsmath</code>, or <code>todonotes</code> are unaffected.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which TeX engines are supported?</summary>
+            <div class="faq-body">
+              <p>
+                Drawing diagrams natively (both Core TikZ API and <code>bpmndiagram</code>) works in <strong>pdfLaTeX</strong>, <strong>XeLaTeX</strong>, and <strong>LuaLaTeX</strong> with no external tools or <code>shell-escape</code>.
+              </p>
+              <p>
+                Direct <code>\includebpmn{model.bpmn}</code> / <code>.bpm</code> / <code>.xpdl</code> import runs natively inside <strong>LuaLaTeX</strong> via <code>bpmnx.lua</code>. For pdfLaTeX or XeLaTeX workflows, run <code>texlua bpmnx.lua model.bpmn --cache</code> or <code>python bpmn2tikz.py model.bpmn</code> once to generate the cached TikZ file.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I use <code>bpmnx</code> on Overleaf?</summary>
+            <div class="faq-body">
+              <p>
+                Copy <code>bpmnx.sty</code> and <code>tikzlibrarybpmnx.code.tex</code> (plus <code>bpmnx.lua</code> if you use <code>\includebpmn</code>) from <a href="https://github.com/xexeo/bpmnx/tree/main/dist" target="_blank" rel="noopener"><code>dist/</code></a> into the root of your Overleaf project, then load <code>\usepackage[colors]{bpmnx}</code> in your preamble.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What license does <code>bpmnx</code> use?</summary>
+            <div class="faq-body">
+              <p>
+                <code>bpmnx</code> is distributed under the <a href="https://github.com/xexeo/bpmnx/blob/main/LICENSE" target="_blank" rel="noopener">LaTeX Project Public License (LPPL) 1.3c or later</a>, allowing free use in academic papers, theses, books, presentations, and commercial documents.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   </main>

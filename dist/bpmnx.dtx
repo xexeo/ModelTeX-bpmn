@@ -676,10 +676,32 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % Convenience shorthands \cs{msgflow} and \cs{assoc} default to message flows and directed
 % associations, respectively. Table~\ref{tab:dsl-arrows} lists all arrow operators.
 %
-% \paragraph{Language independence.}
-% No diagram text is hardcoded: all node captions and edge labels are user-supplied and
-% inherit the document's active language and hyphenation rules (including under
-% \textsf{babel}).
+% \paragraph{Mixing notations.}
+% Because every surface command desugars directly to \verb|\node[bpmn ...]| or
+% \verb|\draw[bpmn ...]|, both notations can be mixed freely within the same diagram—either
+% inside \texttt{bpmndiagram} or inside a standard \verb|\begin{tikzpicture}[bpmn dsl]|.
+%
+% \paragraph{Avoiding package clashes.}
+% Outside a diagram, the surface layer defines only the \texttt{bpmndiagram} environment
+% and the \texttt{bpmn dsl} \TikZ\ style; all internal macros use the \verb|\bpmnx@dsl@|
+% and \verb|\bpmnx_dsl_| prefixes. Short commands (\cs{start}, \cs{task}, \cs{note},
+% \cs{flow}, etc.) are bound strictly inside the diagram group and restored automatically
+% when the environment closes, preventing conflicts with packages such as \textsf{beamer},
+% \textsf{amsmath}, or \textsf{todonotes}.
+%
+% \paragraph{Language independence and \textsf{babel}.}
+% The package hardcodes no natural-language strings inside diagrams: every node caption and
+% flow label is user-supplied and inherits the document's active language and hyphenation
+% rules. Both the core \TikZ\ API and \texttt{bpmndiagram} work out of the box without
+% \textsf{babel} as well as with \textsf{babel} languages that do not make \texttt{<},
+% \texttt{>}, or \texttt{|} active (such as \texttt{english}, \texttt{portuguese}, and
+% \texttt{brazilian}), and message-flow arrows (\verb|~>|) accept both active and inactive
+% tildes. \TikZ's \texttt{babel} library is intentionally not loaded automatically, because
+% its node-label re-tokenization changes the category code of \texttt{@} and breaks
+% internal \cs{bpmn@} macros inside \texttt{tikzlibrarybpmnx.code.tex}. In \textsf{babel}
+% languages that activate \texttt{<} or \texttt{>} (such as \texttt{spanish}), disable the
+% conflicting shorthands—for example with \verb|\usepackage[spanish,es-noquoting]{babel}|
+% or \verb|\shorthandoff{<>}| around the diagram.
 %
 % \begin{table}[htbp]\centering\small
 % \caption{Arrow operators in \cs{flow}, \cs{msgflow}, and \cs{assoc}}\label{tab:dsl-arrows}
