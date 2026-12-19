@@ -1,9 +1,31 @@
+%%
+%% This is file `bpmnx.sty',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% bpmnx.dtx  (with options: `package')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from bpmnx.sty.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file bpmnx.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
 %% bpmnx -- BPMN 2.0 diagrams with TikZ
 %% Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
 %% GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bpmnx}[2026/12/19 v1.0.1 BPMN 2.0 diagrams with TikZ]
+\ProvidesPackage{bpmnx}[2026/12/19 v1.0.2 BPMN 2.0 diagrams with TikZ]
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
 \newif\ifbpmnx@colors
@@ -383,8 +405,29 @@
     \tl_trim_spaces:N \l__bpmnx_dst_tl
   }
 
+\cs_new_protected:Npn \__bpmnx_anchor:N #1
+  { \exp_after:wN \__bpmnx_anchor_aux:w #1 .. \q_stop #1 }
+\cs_new_protected:Npn \__bpmnx_anchor_aux:w #1 . #2 . #3 \q_stop #4
+  {
+    \tl_if_empty:nF {#2}
+      {
+        \tl_set:Nx #4
+          {
+            \exp_not:n {#1} .
+            \str_case:nnF {#2}
+              {
+                {n}{north} {s}{south} {e}{east} {w}{west}
+                {ne}{north~east} {nw}{north~west} {se}{south~east} {sw}{south~west}
+              }
+              { \exp_not:n {#2} }
+          }
+      }
+  }
+
 \cs_new_protected:Npn \__bpmnx_emit_hop:
   {
+    \__bpmnx_anchor:N \l__bpmnx_src_tl
+    \__bpmnx_anchor:N \l__bpmnx_dst_tl
     \tl_if_empty:NTF \bpmnx@dsl@flowextra
       { \tl_set_eq:NN \l_tmpa_tl \l__bpmnx_style_tl }
       { \tl_set:Nx \l_tmpa_tl { \exp_not:V \l__bpmnx_style_tl , \exp_not:V \bpmnx@dsl@flowextra } }
@@ -534,3 +577,6 @@
   }
 \ExplSyntaxOff
 \tikzset{bpmn dsl/.style={execute at begin picture={\bpmnx@dsl@haslastfalse\bpmnx@dsl@activate}}}
+\endinput
+%%
+%% End of file `bpmnx.sty'.

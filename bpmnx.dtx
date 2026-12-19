@@ -74,7 +74,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \AtBeginDocument{\hypersetup{hidelinks}}
 \let\textcite\citet
 \newcommand\TikZ{Ti\emph{k}Z}
-\def\bpmnxversion{1.0.1}
+\def\bpmnxversion{1.0.2}
 \def\bpmnxdate{2026/12/19}
 \DisableCrossrefs
 \setlength{\parindent}{0pt}
@@ -948,7 +948,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
 %% GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bpmnx}[2026/12/19 v1.0.1 BPMN 2.0 diagrams with TikZ]
+\ProvidesPackage{bpmnx}[2026/12/19 v1.0.2 BPMN 2.0 diagrams with TikZ]
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
 \newif\ifbpmnx@colors
@@ -1344,8 +1344,30 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
     \tl_trim_spaces:N \l__bpmnx_dst_tl
   }
 
+% An id may carry an anchor, \texttt{b.west}, \texttt{b.w}, \texttt{b.ne}: the short forms are mapped to the TikZ anchors.
+\cs_new_protected:Npn \__bpmnx_anchor:N #1
+  { \exp_after:wN \__bpmnx_anchor_aux:w #1 .. \q_stop #1 }
+\cs_new_protected:Npn \__bpmnx_anchor_aux:w #1 . #2 . #3 \q_stop #4
+  {
+    \tl_if_empty:nF {#2}
+      {
+        \tl_set:Nx #4
+          {
+            \exp_not:n {#1} .
+            \str_case:nnF {#2}
+              {
+                {n}{north} {s}{south} {e}{east} {w}{west}
+                {ne}{north~east} {nw}{north~west} {se}{south~east} {sw}{south~west}
+              }
+              { \exp_not:n {#2} }
+          }
+      }
+  }
+
 \cs_new_protected:Npn \__bpmnx_emit_hop:
   {
+    \__bpmnx_anchor:N \l__bpmnx_src_tl
+    \__bpmnx_anchor:N \l__bpmnx_dst_tl
     \tl_if_empty:NTF \bpmnx@dsl@flowextra
       { \tl_set_eq:NN \l_tmpa_tl \l__bpmnx_style_tl }
       { \tl_set:Nx \l_tmpa_tl { \exp_not:V \l__bpmnx_style_tl , \exp_not:V \bpmnx@dsl@flowextra } }
@@ -2417,7 +2439,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 -- are read by code of its own. The output equals that of bpmn2tikz.py.
 -- License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 
-local bpmnx = { version = "1.0.1" }
+local bpmnx = { version = "1.0.2" }
 
 -- local shortcuts: in Lua, locals are faster than globals
 local floor, format = math.floor, string.format
@@ -3900,7 +3922,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 import argparse, collections, io, os, re, sys, zipfile
 import xml.etree.ElementTree as ET
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 %    \end{bpmnxcode}
 % \iffalse

@@ -1,3 +1,25 @@
+%%
+%% This is file `bpmnx.lua',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% bpmnx.dtx  (with options: `lua')
+%% 
+%% IMPORTANT NOTICE:
+%% 
+%% For the copyright see the source file.
+%% 
+%% Any modified versions of this file must be renamed
+%% with new filenames distinct from bpmnx.lua.
+%% 
+%% For distribution of the original source see the terms
+%% for copying and modification in the file bpmnx.dtx.
+%% 
+%% This generated file may be distributed as long as the
+%% original source files, as listed above, are part of the
+%% same distribution. (The sources need not necessarily be
+%% in the same archive or directory.)
 -- bpmnx.lua -- BPMN model reader for the bpmnx package
 --
 -- Reads BPMN 2.0 XML (.bpmn: bpmn.io, Camunda, Signavio), Bizagi Modeler
@@ -13,7 +35,7 @@
 -- are read by code of its own. The output equals that of bpmn2tikz.py.
 -- License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 
-local bpmnx = { version = "1.0.1" }
+local bpmnx = { version = "1.0.2" }
 
 -- local shortcuts: in Lua, locals are faster than globals
 local floor, format = math.floor, string.format
@@ -1016,3 +1038,6 @@ if not in_tex and arg and arg[0] and arg[0]:match("bpmnx%.lua$") then
 end
 
 return bpmnx
+\endinput
+%%
+%% End of file `bpmnx.lua'.
