@@ -1,26 +1,4 @@
-%%
-%% This is file `tikzlibrarybpmnx.code.tex',
-%% generated with the docstrip utility.
-%%
-%% The original source files were:
-%%
-%% bpmnx.dtx  (with options: `library')
-%% 
-%% IMPORTANT NOTICE:
-%% 
-%% For the copyright see the source file.
-%% 
-%% Any modified versions of this file must be renamed
-%% with new filenames distinct from tikzlibrarybpmnx.code.tex.
-%% 
-%% For distribution of the original source see the terms
-%% for copying and modification in the file bpmnx.dtx.
-%% 
-%% This generated file may be distributed as long as the
-%% original source files, as listed above, are part of the
-%% same distribution. (The sources need not necessarily be
-%% in the same archive or directory.)
-%% ===== bpmnx: TikZ library for BPMN 2.0 =====
+%% ===== modeltex-bpmn: TikZ library for BPMN 2.0 =====
 \usetikzlibrary{arrows.meta,shapes.geometric,calc,positioning,fit,backgrounds,%
   decorations.markings,intersections}
 %%
@@ -95,7 +73,7 @@
       draw=\bpmn@glyph, line join=round, every path/.append style={solid}]
     \useasboundingbox (-0.5,-0.5) rectangle (0.5,0.5);
     \expandafter\ifx\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\relax
-      \pgfutil@packagewarning{bpmnx}{Unknown icon: #2}%
+      \pgfutil@packagewarning{modeltexbpmn}{Unknown icon: #2}%
     \else\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\fi
   \end{tikzpicture}}}
 \expandafter\def\csname bpmn@alias@business rule\endcsname{businessrule}
@@ -292,7 +270,7 @@
   \pgfmathsetmacro\bpmn@dh{\pgf@y-\bpmn@taskh-2*\bpmn@lw}%
   \pgfmathparse{(\bpmn@dw>0.5||\bpmn@dh>0.5)?1:0}%
   \ifnum\pgfmathresult=1
-    \pgfutil@packagewarning{bpmnx}{Activity larger than the standard size
+    \pgfutil@packagewarning{modeltexbpmn}{Activity larger than the standard size
       (\bpmn@taskw\space x \bpmn@taskh): text too long? Shorten the
       text or adjust 'task width'/'task height'}%
   \fi}
@@ -362,7 +340,7 @@
   \edef\bpmn@tmp{\noexpand\pgfutil@in@{,#1,}{\csname
       bpmn@allowed@\bpmn@position\endcsname}}\bpmn@tmp
   \ifpgfutil@in@\else
-    \pgfutil@packagewarning{bpmnx}{Trigger '#1' is not allowed at position '\bpmn@position'
+    \pgfutil@packagewarning{modeltexbpmn}{Trigger '#1' is not allowed at position '\bpmn@position'
         (OMG BPMN 2.0.2)}%
   \fi}
 %%
@@ -505,7 +483,7 @@
             bpmnflow\bpmn@j, total=\noexpand\bpmn@t}]
           \noexpand\pgfextra{\noexpand\xdef\noexpand\bpmn@tot{\noexpand\bpmn@t}};}\bpmn@tmp
         \ifnum\bpmn@tot>0
-          \pgfutil@packagewarning{bpmnx}{Flows \bpmn@i\space and \bpmn@j\space
+          \pgfutil@packagewarning{modeltexbpmn}{Flows \bpmn@i\space and \bpmn@j\space
             (drawing order) cross or touch at \bpmn@tot\space point(s)}%
         \fi
       \fi}}%
@@ -613,6 +591,3 @@
       yshift=1mm]south:{\bpmnicon[size=2.4mm, line width={0.6*\bpmn@lw}]{subprocess}}}},
   bpmn call conversation/.style={bpmn conversation, line width={2.5*\bpmn@lw}},
 }
-\endinput
-%%
-%% End of file `tikzlibrarybpmnx.code.tex'.

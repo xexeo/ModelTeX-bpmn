@@ -1,0 +1,20 @@
+%% modeltex-bpmn.ins -- classic installation: latex modeltex-bpmn.ins (or lualatex; not plain tex)
+\input docstrip.tex
+\keepsilent
+\askforoverwritefalse
+\preamble
+
+modeltexbpmn -- BPMN 2.0 diagrams with TikZ
+Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
+Distributed under the LaTeX Project Public License, version 1.3c or later.
+GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
+
+\endpreamble
+\generate{\file{modeltex-bpmn-quickref.tex}{\from{modeltex-bpmn.dtx}{quickref}}}
+\nopreamble\nopostamble
+\generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
+          \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
+          \file{modeltex-bpmn.lua}{\from{modeltex-bpmn.dtx}{lua}}
+          \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
+          \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}}
+\endbatchfile

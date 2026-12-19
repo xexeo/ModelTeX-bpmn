@@ -1,14 +1,14 @@
 % \iffalse meta-comment
 %
-% bpmnx.dtx -- BPMN 2.0 diagrams with TikZ
+% modeltex-bpmn.dtx -- BPMN 2.0 diagrams with TikZ
 % Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 %
 % This work may be distributed and/or modified under the conditions of the LaTeX
 % Project Public License (LPPL), version 1.3c or later.
 % https://www.latex-project.org/lppl.txt
 %
-% Compile this file (lualatex bpmnx.dtx, or latexmk) to generate the package, the
-% library, the readers bpmnx.lua and bpmn2tikz.py, the examples, the quick
+% Compile this file (lualatex modeltex-bpmn.dtx, or latexmk) to generate the package, the
+% library, the readers modeltex-bpmn.lua and bpmn2tikz.py, the examples, the quick
 % reference, the bibliography and this manual.
 %
 % \fi
@@ -21,43 +21,43 @@
 \askforoverwritefalse
 \preamble
 
-bpmnx -- BPMN 2.0 diagrams with TikZ
+modeltexbpmn -- BPMN 2.0 diagrams with TikZ
 Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 Distributed under the LaTeX Project Public License, version 1.3c or later.
-GENERATED FILE: do not edit; change bpmnx.dtx instead.
+GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 
 \endpreamble
-\generate{\file{bpmnx-quickref.tex}{\from{bpmnx.dtx}{quickref}}}
+\generate{\file{modeltex-bpmn-quickref.tex}{\from{modeltex-bpmn.dtx}{quickref}}}
 \nopreamble\nopostamble
-\generate{\file{bpmnx.sty}{\from{bpmnx.dtx}{package}}
-          \file{tikzlibrarybpmnx.code.tex}{\from{bpmnx.dtx}{library}}
-          \file{bpmnx.lua}{\from{bpmnx.dtx}{lua}}
-          \file{bpmn2tikz.py}{\from{bpmnx.dtx}{converter}}
-          \file{bpmnx-doc.sty}{\from{bpmnx.dtx}{docaux}}
-          \file{bpmnx.bib}{\from{bpmnx.dtx}{bib}}
-          \file{bpmnx.ins}{\from{bpmnx.dtx}{ins}}
-          \file{README-ctan.md}{\from{bpmnx.dtx}{readme}}
-          \file{quickref.tex}{\from{bpmnx.dtx}{overleafqr}}
-          \file{bpmnx-ex-order.bpmn}{\from{bpmnx.dtx}{ex-order-bpmn}}}
-\generate{\file{bpmnx-ex-abs.tex}{\from{bpmnx.dtx}{ex-abs}}
-          \file{bpmnx-ex-rel.tex}{\from{bpmnx.dtx}{ex-rel}}
-          \file{bpmnx-ex-grid.tex}{\from{bpmnx.dtx}{ex-grid}}
-          \file{bpmnx-ex-lanes.tex}{\from{bpmnx.dtx}{ex-lanes}}
-          \file{bpmnx-ex-colors.tex}{\from{bpmnx.dtx}{ex-colors}}
-          \file{bpmnx-ex-boundary.tex}{\from{bpmnx.dtx}{ex-boundary}}
-          \file{bpmnx-ex-routes.tex}{\from{bpmnx.dtx}{ex-routes}}
-          \file{bpmnx-ex-labels.tex}{\from{bpmnx.dtx}{ex-labels}}
-          \file{bpmnx-ex-bands.tex}{\from{bpmnx.dtx}{ex-bands}}
-          \file{bpmnx-ex-check.tex}{\from{bpmnx.dtx}{ex-check}}
-          \file{bpmnx-ex-pizza1.tex}{\from{bpmnx.dtx}{ex-pizza1}}
-          \file{bpmnx-ex-pizza2.tex}{\from{bpmnx.dtx}{ex-pizza2}}
-          \file{bpmnx-ex-pizza3.tex}{\from{bpmnx.dtx}{ex-pizza3}}
-          \file{bpmnx-ex-reassign1.tex}{\from{bpmnx.dtx}{ex-reassign1}}
-          \file{bpmnx-ex-reassign2.tex}{\from{bpmnx.dtx}{ex-reassign2}}
-          \file{bpmnx-ex-batch.tex}{\from{bpmnx.dtx}{ex-batch}}
-          \file{bpmnx-ex-invoice.tex}{\from{bpmnx.dtx}{ex-invoice}}
-          \file{bpmnx-ex-shipment.tex}{\from{bpmnx.dtx}{ex-shipment}}
-          \file{bpmnx-ex-ludoteca.tex}{\from{bpmnx.dtx}{ex-ludoteca}}}
+\generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
+          \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
+          \file{modeltex-bpmn.lua}{\from{modeltex-bpmn.dtx}{lua}}
+          \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
+          \file{modeltex-bpmn-doc.sty}{\from{modeltex-bpmn.dtx}{docaux}}
+          \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}
+          \file{modeltex-bpmn.ins}{\from{modeltex-bpmn.dtx}{ins}}
+          \file{README-ctan.md}{\from{modeltex-bpmn.dtx}{readme}}
+          \file{quickref.tex}{\from{modeltex-bpmn.dtx}{overleafqr}}
+          \file{modeltex-bpmn-ex-order.bpmn}{\from{modeltex-bpmn.dtx}{ex-order-bpmn}}}
+\generate{\file{modeltex-bpmn-ex-abs.tex}{\from{modeltex-bpmn.dtx}{ex-abs}}
+          \file{modeltex-bpmn-ex-rel.tex}{\from{modeltex-bpmn.dtx}{ex-rel}}
+          \file{modeltex-bpmn-ex-grid.tex}{\from{modeltex-bpmn.dtx}{ex-grid}}
+          \file{modeltex-bpmn-ex-lanes.tex}{\from{modeltex-bpmn.dtx}{ex-lanes}}
+          \file{modeltex-bpmn-ex-colors.tex}{\from{modeltex-bpmn.dtx}{ex-colors}}
+          \file{modeltex-bpmn-ex-boundary.tex}{\from{modeltex-bpmn.dtx}{ex-boundary}}
+          \file{modeltex-bpmn-ex-routes.tex}{\from{modeltex-bpmn.dtx}{ex-routes}}
+          \file{modeltex-bpmn-ex-labels.tex}{\from{modeltex-bpmn.dtx}{ex-labels}}
+          \file{modeltex-bpmn-ex-bands.tex}{\from{modeltex-bpmn.dtx}{ex-bands}}
+          \file{modeltex-bpmn-ex-check.tex}{\from{modeltex-bpmn.dtx}{ex-check}}
+          \file{modeltex-bpmn-ex-pizza1.tex}{\from{modeltex-bpmn.dtx}{ex-pizza1}}
+          \file{modeltex-bpmn-ex-pizza2.tex}{\from{modeltex-bpmn.dtx}{ex-pizza2}}
+          \file{modeltex-bpmn-ex-pizza3.tex}{\from{modeltex-bpmn.dtx}{ex-pizza3}}
+          \file{modeltex-bpmn-ex-reassign1.tex}{\from{modeltex-bpmn.dtx}{ex-reassign1}}
+          \file{modeltex-bpmn-ex-reassign2.tex}{\from{modeltex-bpmn.dtx}{ex-reassign2}}
+          \file{modeltex-bpmn-ex-batch.tex}{\from{modeltex-bpmn.dtx}{ex-batch}}
+          \file{modeltex-bpmn-ex-invoice.tex}{\from{modeltex-bpmn.dtx}{ex-invoice}}
+          \file{modeltex-bpmn-ex-shipment.tex}{\from{modeltex-bpmn.dtx}{ex-shipment}}
+          \file{modeltex-bpmn-ex-ludoteca.tex}{\from{modeltex-bpmn.dtx}{ex-ludoteca}}}
 \endgroup
 \documentclass[a4paper,11pt]{ltxdoc}
 \usepackage[T1]{fontenc}
@@ -65,7 +65,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \usepackage{lmodern}
 \usepackage[english]{babel}
 \usepackage[a4paper, left=3.6cm, right=2cm, top=2.4cm, bottom=2.4cm]{geometry}
-\usepackage{bpmnx}
+\usepackage{modeltex-bpmn}
 \usepackage{booktabs,longtable,array,tabularx,graphicx}
 \usepackage[font=small,labelfont=bf,skip=4pt,hypcap=false]{caption}
 \usepackage{listings}
@@ -74,38 +74,38 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \AtBeginDocument{\hypersetup{hidelinks}}
 \let\textcite\citet
 \newcommand\TikZ{Ti\emph{k}Z}
-\def\bpmnxversion{1.0.1}
-\def\bpmnxdate{2026/12/19}
+\def\modeltexbpmnversion{1.0.2}
+\def\modeltexbpmndate{2026/12/19}
 \DisableCrossrefs
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt}
-\usepackage{bpmnx-doc}
+\usepackage{modeltex-bpmn-doc}
 \begin{document}
-\DocInput{bpmnx.dtx}
+\DocInput{modeltex-bpmn.dtx}
 \end{document}
 %</driver>
 % \fi
 %
-% \title{\IfFileExists{images/bpmnx-logo.png}{\includegraphics[width=6.2cm]{images/bpmnx-logo.png}\\[8pt]}{%
+% \title{\IfFileExists{images/modeltex-bpmn-logo.png}{\includegraphics[width=6.2cm]{images/modeltex-bpmn-logo.png}\\[8pt]}{%
 %   \begin{tikzpicture}[baseline=-0.5ex]
-%     \definecolor{bpmnxInk}{HTML}{16474D}\definecolor{bpmnxTeal}{HTML}{1B7A6E}\definecolor{bpmnxAmber}{HTML}{9A6B16}\definecolor{bpmnxAmberFill}{HTML}{F4C869}
-%     \fill[bpmnxTeal] (0,0) circle (0.28);
-%     \draw[-{Triangle[length=2.2mm,width=1.8mm]},line width=1.4pt,bpmnxInk] (0.38,0) -- (0.92,0);
-%     \fill[bpmnxInk!85!bpmnxTeal,rounded corners=3pt] (1.00,-0.34) rectangle (2.10,0.34);
-%     \draw[-{Triangle[length=2.2mm,width=1.8mm]},line width=1.4pt,bpmnxInk] (2.20,0) -- (2.74,0);
-%     \filldraw[fill=bpmnxAmberFill,draw=bpmnxAmber,line width=1.4pt,line join=round] (2.84,0) -- (3.30,0.46) -- (3.76,0) -- (3.30,-0.46) -- cycle;
-%     \draw[bpmnxInk,line width=2pt,line cap=round] (3.16,-0.14) -- (3.44,0.14) (3.44,-0.14) -- (3.16,0.14);
-%     \node[anchor=west,font=\sffamily\bfseries\Huge] at (3.92,-0.04) {\textcolor{bpmnxInk}{bpmn}\textcolor{bpmnxAmber}{x}};
+%     \definecolor{modeltexbpmnInk}{HTML}{16474D}\definecolor{modeltexbpmnTeal}{HTML}{1B7A6E}\definecolor{modeltexbpmnAmber}{HTML}{9A6B16}\definecolor{modeltexbpmnAmberFill}{HTML}{F4C869}
+%     \fill[modeltexbpmnTeal] (0,0) circle (0.28);
+%     \draw[-{Triangle[length=2.2mm,width=1.8mm]},line width=1.4pt,modeltexbpmnInk] (0.38,0) -- (0.92,0);
+%     \fill[modeltexbpmnInk!85!modeltexbpmnTeal,rounded corners=3pt] (1.00,-0.34) rectangle (2.10,0.34);
+%     \draw[-{Triangle[length=2.2mm,width=1.8mm]},line width=1.4pt,modeltexbpmnInk] (2.20,0) -- (2.74,0);
+%     \filldraw[fill=modeltexbpmnAmberFill,draw=modeltexbpmnAmber,line width=1.4pt,line join=round] (2.84,0) -- (3.30,0.46) -- (3.76,0) -- (3.30,-0.46) -- cycle;
+%     \draw[modeltexbpmnInk,line width=2pt,line cap=round] (3.16,-0.14) -- (3.44,0.14) (3.44,-0.14) -- (3.16,0.14);
+%     \node[anchor=west,font=\sffamily\bfseries\Huge] at (3.92,-0.04) {\textcolor{modeltexbpmnInk}{bpmn}\textcolor{modeltexbpmnAmber}{x}};
 %   \end{tikzpicture}\\[8pt]}%
-%   The \textsf{bpmnx} package\\[2pt]
+%   The \textsf{modeltex-bpmn} package\\[2pt]
 %   \large BPMN~2.0 diagrams with \TikZ: manual, implementation and readers}
 % \author{Geraldo Xexéo\thanks{LUDES -- Laboratório de Ludologia, Engenharia e Simulação,
 %   PESC/COPPE/UFRJ. \texttt{xexeo@ufrj.br}}}
-% \date{Version \bpmnxversion\ -- \bpmnxdate}
+% \date{Version \modeltexbpmnversion\ -- \modeltexbpmndate}
 % \maketitle
 %
 % \begin{abstract}
-% The \textsf{bpmnx} package draws diagrams of the BPMN~2.0 notation (\emph{Business
+% The \textsf{modeltex-bpmn} package draws diagrams of the BPMN~2.0 notation (\emph{Business
 % Process Model and Notation}) with \TikZ. It provides styles for every graphical
 % element of processes and collaborations defined by the OMG specification
 % \citep{omg-bpmn,iso19510}: activities and their types, all events (start,
@@ -117,10 +117,10 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % routes with intermediate points and automatic checks (task size, flow crossings and
 % validity of event triggers). The command \cs{includebpmn} reads models from
 % bpmn.io/Camunda (\texttt{.bpmn}) and Bizagi (\texttt{.bpm}) directly while compiling
-% with Lua\LaTeX; the same reader, \texttt{bpmnx.lua}, and the Python converter
+% with Lua\LaTeX; the same reader, \texttt{modeltex-bpmn.lua}, and the Python converter
 % \texttt{bpmn2tikz.py} write editable code for this package. Everything -- code,
 % manual, examples, quick reference, bibliography, readers and build configuration --
-% is in the single file \texttt{bpmnx.dtx}, written as a literate program.
+% is in the single file \texttt{modeltex-bpmn.dtx}, written as a literate program.
 % \end{abstract}
 %
 % \tableofcontents
@@ -139,7 +139,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % papers with BPMN diagrams written directly in \LaTeX, with good typography,
 % black-and-white printing and full control of the drawing. It is built on \TikZ/PGF
 % \citep{tikz}. Another CTAN package has a similar goal, \textsf{tikz-bpmn}
-% \citep{leemans}; \textsf{bpmnx} differs in covering the complete event matrix with
+% \citep{leemans}; \textsf{modeltex-bpmn} differs in covering the complete event matrix with
 % validation, in its placement rules, its automatic checks, its colour scheme and its
 % readers for files of modelling tools.
 %
@@ -153,25 +153,25 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % \subsection{Files}
 %
-% Everything is generated from \texttt{bpmnx.dtx} (table~\ref{tab:files}).
+% Everything is generated from \texttt{modeltex-bpmn.dtx} (table~\ref{tab:files}).
 %
 % \begin{table}[htbp]\centering\small
-% \caption{Files generated from \texttt{bpmnx.dtx}}\label{tab:files}
+% \caption{Files generated from \texttt{modeltex-bpmn.dtx}}\label{tab:files}
 % \begin{tabular}{@{}ll@{}}
 % \toprule
 % \textbf{File} & \textbf{Contents}\\
 % \midrule
-% \texttt{bpmnx.sty} & \LaTeX\ package (loads \TikZ\ and the library)\\
-% \texttt{tikzlibrarybpmnx.code.tex} & \TikZ\ library with all drawing code\\
-% \texttt{bpmnx.lua} & reader of \texttt{.bpmn}/\texttt{.bpm}/XPDL (\cs{includebpmn} and \texttt{texlua})\\
+% \texttt{modeltex-bpmn.sty} & \LaTeX\ package (loads \TikZ\ and the library)\\
+% \texttt{tikzlibrarymodeltex-bpmn.code.tex} & \TikZ\ library with all drawing code\\
+% \texttt{modeltex-bpmn.lua} & reader of \texttt{.bpmn}/\texttt{.bpm}/XPDL (\cs{includebpmn} and \texttt{texlua})\\
 % \texttt{bpmn2tikz.py} & the same reader in Python\\
-% \texttt{bpmnx-quickref.tex} & quick reference sheet (compiled separately)\\
-% \texttt{bpmnx-ex-*.tex} & examples used in this manual\\
-% \texttt{bpmnx-ex-order.bpmn} & example model for \cs{includebpmn}\\
-% \texttt{bpmnx-doc.sty} & macros used only by this manual\\
-% \texttt{bpmnx.bib} & bibliography of the manual\\
+% \texttt{modeltex-bpmn-quickref.tex} & quick reference sheet (compiled separately)\\
+% \texttt{modeltex-bpmn-ex-*.tex} & examples used in this manual\\
+% \texttt{modeltex-bpmn-ex-order.bpmn} & example model for \cs{includebpmn}\\
+% \texttt{modeltex-bpmn-doc.sty} & macros used only by this manual\\
+% \texttt{modeltex-bpmn.bib} & bibliography of the manual\\
 % \texttt{latexmkrc} & \texttt{latexmk} configuration (Overleaf, MiKTeX, \TeX\ Live)\\
-% \texttt{bpmnx.ins} & classic docstrip installation file\\
+% \texttt{modeltex-bpmn.ins} & classic docstrip installation file\\
 % \texttt{README.md} & summary for the repository\\
 % \bottomrule
 % \end{tabular}
@@ -179,7 +179,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % \subsection{Compiling}
 %
-% \paragraph{Self-extraction.} When \texttt{bpmnx.dtx} is compiled with
+% \paragraph{Self-extraction.} When \texttt{modeltex-bpmn.dtx} is compiled with
 % \texttt{lualatex}, \texttt{pdflatex} or \texttt{xelatex}, the file runs docstrip
 % \citep{docstrip} before the document starts and writes all the files of
 % table~\ref{tab:files}; there is no need to run docstrip separately. The manual is then
@@ -189,28 +189,28 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % name.
 %
 % \paragraph{Overleaf.} The project uses \texttt{main.tex}, which only contains
-% \verb|\input{bpmnx.dtx}|, as main document, with the Lua\LaTeX\ compiler
+% \verb|\input{modeltex-bpmn.dtx}|, as main document, with the Lua\LaTeX\ compiler
 % (\emph{Compiler} menu). Overleaf runs \texttt{latexmk}, which reads the project's
 % \texttt{latexmkrc} and runs BibTeX automatically. To compile the quick reference,
 % choose \texttt{quickref.tex} as main document: it extracts what the sheet needs from
-% \texttt{bpmnx.dtx} and typesets it.
+% \texttt{modeltex-bpmn.dtx} and typesets it.
 %
 % \paragraph{MiKTeX and \TeX\ Live.} In the project folder, run
 % \begin{verbatim}
 % latexmk
 % \end{verbatim}
-% The \texttt{latexmkrc} names \texttt{bpmnx.dtx} and \texttt{bpmnx-quickref.tex} as
+% The \texttt{latexmkrc} names \texttt{modeltex-bpmn.dtx} and \texttt{modeltex-bpmn-quickref.tex} as
 % default files. Without \texttt{latexmk}, use
 % \begin{verbatim}
-% lualatex bpmnx.dtx
-% bibtex   bpmnx
-% lualatex bpmnx.dtx
-% lualatex bpmnx.dtx
-% lualatex bpmnx-quickref.tex
+% lualatex modeltex-bpmn.dtx
+% bibtex   modeltex-bpmn
+% lualatex modeltex-bpmn.dtx
+% lualatex modeltex-bpmn.dtx
+% lualatex modeltex-bpmn-quickref.tex
 % \end{verbatim}
-% The classic \texttt{latex bpmnx.ins} also writes the files (use a \LaTeX\ engine: plain \texttt{tex} would write the accented letters of the bibliography as escape codes). To use the package in
-% other projects, copy \texttt{bpmnx.sty} and \texttt{tikzlibrarybpmnx.code.tex} (and
-% \texttt{bpmnx.lua}, for \cs{includebpmn}) to the document folder or to the local
+% The classic \texttt{latex modeltex-bpmn.ins} also writes the files (use a \LaTeX\ engine: plain \texttt{tex} would write the accented letters of the bibliography as escape codes). To use the package in
+% other projects, copy \texttt{modeltex-bpmn.sty} and \texttt{tikzlibrarymodeltex-bpmn.code.tex} (and
+% \texttt{modeltex-bpmn.lua}, for \cs{includebpmn}) to the document folder or to the local
 % \TeX\ tree (in MiKTeX, a folder registered under \emph{Settings $\to$ Directories},
 % followed by \emph{Refresh FNDB}).
 %
@@ -218,10 +218,10 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % In \LaTeX\ documents:
 % \begin{verbatim}
-% \usepackage{bpmnx}           % or \usepackage[colors]{bpmnx}
+% \usepackage{modeltex-bpmn}           % or \usepackage[colors]{modeltex-bpmn}
 % \end{verbatim}
 % The option \texttt{colors} switches the default colours on. Users of \TikZ\ in other
-% formats can load the library alone with \verb|\usetikzlibrary{bpmnx}|. The package
+% formats can load the library alone with \verb|\usetikzlibrary{modeltex-bpmn}|. The package
 % works with pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX; only the direct reading of models
 % from other tools (\cs{includebpmn}) needs Lua\LaTeX.
 %
@@ -614,7 +614,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % \section{Surface syntax (\texttt{bpmndiagram})}\label{sec:dsl}
 %
-% In language-engineering terms, \textsf{bpmnx} separates three layers:
+% In language-engineering terms, \textsf{modeltex-bpmn} separates three layers:
 % the \emph{abstract syntax} (the OMG BPMN~2.0.2 metamodel),
 % the \emph{core \TikZ\ API} (\verb|\node[bpmn ...]|, \verb|\draw[bpmn ...]|, \cs{bpmnpool}),
 % and a \emph{surface concrete syntax} provided by the \texttt{bpmndiagram} environment.
@@ -672,7 +672,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \DescribeMacro{\flow}
 % \verb|\flow[<options>]{<chain>}| parses Mermaid-style arrow chains of arbitrary length
 % (e.g.\ \verb|\flow{s -> t1 -> g}|) and emits one \verb|\draw[bpmn ...]| per hop.
-% Inline edge labels follow any arrow between vertical bars (\verb|->|Yes\verb||).
+% Inline edge labels follow any arrow between vertical bars (\verb+->|Yes|+).
 % Convenience shorthands \cs{msgflow} and \cs{assoc} default to message flows and directed
 % associations, respectively. Table~\ref{tab:dsl-arrows} lists all arrow operators.
 %
@@ -683,8 +683,8 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % \paragraph{Avoiding package clashes.}
 % Outside a diagram, the surface layer defines only the \texttt{bpmndiagram} environment
-% and the \texttt{bpmn dsl} \TikZ\ style; all internal macros use the \verb|\bpmnx@dsl@|
-% and \verb|\bpmnx_dsl_| prefixes. Short commands (\cs{start}, \cs{task}, \cs{note},
+% and the \texttt{bpmn dsl} \TikZ\ style; all internal macros use the \verb|\modeltexbpmn@dsl@|
+% and \verb|\modeltexbpmn_dsl_| prefixes. Short commands (\cs{start}, \cs{task}, \cs{note},
 % \cs{flow}, etc.) are bound strictly inside the diagram group and restored automatically
 % when the environment closes, preventing conflicts with packages such as \textsf{beamer},
 % \textsf{amsmath}, or \textsf{todonotes}.
@@ -694,11 +694,11 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % flow label is user-supplied and inherits the document's active language and hyphenation
 % rules. Both the core \TikZ\ API and \texttt{bpmndiagram} work out of the box without
 % \textsf{babel} as well as with \textsf{babel} languages that do not make \texttt{<},
-% \texttt{>}, or \texttt{|} active (such as \texttt{english}, \texttt{portuguese}, and
+% \texttt{>}, or \texttt{\textbar{}} active (such as \texttt{english}, \texttt{portuguese}, and
 % \texttt{brazilian}), and message-flow arrows (\verb|~>|) accept both active and inactive
 % tildes. \TikZ's \texttt{babel} library is intentionally not loaded automatically, because
 % its node-label re-tokenization changes the category code of \texttt{@} and breaks
-% internal \cs{bpmn@} macros inside \texttt{tikzlibrarybpmnx.code.tex}. In \textsf{babel}
+% internal \cs{bpmn@} macros inside \texttt{tikzlibrarymodeltex-bpmn.code.tex}. In \textsf{babel}
 % languages that activate \texttt{<} or \texttt{>} (such as \texttt{spanish}), disable the
 % conflicting shorthands—for example with \verb|\usepackage[spanish,es-noquoting]{babel}|
 % or \verb|\shorthandoff{<>}| around the diagram.
@@ -710,17 +710,18 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % Operator & Desugars to & BPMN connector \\
 % \midrule
 % \verb|a -> b| & \verb|\draw[bpmn sequence flow] (a) -- (b);| & Sequence flow \\
-% \verb|a |-> b|, \verb|a -|> b| & \verb|...| \texttt{|-} / \texttt{-|} \verb|...| & Orthogonal sequence flow \\
+% \verb|a |-> b|, \verb|a -|> b| & \verb|...| \texttt{\textbar{}-} / \texttt{-\textbar{}} \verb|...| & Orthogonal sequence flow \\
 % \verb|a => b| & \verb|\draw[bpmn default flow] (a) -- (b);| & Default flow (slash tick) \\
-% \verb|a |=> b|, \verb|a -|=> b| & \verb|...| \texttt{|-} / \texttt{-|} \verb|...| & Orthogonal default flow \\
+% \verb|a |=> b|, \verb|a -|=> b| & \verb|...| \texttt{\textbar{}-} / \texttt{-\textbar{}} \verb|...| & Orthogonal default flow \\
 % \verb|a <>-> b| & \verb|\draw[bpmn conditional flow] (a) -- (b);| & Conditional flow (diamond) \\
 % \verb|a ~> b| or \verb|a -.-> b| & \verb|\draw[bpmn message flow] (a) -- (b);| & Message flow (dashed) \\
 % \verb|a ..> b|, \verb|a .. b| & \texttt{bpmn directed association} / \texttt{association} & Data / text association \\
-% \verb|a ->|text\verb|| b| & \verb|... node[bpmn label, ...] {text}| & Inline edge label \\
+% \verb+a ->|text| b+ & \verb|... node[bpmn label, ...] {text}| & Inline edge label \\
 % \bottomrule
 % \end{tabular}
 % \end{table}
 %
+% \DeleteShortVerb{\|}
 % \begin{center}
 % \begin{bpmndiagram}[LR, colors, fit]
 %   \start[message]{s}{Order\\received}
@@ -735,6 +736,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %   \flow[pos=0.75, below]{g |=>|No| t3 -> e2}
 % \end{bpmndiagram}
 % \end{center}
+% \MakeShortVerb{\|}
 %
 % \section{Automatic checks}\label{sec:checks}
 %
@@ -815,14 +817,14 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \par\medskip\noindent
 % \textbf{Example: a bpmn.io model read with \cs{includebpmn}}
 % \begin{verbatim}
-% \includebpmn[max width=\linewidth]{bpmnx-ex-order.bpmn}
+% \includebpmn[max width=\linewidth]{modeltex-bpmn-ex-order.bpmn}
 % \end{verbatim}
-% \begin{center}\includebpmn[max width=\linewidth]{bpmnx-ex-order.bpmn}\end{center}
+% \begin{center}\includebpmn[max width=\linewidth]{modeltex-bpmn-ex-order.bpmn}\end{center}
 % Note that the decision is made by the task \emph{Check customer credit}; the gateway
 % only routes the flow, and the conditions are on the arrows.
 %
 % \paragraph{How it works.} With Lua\LaTeX, the package calls the reader
-% \texttt{bpmnx.lua}, which runs inside the engine itself: it needs neither
+% \texttt{modeltex-bpmn.lua}, which runs inside the engine itself: it needs neither
 % \emph{shell-escape} nor installed programs, and therefore works the same on Overleaf
 % and on MiKTeX. The reader writes a cache file next to the original,
 % \texttt{process.bpmn.tex} (and \texttt{process.bpmn-N.tex} for each page), and the
@@ -833,7 +835,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \cs{includebpmn} only reads the cache. It is created by a Lua\LaTeX\ run or on the
 % command line (\texttt{texlua} comes with MiKTeX and \TeX\ Live):
 % \begin{verbatim}
-% texlua bpmnx.lua process.bpmn --cache        (options: --scale, --font, --colors)
+% texlua modeltex-bpmn.lua process.bpmn --cache        (options: --scale, --font, --colors)
 % \end{verbatim}
 % Without the cache, the package writes a warning and draws a box with the file name.
 % On Overleaf, cache files stay in the compile area and do not appear in the project
@@ -845,7 +847,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % comes with \emph{shell-escape} disabled and without Python or Perl. Lua is the only
 % interpreter present in every installation, inside Lua\TeX. Its built-in
 % \texttt{zlib} library inflates the \texttt{.bpm} archives; XML is read by a small
-% parser included in \texttt{bpmnx.lua} (section~\ref{sec:impl-lua}). The Python
+% parser included in \texttt{modeltex-bpmn.lua} (section~\ref{sec:impl-lua}). The Python
 % converter, \texttt{bpmn2tikz.py}, remains available and writes exactly the same code.
 %
 % \subsection{Input formats}
@@ -864,8 +866,8 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % To adjust the drawing by hand, write the \texttt{.tex} file and use it instead of
 % \cs{includebpmn}:
 % \begin{verbatim}
-% texlua bpmnx.lua model.bpmn                  # writes model.tex (tikzpicture)
-% texlua bpmnx.lua model.bpm --standalone      # complete document
+% texlua modeltex-bpmn.lua model.bpmn                  # writes model.tex (tikzpicture)
+% texlua modeltex-bpmn.lua model.bpm --standalone      # complete document
 % python bpmn2tikz.py model.bpmn --scale 0.02 --font scriptsize --colors
 % \end{verbatim}
 % The output uses absolute coordinates converted from pixels and the styles of this
@@ -886,7 +888,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 %
 % \section{Quick reference}
 %
-% The file \texttt{bpmnx-quickref.tex}, generated with the package, holds a two-page
+% The file \texttt{modeltex-bpmn-quickref.tex}, generated with the package, holds a two-page
 % landscape sheet with all styles and keys.
 %
 % \section{Parameters}
@@ -916,17 +918,17 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \bottomrule
 % \end{tabularx}
 % \end{table}
-% \StopEventually{\bibliographystyle{plainnat}\bibliography{bpmnx}}
+% \StopEventually{\bibliographystyle{plainnat}\bibliography{modeltex-bpmn}}
 % \section{Implementation of the package}\label{sec:impl}
 %
 % The rest of this document is the complete source code, written as a literate
 % program: each piece of code comes after the text that explains it, in the order in
 % which it appears in the generated file. The line numbers of the listings are the line
 % numbers of the generated files, so a message that names a line of
-% \texttt{bpmnx.lua} or \texttt{tikzlibrarybpmnx.code.tex} can be found here directly.
+% \texttt{modeltex-bpmn.lua} or \texttt{tikzlibrarymodeltex-bpmn.code.tex} can be found here directly.
 % A red arrow ($\hookrightarrow$) marks a line that was broken only to fit the page.
 %
-% \subsection{The package \texttt{bpmnx.sty}}
+% \subsection{The package \texttt{modeltex-bpmn.sty}}
 %
 % The package is thin: it declares itself, loads \TikZ\ and the library, and handles the
 % option \texttt{colors}. All drawing code is in the library (section~\ref{sec:impl-lib}).
@@ -938,72 +940,72 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % expands its argument, so the file name and the font are protected with
 % \cs{luaescapestring}. The cache is read with \texttt{\%} as a comment character, because
 % the manual, typeset by \textsf{doc}, changes its category code. Each picture in the cache
-% calls \cs{bpmnxpicture}, which applies \texttt{width} or \texttt{max width}.
+% calls \cs{modeltexbpmnpicture}, which applies \texttt{width} or \texttt{max width}.
 % \iffalse
 %<*package>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=1,lastline=60]
-%% bpmnx -- BPMN 2.0 diagrams with TikZ
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=60]
+%% modeltex-bpmn -- BPMN 2.0 diagrams with TikZ
 %% Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
-%% GENERATED FILE: do not edit; change bpmnx.dtx instead.
+%% GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bpmnx}[2026/12/19 v1.0.1 BPMN 2.0 diagrams with TikZ]
+\ProvidesPackage{modeltex-bpmn}[2026/12/19 v1.0.2 BPMN 2.0 diagrams with TikZ]
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
-\newif\ifbpmnx@colors
-\DeclareOption{colors}{\bpmnx@colorstrue}
-\DeclareOption{nocolors}{\bpmnx@colorsfalse}
+\newif\ifmodeltexbpmn@colors
+\DeclareOption{colors}{\modeltexbpmn@colorstrue}
+\DeclareOption{nocolors}{\modeltexbpmn@colorsfalse}
 \ProcessOptions\relax
-\usetikzlibrary{bpmnx}
-\ifbpmnx@colors\bpmnset{colors=true}\fi
+\usetikzlibrary{modeltex-bpmn}
+\ifmodeltexbpmn@colors\bpmnset{colors=true}\fi
 %% ---------- \bpmnfit: scale material down to a width, only if wider ----------
-\newsavebox\bpmnx@fitbox
+\newsavebox\modeltexbpmn@fitbox
 \newcommand\bpmnfit[2][\linewidth]{%
-  \sbox\bpmnx@fitbox{#2}%
-  \ifdim\wd\bpmnx@fitbox>#1\relax\resizebox{#1}{!}{\usebox\bpmnx@fitbox}%
-  \else\usebox\bpmnx@fitbox\fi}
+  \sbox\modeltexbpmn@fitbox{#2}%
+  \ifdim\wd\modeltexbpmn@fitbox>#1\relax\resizebox{#1}{!}{\usebox\modeltexbpmn@fitbox}%
+  \else\usebox\modeltexbpmn@fitbox\fi}
 %% ---------- \includebpmn: reads .bpmn, .bpm and .xpdl while compiling ----------
 \pgfkeys{/bpmn/include/.cd,
-  scale/.store in=\bpmnx@i@scale,
-  font/.store in=\bpmnx@i@font,
-  colors/.store in=\bpmnx@i@colors, colors/.default=true,
-  diagram/.store in=\bpmnx@i@diagram,
-  width/.store in=\bpmnx@i@width,
-  max width/.store in=\bpmnx@i@maxwidth}
-\newcommand\bpmnxsep{\par\medskip}
-\newcommand\bpmnxpicture[1]{%
-  \ifx\bpmnx@i@width\@empty
-    \ifx\bpmnx@i@maxwidth\@empty #1%
-    \else\bpmnfit[\bpmnx@i@maxwidth]{#1}\fi
-  \else\resizebox{\bpmnx@i@width}{!}{#1}\fi}
-\let\bpmnx@i@width\@empty
-\let\bpmnx@i@maxwidth\@empty
+  scale/.store in=\modeltexbpmn@i@scale,
+  font/.store in=\modeltexbpmn@i@font,
+  colors/.store in=\modeltexbpmn@i@colors, colors/.default=true,
+  diagram/.store in=\modeltexbpmn@i@diagram,
+  width/.store in=\modeltexbpmn@i@width,
+  max width/.store in=\modeltexbpmn@i@maxwidth}
+\newcommand\modeltexbpmnsep{\par\medskip}
+\newcommand\modeltexbpmnpicture[1]{%
+  \ifx\modeltexbpmn@i@width\@empty
+    \ifx\modeltexbpmn@i@maxwidth\@empty #1%
+    \else\bpmnfit[\modeltexbpmn@i@maxwidth]{#1}\fi
+  \else\resizebox{\modeltexbpmn@i@width}{!}{#1}\fi}
+\let\modeltexbpmn@i@width\@empty
+\let\modeltexbpmn@i@maxwidth\@empty
 \newcommand\includebpmn[2][]{%
   \begingroup
   \pgfqkeys{/bpmn/include}{scale=0.025, font=footnotesize, colors=false,
     diagram=all, width=, max width=, #1}%
-  \def\bpmnx@i@all{all}%
-  \ifx\bpmnx@i@diagram\bpmnx@i@all
-    \edef\bpmnx@i@file{#2.tex}%
+  \def\modeltexbpmn@i@all{all}%
+  \ifx\modeltexbpmn@i@diagram\modeltexbpmn@i@all
+    \edef\modeltexbpmn@i@file{#2.tex}%
   \else
-    \edef\bpmnx@i@file{#2-\bpmnx@i@diagram.tex}%
+    \edef\modeltexbpmn@i@file{#2-\modeltexbpmn@i@diagram.tex}%
   \fi
   \ifdefined\directlua
-    \directlua{bpmnx_lua = bpmnx_lua or require("bpmnx")
-      bpmnx_lua.cache("\luaescapestring{#2}", "\bpmnx@i@scale",
-        "\luaescapestring{\bpmnx@i@font}", "\bpmnx@i@colors" == "true")}%
+    \directlua{modeltexbpmn_lua = modeltexbpmn_lua or require("modeltex-bpmn")
+      modeltexbpmn_lua.cache("\luaescapestring{#2}", "\modeltexbpmn@i@scale",
+        "\luaescapestring{\modeltexbpmn@i@font}", "\modeltexbpmn@i@colors" == "true")}%
   \fi
-  \IfFileExists{\bpmnx@i@file}{\catcode`\%=14\relax\input{\bpmnx@i@file}}{%
+  \IfFileExists{\modeltexbpmn@i@file}{\catcode`\%=14\relax\input{\modeltexbpmn@i@file}}{%
     \ifdefined\directlua
-      \PackageError{bpmnx}{Could not read #2}{See the bpmnx messages in the log.}%
+      \PackageError{modeltexbpmn}{Could not read #2}{See the modeltexbpmn messages in the log.}%
     \else
-      \PackageWarning{bpmnx}{Missing \bpmnx@i@file. Compile once with LuaLaTeX
-        or run: texlua bpmnx.lua #2 --cache}%
+      \PackageWarning{modeltexbpmn}{Missing \modeltexbpmn@i@file. Compile once with LuaLaTeX
+        or run: texlua modeltex-bpmn.lua #2 --cache}%
     \fi
     \fbox{\ttfamily\detokenize{#2}?}}%
   \endgroup}
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</package>
 % \fi
@@ -1011,42 +1013,42 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \subsection{Surface DSL translation layer}\label{sec:impl-dsl}
 %
 % The \texttt{bpmndiagram} environment and its scoped commands (\cs{start}, \cs{usertask},
-% \cs{xor}, \cs{flow}, etc.) live directly in \texttt{bpmnx.sty} as a pure desugaring layer
+% \cs{xor}, \cs{flow}, etc.) live directly in \texttt{modeltex-bpmn.sty} as a pure desugaring layer
 % built on \texttt{pgfkeys} and the \LaTeX3 kernel (\texttt{expl3}). Each node command
 % expands to \verb|\node[bpmn ...]| and each hop of \cs{flow} expands to
-% \verb|\draw[bpmn ...]|, leaving \texttt{tikzlibrarybpmnx.code.tex} untouched.
+% \verb|\draw[bpmn ...]|, leaving \texttt{tikzlibrarymodeltex-bpmn.code.tex} untouched.
 % \iffalse
 %<*package>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex]
 %% ---------- Surface DSL (bpmndiagram) ----------
-\newsavebox\bpmnx@dsl@box
-\newif\ifbpmnx@dsl@fit
-\newif\ifbpmnx@dsl@placed
-\newif\ifbpmnx@dsl@haslast
-\newif\ifbpmnx@dsl@usedefaultflow
-\newif\ifbpmnx@dsl@usecondflow
-\newif\ifbpmnx@dsl@usemsgflow
-\newif\ifbpmnx@dsl@useassocflow
-\newif\ifbpmnx@dsl@usedirassocflow
-\newif\ifbpmnx@dsl@customroute
+\newsavebox\modeltexbpmn@dsl@box
+\newif\ifmodeltexbpmn@dsl@fit
+\newif\ifmodeltexbpmn@dsl@placed
+\newif\ifmodeltexbpmn@dsl@haslast
+\newif\ifmodeltexbpmn@dsl@usedefaultflow
+\newif\ifmodeltexbpmn@dsl@usecondflow
+\newif\ifmodeltexbpmn@dsl@usemsgflow
+\newif\ifmodeltexbpmn@dsl@useassocflow
+\newif\ifmodeltexbpmn@dsl@usedirassocflow
+\newif\ifmodeltexbpmn@dsl@customroute
 
-\def\bpmnx@dsl@dir{right}
-\def\bpmnx@dsl@gap{1.1cm}
-\def\bpmnx@dsl@fitwidth{\linewidth}
-\def\bpmnx@dsl@last{}
-\def\bpmnx@dsl@capstyle{bpmn caption}
-\def\bpmnx@dsl@notefor{}
-\def\bpmnx@dsl@tikzopts{}
-\def\bpmnx@dsl@nodeextra{}
-\def\bpmnx@dsl@flowextra{}
-\def\bpmnx@dsl@flowlabel{}
-\def\bpmnx@dsl@flowlabelopts{}
-\def\bpmnx@dsl@routeopts{}
-\def\bpmnx@dsl@tildearrow{~>}
+\def\modeltexbpmn@dsl@dir{right}
+\def\modeltexbpmn@dsl@gap{1.1cm}
+\def\modeltexbpmn@dsl@fitwidth{\linewidth}
+\def\modeltexbpmn@dsl@last{}
+\def\modeltexbpmn@dsl@capstyle{bpmn caption}
+\def\modeltexbpmn@dsl@notefor{}
+\def\modeltexbpmn@dsl@tikzopts{}
+\def\modeltexbpmn@dsl@nodeextra{}
+\def\modeltexbpmn@dsl@flowextra{}
+\def\modeltexbpmn@dsl@flowlabel{}
+\def\modeltexbpmn@dsl@flowlabelopts{}
+\def\modeltexbpmn@dsl@routeopts{}
+\def\modeltexbpmn@dsl@tildearrow{~>}
 
 \ExplSyntaxOn
-\cs_new_protected:Npn \bpmnx@dsl@appendopt #1 #2
+\cs_new_protected:Npn \modeltexbpmn@dsl@appendopt #1 #2
   {
     \tl_if_empty:NTF #1
       { \tl_set:Nn #1 {#2} }
@@ -1055,455 +1057,477 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \ExplSyntaxOff
 
 \pgfqkeys{/bpmn/dsl/env}{
-  LR/.code={\def\bpmnx@dsl@dir{right}},
-  RL/.code={\def\bpmnx@dsl@dir{left}},
-  TD/.code={\def\bpmnx@dsl@dir{below}},
-  TB/.code={\def\bpmnx@dsl@dir{below}},
-  BT/.code={\def\bpmnx@dsl@dir{above}},
+  LR/.code={\def\modeltexbpmn@dsl@dir{right}},
+  RL/.code={\def\modeltexbpmn@dsl@dir{left}},
+  TD/.code={\def\modeltexbpmn@dsl@dir{below}},
+  TB/.code={\def\modeltexbpmn@dsl@dir{below}},
+  BT/.code={\def\modeltexbpmn@dsl@dir{above}},
   direction/.is choice,
-  direction/LR/.code={\def\bpmnx@dsl@dir{right}},
-  direction/RL/.code={\def\bpmnx@dsl@dir{left}},
-  direction/TD/.code={\def\bpmnx@dsl@dir{below}},
-  direction/TB/.code={\def\bpmnx@dsl@dir{below}},
-  direction/BT/.code={\def\bpmnx@dsl@dir{above}},
-  gap/.store in=\bpmnx@dsl@gap,
-  node distance/.store in=\bpmnx@dsl@gap,
+  direction/LR/.code={\def\modeltexbpmn@dsl@dir{right}},
+  direction/RL/.code={\def\modeltexbpmn@dsl@dir{left}},
+  direction/TD/.code={\def\modeltexbpmn@dsl@dir{below}},
+  direction/TB/.code={\def\modeltexbpmn@dsl@dir{below}},
+  direction/BT/.code={\def\modeltexbpmn@dsl@dir{above}},
+  gap/.store in=\modeltexbpmn@dsl@gap,
+  node distance/.store in=\modeltexbpmn@dsl@gap,
   colors/.code={\bpmnset{colors=true}},
   nocolors/.code={\bpmnset{colors=false}},
-  fit/.code={\bpmnx@dsl@fittrue\if\relax\detokenize{#1}\relax\else\def\bpmnx@dsl@fitwidth{#1}\fi},
+  fit/.code={\modeltexbpmn@dsl@fittrue\if\relax\detokenize{#1}\relax\else\def\modeltexbpmn@dsl@fitwidth{#1}\fi},
   fit/.default={},
-  max width/.code={\bpmnx@dsl@fittrue\def\bpmnx@dsl@fitwidth{#1}},
-  check crossings/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@tikzopts{bpmn check crossings}},
+  max width/.code={\modeltexbpmn@dsl@fittrue\def\modeltexbpmn@dsl@fitwidth{#1}},
+  check crossings/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@tikzopts{bpmn check crossings}},
   grid x/.code={\bpmnset{grid x=#1}},
   grid y/.code={\bpmnset{grid y=#1}},
   task width/.code={\bpmnset{task width=#1}},
   task height/.code={\bpmnset{task height=#1}},
   font/.code={\bpmnset{font=#1}},
   .unknown/.code={%
-    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \edef\modeltexbpmn@dsl@ukey{\pgfkeyscurrentname}%
     \ifx\pgfkeysnovalue#1%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@tikzopts\expandafter{\bpmnx@dsl@ukey}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@tikzopts\expandafter{\modeltexbpmn@dsl@ukey}%
     \else
-      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@tikzopts\expandafter{\bpmnx@dsl@upair}%
+      \edef\modeltexbpmn@dsl@upair{\modeltexbpmn@dsl@ukey={#1}}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@tikzopts\expandafter{\modeltexbpmn@dsl@upair}%
     \fi
   },
 }
 
 \pgfqkeys{/bpmn/dsl/node}{
-  at/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{at={#1}}},
-  right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{right=#1}},
-  right/.default={of \bpmnx@dsl@last},
-  left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{left=#1}},
-  left/.default={of \bpmnx@dsl@last},
-  above/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above=#1}},
-  above/.default={of \bpmnx@dsl@last},
-  below/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below=#1}},
-  below/.default={of \bpmnx@dsl@last},
-  above right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above right=#1}},
-  above right/.default={of \bpmnx@dsl@last},
-  below right/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below right=#1}},
-  below right/.default={of \bpmnx@dsl@last},
-  above left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{above left=#1}},
-  above left/.default={of \bpmnx@dsl@last},
-  below left/.code={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{below left=#1}},
-  below left/.default={of \bpmnx@dsl@last},
-  cell/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn cell={#1}{#2}}},
-  lane/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn in lane={#1}{#2}}},
-  in lane/.code 2 args={\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn in lane={#1}{#2}}},
-  on/.code args={#1 at #2 #3}{\bpmnx@dsl@placedtrue\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn attach=#1 at #2 #3}},
-  trigger/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=#1}},
-  none/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=none}},
-  message/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=message}},
-  timer/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=timer}},
-  conditional/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=conditional}},
-  signal/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=signal}},
-  multiple/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=multiple}},
-  parallel multiple/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=parallel multiple}},
-  error/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=error}},
-  escalation/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=escalation}},
-  cancel/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=cancel}},
-  compensation/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=compensation}},
-  link/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=link}},
-  terminate/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn trigger=terminate}},
-  non-interrupting/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn non-interrupting}},
-  markers/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers={#1}}},
-  loop/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=loop}},
-  mi parallel/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=miparallel}},
-  mi sequential/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=misequential}},
-  adhoc/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=adhoc}},
-  compensation marker/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn markers=compensationmarker}},
-  collection/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn collection}},
-  caption below/.code={\def\bpmnx@dsl@capstyle{bpmn caption}},
-  caption above/.code={\def\bpmnx@dsl@capstyle{bpmn caption above}},
-  caption left/.code={\def\bpmnx@dsl@capstyle{bpmn caption left}},
-  caption right/.code={\def\bpmnx@dsl@capstyle{bpmn caption right}},
-  caption shift/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@nodeextra{bpmn caption shift={#1}}},
-  for/.store in=\bpmnx@dsl@notefor,
+  at/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{at={#1}}},
+  right/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{right=#1}},
+  right/.default={of \modeltexbpmn@dsl@last},
+  left/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{left=#1}},
+  left/.default={of \modeltexbpmn@dsl@last},
+  above/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{above=#1}},
+  above/.default={of \modeltexbpmn@dsl@last},
+  below/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{below=#1}},
+  below/.default={of \modeltexbpmn@dsl@last},
+  above right/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{above right=#1}},
+  above right/.default={of \modeltexbpmn@dsl@last},
+  below right/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{below right=#1}},
+  below right/.default={of \modeltexbpmn@dsl@last},
+  above left/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{above left=#1}},
+  above left/.default={of \modeltexbpmn@dsl@last},
+  below left/.code={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{below left=#1}},
+  below left/.default={of \modeltexbpmn@dsl@last},
+  cell/.code 2 args={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn cell={#1}{#2}}},
+  lane/.code 2 args={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn in lane={#1}{#2}}},
+  in lane/.code 2 args={\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn in lane={#1}{#2}}},
+  on/.code args={#1 at #2 #3}{\modeltexbpmn@dsl@placedtrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn attach=#1 at #2 #3}},
+  trigger/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=#1}},
+  none/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=none}},
+  message/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=message}},
+  timer/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=timer}},
+  conditional/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=conditional}},
+  signal/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=signal}},
+  multiple/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=multiple}},
+  parallel multiple/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=parallel multiple}},
+  error/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=error}},
+  escalation/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=escalation}},
+  cancel/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=cancel}},
+  compensation/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=compensation}},
+  link/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=link}},
+  terminate/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn trigger=terminate}},
+  non-interrupting/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn non-interrupting}},
+  markers/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers={#1}}},
+  loop/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers=loop}},
+  mi parallel/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers=miparallel}},
+  mi sequential/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers=misequential}},
+  adhoc/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers=adhoc}},
+  compensation marker/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn markers=compensationmarker}},
+  collection/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn collection}},
+  caption below/.code={\def\modeltexbpmn@dsl@capstyle{bpmn caption}},
+  caption above/.code={\def\modeltexbpmn@dsl@capstyle{bpmn caption above}},
+  caption left/.code={\def\modeltexbpmn@dsl@capstyle{bpmn caption left}},
+  caption right/.code={\def\modeltexbpmn@dsl@capstyle{bpmn caption right}},
+  caption shift/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@nodeextra{bpmn caption shift={#1}}},
+  for/.store in=\modeltexbpmn@dsl@notefor,
   .unknown/.code={%
-    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \edef\modeltexbpmn@dsl@ukey{\pgfkeyscurrentname}%
     \ifx\pgfkeysnovalue#1%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@ukey}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@nodeextra\expandafter{\modeltexbpmn@dsl@ukey}%
     \else
-      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@upair}%
+      \edef\modeltexbpmn@dsl@upair{\modeltexbpmn@dsl@ukey={#1}}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@nodeextra\expandafter{\modeltexbpmn@dsl@upair}%
     \fi
   },
 }
 
 \pgfqkeys{/bpmn/dsl/flow}{
-  default/.code={\bpmnx@dsl@usedefaultflowtrue},
-  cond/.code={\bpmnx@dsl@usecondflowtrue},
-  conditional/.code={\bpmnx@dsl@usecondflowtrue},
-  message/.code={\bpmnx@dsl@usemsgflowtrue},
-  assoc/.code={\bpmnx@dsl@useassocflowtrue},
-  directed assoc/.code={\bpmnx@dsl@usedirassocflowtrue},
-  label/.store in=\bpmnx@dsl@flowlabel,
-  above/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{above=#1}},
+  default/.code={\modeltexbpmn@dsl@usedefaultflowtrue},
+  cond/.code={\modeltexbpmn@dsl@usecondflowtrue},
+  conditional/.code={\modeltexbpmn@dsl@usecondflowtrue},
+  message/.code={\modeltexbpmn@dsl@usemsgflowtrue},
+  assoc/.code={\modeltexbpmn@dsl@useassocflowtrue},
+  directed assoc/.code={\modeltexbpmn@dsl@usedirassocflowtrue},
+  label/.store in=\modeltexbpmn@dsl@flowlabel,
+  above/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{above=#1}},
   above/.default={1pt},
-  below/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{below=#1}},
+  below/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{below=#1}},
   below/.default={1pt},
-  left/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{left=#1}},
+  left/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{left=#1}},
   left/.default={1pt},
-  right/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{right=#1}},
+  right/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{right=#1}},
   right/.default={1pt},
-  pos/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{pos=#1}},
-  midway/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{midway}},
-  near start/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{near start}},
-  near end/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{near end}},
-  sloped/.code={\bpmnx@dsl@appendopt\bpmnx@dsl@flowlabelopts{sloped}},
-  hvh/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn hvh={#1}}},
-  vhv/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn vhv={#1}}},
-  via/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bpmn via={#1}}},
-  bend left/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bend left=#1}},
+  pos/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{pos=#1}},
+  midway/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{midway}},
+  near start/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{near start}},
+  near end/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{near end}},
+  sloped/.code={\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@flowlabelopts{sloped}},
+  hvh/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{bpmn hvh={#1}}},
+  vhv/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{bpmn vhv={#1}}},
+  via/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{bpmn via={#1}}},
+  bend left/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{bend left=#1}},
   bend left/.default={20},
-  bend right/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{bend right=#1}},
+  bend right/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{bend right=#1}},
   bend right/.default={20},
-  out/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{out=#1}},
-  in/.code={\bpmnx@dsl@customroutetrue\bpmnx@dsl@appendopt\bpmnx@dsl@routeopts{in=#1}},
+  out/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{out=#1}},
+  in/.code={\modeltexbpmn@dsl@customroutetrue\modeltexbpmn@dsl@appendopt\modeltexbpmn@dsl@routeopts{in=#1}},
   .unknown/.code={%
-    \edef\bpmnx@dsl@ukey{\pgfkeyscurrentname}%
+    \edef\modeltexbpmn@dsl@ukey{\pgfkeyscurrentname}%
     \ifx\pgfkeysnovalue#1%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@flowextra\expandafter{\bpmnx@dsl@ukey}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@flowextra\expandafter{\modeltexbpmn@dsl@ukey}%
     \else
-      \edef\bpmnx@dsl@upair{\bpmnx@dsl@ukey={#1}}%
-      \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@flowextra\expandafter{\bpmnx@dsl@upair}%
+      \edef\modeltexbpmn@dsl@upair{\modeltexbpmn@dsl@ukey={#1}}%
+      \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@flowextra\expandafter{\modeltexbpmn@dsl@upair}%
     \fi
   },
 }
 
 \ExplSyntaxOn
-\cs_new_protected:Npn \bpmnx_dsl_emit_box:nnnnn #1 #2 #3 #4 #5
+\cs_new_protected:Npn \modeltexbpmn_dsl_emit_box:nnnnn #1 #2 #3 #4 #5
   {
-    \bpmnx@dsl@placedfalse
-    \tl_clear:N \bpmnx@dsl@nodeextra
-    \def\bpmnx@dsl@notefor{}
+    \modeltexbpmn@dsl@placedfalse
+    \tl_clear:N \modeltexbpmn@dsl@nodeextra
+    \def\modeltexbpmn@dsl@notefor{}
     \pgfqkeys{/bpmn/dsl/node}{#2}
-    \ifbpmnx@dsl@placed
-      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+    \ifmodeltexbpmn@dsl@placed
+      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \modeltexbpmn@dsl@nodeextra }
     \else
-      \ifbpmnx@dsl@haslast
-        \tl_set:Nx \l_tmpa_tl { #1 , \bpmnx@dsl@dir = of~\bpmnx@dsl@last , \exp_not:V \bpmnx@dsl@nodeextra }
+      \ifmodeltexbpmn@dsl@haslast
+        \tl_set:Nx \l_tmpa_tl { #1 , \modeltexbpmn@dsl@dir = of~\modeltexbpmn@dsl@last , \exp_not:V \modeltexbpmn@dsl@nodeextra }
       \else
-        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \modeltexbpmn@dsl@nodeextra }
       \fi
     \fi
     \use:x { \exp_not:N \node [ \exp_not:V \l_tmpa_tl ] (#3) { \exp_not:n {#4} } ; }
     \int_compare:nNnT {#5} = {1}
       {
-        \tl_set:Nn \bpmnx@dsl@last {#3}
-        \bpmnx@dsl@haslasttrue
+        \tl_set:Nn \modeltexbpmn@dsl@last {#3}
+        \modeltexbpmn@dsl@haslasttrue
       }
   }
 
-\cs_new_protected:Npn \bpmnx_dsl_emit_captioned:nnnnn #1 #2 #3 #4 #5
+\cs_new_protected:Npn \modeltexbpmn_dsl_emit_captioned:nnnnn #1 #2 #3 #4 #5
   {
-    \bpmnx@dsl@placedfalse
-    \tl_clear:N \bpmnx@dsl@nodeextra
-    \def\bpmnx@dsl@capstyle{bpmn~caption}
+    \modeltexbpmn@dsl@placedfalse
+    \tl_clear:N \modeltexbpmn@dsl@nodeextra
+    \def\modeltexbpmn@dsl@capstyle{bpmn~caption}
     \pgfqkeys{/bpmn/dsl/node}{#2}
     \tl_if_blank:nF {#4}
       {
-        \edef\bpmnx@dsl@capopt{\bpmnx@dsl@capstyle={\unexpanded{#4}}}
-        \expandafter\bpmnx@dsl@appendopt\expandafter\bpmnx@dsl@nodeextra\expandafter{\bpmnx@dsl@capopt}
+        \edef\modeltexbpmn@dsl@capopt{\modeltexbpmn@dsl@capstyle={\unexpanded{#4}}}
+        \expandafter\modeltexbpmn@dsl@appendopt\expandafter\modeltexbpmn@dsl@nodeextra\expandafter{\modeltexbpmn@dsl@capopt}
       }
-    \ifbpmnx@dsl@placed
-      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+    \ifmodeltexbpmn@dsl@placed
+      \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \modeltexbpmn@dsl@nodeextra }
     \else
-      \ifbpmnx@dsl@haslast
-        \tl_set:Nx \l_tmpa_tl { #1 , \bpmnx@dsl@dir = of~\bpmnx@dsl@last , \exp_not:V \bpmnx@dsl@nodeextra }
+      \ifmodeltexbpmn@dsl@haslast
+        \tl_set:Nx \l_tmpa_tl { #1 , \modeltexbpmn@dsl@dir = of~\modeltexbpmn@dsl@last , \exp_not:V \modeltexbpmn@dsl@nodeextra }
       \else
-        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \bpmnx@dsl@nodeextra }
+        \tl_set:Nx \l_tmpa_tl { #1 , \exp_not:V \modeltexbpmn@dsl@nodeextra }
       \fi
     \fi
     \use:x { \exp_not:N \node [ \exp_not:V \l_tmpa_tl ] (#3) {} ; }
     \int_compare:nNnT {#5} = {1}
       {
-        \tl_set:Nn \bpmnx@dsl@last {#3}
-        \bpmnx@dsl@haslasttrue
+        \tl_set:Nn \modeltexbpmn@dsl@last {#3}
+        \modeltexbpmn@dsl@haslasttrue
       }
   }
 
-\cs_new_protected:Npn \bpmnx_dsl_opt_caption:nnnn #1 #2 #3 #4
+\cs_new_protected:Npn \modeltexbpmn_dsl_opt_caption:nnnn #1 #2 #3 #4
   {
     \peek_catcode:NTF \c_group_begin_token
-      { \bpmnx_dsl_opt_caption_yes:nnnnn {#1}{#2}{#3}{#4} }
-      { \bpmnx_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{}{#4} }
+      { \modeltexbpmn_dsl_opt_caption_yes:nnnnn {#1}{#2}{#3}{#4} }
+      { \modeltexbpmn_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{}{#4} }
   }
-\cs_new_protected:Npn \bpmnx_dsl_opt_caption_yes:nnnnn #1 #2 #3 #4 #5
-  { \bpmnx_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{#5}{#4} }
+\cs_new_protected:Npn \modeltexbpmn_dsl_opt_caption_yes:nnnnn #1 #2 #3 #4 #5
+  { \modeltexbpmn_dsl_emit_captioned:nnnnn {#1}{#2}{#3}{#5}{#4} }
 
-\tl_new:N \l__bpmnx_flow_tl
-\tl_new:N \l__bpmnx_src_tl
-\tl_new:N \l__bpmnx_dst_tl
-\tl_new:N \l__bpmnx_style_tl
-\tl_new:N \l__bpmnx_op_tl
-\tl_new:N \l__bpmnx_lbl_tl
-\tl_new:N \l__bpmnx_lblopts_tl
-\tl_new:N \l__bpmnx_default_style_tl
+\tl_new:N \l__modeltexbpmn_flow_tl
+\tl_new:N \l__modeltexbpmn_src_tl
+\tl_new:N \l__modeltexbpmn_dst_tl
+\tl_new:N \l__modeltexbpmn_style_tl
+\tl_new:N \l__modeltexbpmn_op_tl
+\tl_new:N \l__modeltexbpmn_lbl_tl
+\tl_new:N \l__modeltexbpmn_lblopts_tl
+\tl_new:N \l__modeltexbpmn_default_style_tl
 
-\cs_new_protected:Npn \__bpmnx_arrow_mark:nn #1 #2 {}
+\cs_new_protected:Npn \__modeltexbpmn_arrow_mark:nn #1 #2 {}
 
-\cs_new_protected:Npn \bpmnx_dsl_flow:nnn #1 #2 #3
+\cs_new_protected:Npn \modeltexbpmn_dsl_flow:nnn #1 #2 #3
   {
-    \bpmnx@dsl@usedefaultflowfalse
-    \bpmnx@dsl@usecondflowfalse
-    \bpmnx@dsl@usemsgflowfalse
-    \bpmnx@dsl@useassocflowfalse
-    \bpmnx@dsl@usedirassocflowfalse
-    \bpmnx@dsl@customroutefalse
-    \tl_clear:N \bpmnx@dsl@flowextra
-    \tl_clear:N \bpmnx@dsl@flowlabel
-    \tl_clear:N \bpmnx@dsl@flowlabelopts
-    \tl_clear:N \bpmnx@dsl@routeopts
-    \tl_set:Nn \l__bpmnx_default_style_tl {#1}
+    \modeltexbpmn@dsl@usedefaultflowfalse
+    \modeltexbpmn@dsl@usecondflowfalse
+    \modeltexbpmn@dsl@usemsgflowfalse
+    \modeltexbpmn@dsl@useassocflowfalse
+    \modeltexbpmn@dsl@usedirassocflowfalse
+    \modeltexbpmn@dsl@customroutefalse
+    \tl_clear:N \modeltexbpmn@dsl@flowextra
+    \tl_clear:N \modeltexbpmn@dsl@flowlabel
+    \tl_clear:N \modeltexbpmn@dsl@flowlabelopts
+    \tl_clear:N \modeltexbpmn@dsl@routeopts
+    \tl_set:Nn \l__modeltexbpmn_default_style_tl {#1}
     \pgfqkeys{/bpmn/dsl/flow}{#2}
-    \ifbpmnx@dsl@usedefaultflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~default~flow} \fi
-    \ifbpmnx@dsl@usecondflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~conditional~flow} \fi
-    \ifbpmnx@dsl@usemsgflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~message~flow} \fi
-    \ifbpmnx@dsl@useassocflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~association} \fi
-    \ifbpmnx@dsl@usedirassocflow \tl_set:Nn \l__bpmnx_default_style_tl {bpmn~directed~association} \fi
-    \tl_set:Nn \l__bpmnx_flow_tl {#3}
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -|=> } { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {-|} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { |=> }  { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {|-} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -|> }  { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {-|} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { |-> }  { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {|-} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { <>-> } { \__bpmnx_arrow_mark:nn {bpmn~conditional~flow} {--} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -.-> } { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { => }   { \__bpmnx_arrow_mark:nn {bpmn~default~flow} {--} }
-    \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \bpmnx@dsl@tildearrow { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
+    \ifmodeltexbpmn@dsl@usedefaultflow \tl_set:Nn \l__modeltexbpmn_default_style_tl {bpmn~default~flow} \fi
+    \ifmodeltexbpmn@dsl@usecondflow \tl_set:Nn \l__modeltexbpmn_default_style_tl {bpmn~conditional~flow} \fi
+    \ifmodeltexbpmn@dsl@usemsgflow \tl_set:Nn \l__modeltexbpmn_default_style_tl {bpmn~message~flow} \fi
+    \ifmodeltexbpmn@dsl@useassocflow \tl_set:Nn \l__modeltexbpmn_default_style_tl {bpmn~association} \fi
+    \ifmodeltexbpmn@dsl@usedirassocflow \tl_set:Nn \l__modeltexbpmn_default_style_tl {bpmn~directed~association} \fi
+    \tl_set:Nn \l__modeltexbpmn_flow_tl {#3}
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { -|=> } { \__modeltexbpmn_arrow_mark:nn {bpmn~default~flow} {-|} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { |=> }  { \__modeltexbpmn_arrow_mark:nn {bpmn~default~flow} {|-} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { -|> }  { \__modeltexbpmn_arrow_mark:nn {USE_DEFAULT} {-|} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { |-> }  { \__modeltexbpmn_arrow_mark:nn {USE_DEFAULT} {|-} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { <>-> } { \__modeltexbpmn_arrow_mark:nn {bpmn~conditional~flow} {--} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { -.-> } { \__modeltexbpmn_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { => }   { \__modeltexbpmn_arrow_mark:nn {bpmn~default~flow} {--} }
+    \exp_args:NNV \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl \modeltexbpmn@dsl@tildearrow { \__modeltexbpmn_arrow_mark:nn {bpmn~message~flow} {--} }
     \tl_set:Nx \l_tmpa_tl { \c_tilde_str > }
-    \exp_args:NNV \tl_replace_all:Nnn \l__bpmnx_flow_tl \l_tmpa_tl { \__bpmnx_arrow_mark:nn {bpmn~message~flow} {--} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { ..> }  { \__bpmnx_arrow_mark:nn {bpmn~directed~association} {--} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { .. }   { \__bpmnx_arrow_mark:nn {bpmn~association} {--} }
-    \tl_replace_all:Nnn \l__bpmnx_flow_tl { -> }   { \__bpmnx_arrow_mark:nn {USE_DEFAULT} {--} }
-    \exp_after:wN \__bpmnx_parse_first:w \l__bpmnx_flow_tl \__bpmnx_arrow_mark:nn {END}{} \q_stop
+    \exp_args:NNV \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl \l_tmpa_tl { \__modeltexbpmn_arrow_mark:nn {bpmn~message~flow} {--} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { ..> }  { \__modeltexbpmn_arrow_mark:nn {bpmn~directed~association} {--} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { .. }   { \__modeltexbpmn_arrow_mark:nn {bpmn~association} {--} }
+    \tl_replace_all:Nnn \l__modeltexbpmn_flow_tl { -> }   { \__modeltexbpmn_arrow_mark:nn {USE_DEFAULT} {--} }
+    \exp_after:wN \__modeltexbpmn_parse_first:w \l__modeltexbpmn_flow_tl \__modeltexbpmn_arrow_mark:nn {END}{} \q_stop
   }
 
-\cs_new_protected:Npn \__bpmnx_parse_first:w #1 \__bpmnx_arrow_mark:nn #2 #3 #4 \q_stop
+\cs_new_protected:Npn \__modeltexbpmn_parse_first:w #1 \__modeltexbpmn_arrow_mark:nn #2 #3 #4 \q_stop
   {
-    \tl_set:Nn \l__bpmnx_src_tl {#1}
-    \tl_trim_spaces:N \l__bpmnx_src_tl
+    \tl_set:Nn \l__modeltexbpmn_src_tl {#1}
+    \tl_trim_spaces:N \l__modeltexbpmn_src_tl
     \str_if_eq:nnF {#2} {END}
-      { \__bpmnx_parse_hop:nnn {#2} {#3} {#4} }
+      { \__modeltexbpmn_parse_hop:nnn {#2} {#3} {#4} }
   }
 
-\cs_new_protected:Npn \__bpmnx_parse_hop:nnn #1 #2 #3
+\cs_new_protected:Npn \__modeltexbpmn_parse_hop:nnn #1 #2 #3
   {
     \str_if_eq:nnTF {#1} {USE_DEFAULT}
-      { \tl_set_eq:NN \l__bpmnx_style_tl \l__bpmnx_default_style_tl }
-      { \tl_set:Nn \l__bpmnx_style_tl {#1} }
-    \tl_set:Nn \l__bpmnx_op_tl {#2}
-    \__bpmnx_split_next:w #3 \q_stop
+      { \tl_set_eq:NN \l__modeltexbpmn_style_tl \l__modeltexbpmn_default_style_tl }
+      { \tl_set:Nn \l__modeltexbpmn_style_tl {#1} }
+    \tl_set:Nn \l__modeltexbpmn_op_tl {#2}
+    \__modeltexbpmn_split_next:w #3 \q_stop
   }
 
-\cs_new_protected:Npn \__bpmnx_split_next:w #1 \__bpmnx_arrow_mark:nn #2 #3 #4 \q_stop
+\cs_new_protected:Npn \__modeltexbpmn_split_next:w #1 \__modeltexbpmn_arrow_mark:nn #2 #3 #4 \q_stop
   {
-    \tl_set:Nn \l__bpmnx_dst_tl {#1}
-    \tl_trim_spaces:N \l__bpmnx_dst_tl
-    \tl_clear:N \l__bpmnx_lbl_tl
-    \exp_args:NV \__bpmnx_extract_label:n \l__bpmnx_dst_tl
-    \tl_if_empty:NT \l__bpmnx_lbl_tl
-      { \tl_set_eq:NN \l__bpmnx_lbl_tl \bpmnx@dsl@flowlabel }
-    \__bpmnx_emit_hop:
-    \tl_set_eq:NN \l__bpmnx_src_tl \l__bpmnx_dst_tl
+    \tl_set:Nn \l__modeltexbpmn_dst_tl {#1}
+    \tl_trim_spaces:N \l__modeltexbpmn_dst_tl
+    \tl_clear:N \l__modeltexbpmn_lbl_tl
+    \exp_args:NV \__modeltexbpmn_extract_label:n \l__modeltexbpmn_dst_tl
+    \tl_if_empty:NT \l__modeltexbpmn_lbl_tl
+      { \tl_set_eq:NN \l__modeltexbpmn_lbl_tl \modeltexbpmn@dsl@flowlabel }
+    \__modeltexbpmn_emit_hop:
+    \tl_set_eq:NN \l__modeltexbpmn_src_tl \l__modeltexbpmn_dst_tl
     \str_if_eq:nnF {#2} {END}
-      { \__bpmnx_parse_hop:nnn {#2} {#3} {#4} }
+      { \__modeltexbpmn_parse_hop:nnn {#2} {#3} {#4} }
   }
 
-\cs_new_protected:Npn \__bpmnx_extract_label:n #1
+\cs_new_protected:Npn \__modeltexbpmn_extract_label:n #1
   {
     \tl_if_head_eq_charcode:nNT {#1} |
-      { \__bpmnx_grab_pipe:w #1 \q_stop }
+      { \__modeltexbpmn_grab_pipe:w #1 \q_stop }
   }
 
-\cs_new_protected:Npn \__bpmnx_grab_pipe:w | #1 | #2 \q_stop
+\cs_new_protected:Npn \__modeltexbpmn_grab_pipe:w | #1 | #2 \q_stop
   {
-    \tl_set:Nn \l__bpmnx_lbl_tl {#1}
-    \tl_set:Nn \l__bpmnx_dst_tl {#2}
-    \tl_trim_spaces:N \l__bpmnx_dst_tl
+    \tl_set:Nn \l__modeltexbpmn_lbl_tl {#1}
+    \tl_set:Nn \l__modeltexbpmn_dst_tl {#2}
+    \tl_trim_spaces:N \l__modeltexbpmn_dst_tl
   }
 
-\cs_new_protected:Npn \__bpmnx_emit_hop:
+% An id may carry an anchor, \texttt{b.west}, \texttt{b.w}, \texttt{b.ne}: the short forms are mapped to the TikZ anchors.
+\cs_new_protected:Npn \__modeltexbpmn_anchor:N #1
+  { \exp_after:wN \__modeltexbpmn_anchor_aux:w #1 .. \q_stop #1 }
+\cs_new_protected:Npn \__modeltexbpmn_anchor_aux:w #1 . #2 . #3 \q_stop #4
   {
-    \tl_if_empty:NTF \bpmnx@dsl@flowextra
-      { \tl_set_eq:NN \l_tmpa_tl \l__bpmnx_style_tl }
-      { \tl_set:Nx \l_tmpa_tl { \exp_not:V \l__bpmnx_style_tl , \exp_not:V \bpmnx@dsl@flowextra } }
-    \tl_if_empty:NTF \l__bpmnx_lbl_tl
+    \tl_if_empty:nF {#2}
+      {
+        \tl_set:Nx #4
+          {
+            \exp_not:n {#1} .
+            \str_case:nnF {#2}
+              {
+                {n}{north} {s}{south} {e}{east} {w}{west}
+                {ne}{north~east} {nw}{north~west} {se}{south~east} {sw}{south~west}
+              }
+              { \exp_not:n {#2} }
+          }
+      }
+  }
+
+\cs_new_protected:Npn \__modeltexbpmn_emit_hop:
+  {
+    \__modeltexbpmn_anchor:N \l__modeltexbpmn_src_tl
+    \__modeltexbpmn_anchor:N \l__modeltexbpmn_dst_tl
+    \tl_if_empty:NTF \modeltexbpmn@dsl@flowextra
+      { \tl_set_eq:NN \l_tmpa_tl \l__modeltexbpmn_style_tl }
+      { \tl_set:Nx \l_tmpa_tl { \exp_not:V \l__modeltexbpmn_style_tl , \exp_not:V \modeltexbpmn@dsl@flowextra } }
+    \tl_if_empty:NTF \l__modeltexbpmn_lbl_tl
       { \tl_clear:N \l_tmpb_tl }
       {
-        \tl_if_empty:NTF \bpmnx@dsl@flowlabelopts
+        \tl_if_empty:NTF \modeltexbpmn@dsl@flowlabelopts
           {
-            \str_if_eq:VnTF \l__bpmnx_op_tl {|-}
-              { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, pos=0.75, above=1pt} }
+            \str_if_eq:VnTF \l__modeltexbpmn_op_tl {|-}
+              { \tl_set:Nn \l__modeltexbpmn_lblopts_tl {bpmn~label, pos=0.75, above=1pt} }
               {
-                \str_if_eq:VnTF \l__bpmnx_op_tl {-|}
-                  { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, pos=0.25, above=1pt} }
-                  { \tl_set:Nn \l__bpmnx_lblopts_tl {bpmn~label, midway, above=1pt} }
+                \str_if_eq:VnTF \l__modeltexbpmn_op_tl {-|}
+                  { \tl_set:Nn \l__modeltexbpmn_lblopts_tl {bpmn~label, pos=0.25, above=1pt} }
+                  { \tl_set:Nn \l__modeltexbpmn_lblopts_tl {bpmn~label, midway, above=1pt} }
               }
           }
-          { \tl_set:Nx \l__bpmnx_lblopts_tl { bpmn~label , \exp_not:V \bpmnx@dsl@flowlabelopts } }
+          { \tl_set:Nx \l__modeltexbpmn_lblopts_tl { bpmn~label , \exp_not:V \modeltexbpmn@dsl@flowlabelopts } }
         \tl_set:Nx \l_tmpb_tl
-          { node [ \exp_not:V \l__bpmnx_lblopts_tl ] { \exp_not:V \l__bpmnx_lbl_tl } }
+          { node [ \exp_not:V \l__modeltexbpmn_lblopts_tl ] { \exp_not:V \l__modeltexbpmn_lbl_tl } }
       }
-    \ifbpmnx@dsl@customroute
+    \ifmodeltexbpmn@dsl@customroute
       \use:x
         {
           \exp_not:N \draw [ \exp_not:V \l_tmpa_tl ]
-            (\exp_not:V \l__bpmnx_src_tl)
-            to [ \exp_not:V \bpmnx@dsl@routeopts ]
+            (\exp_not:V \l__modeltexbpmn_src_tl)
+            to [ \exp_not:V \modeltexbpmn@dsl@routeopts ]
             \exp_not:V \l_tmpb_tl
-            (\exp_not:V \l__bpmnx_dst_tl) ;
+            (\exp_not:V \l__modeltexbpmn_dst_tl) ;
         }
     \else
       \use:x
         {
           \exp_not:N \draw [ \exp_not:V \l_tmpa_tl ]
-            (\exp_not:V \l__bpmnx_src_tl)
-            \exp_not:V \l__bpmnx_op_tl
-            (\exp_not:V \l__bpmnx_dst_tl)
+            (\exp_not:V \l__modeltexbpmn_src_tl)
+            \exp_not:V \l__modeltexbpmn_op_tl
+            (\exp_not:V \l__modeltexbpmn_dst_tl)
             \exp_not:V \l_tmpb_tl ;
         }
     \fi
   }
 
-\cs_new_protected:Npn \bpmnx@dsl@activate
+\cs_new_protected:Npn \modeltexbpmn@dsl@activate
   {
     \DeclareDocumentCommand \cursor { m }
-      { \tl_set:Nn \bpmnx@dsl@last {##1} \bpmnx@dsl@haslasttrue }
+      { \tl_set:Nn \modeltexbpmn@dsl@last {##1} \modeltexbpmn@dsl@haslasttrue }
     \DeclareDocumentCommand \from { m }
-      { \tl_set:Nn \bpmnx@dsl@last {##1} \bpmnx@dsl@haslasttrue }
+      { \tl_set:Nn \modeltexbpmn@dsl@last {##1} \modeltexbpmn@dsl@haslasttrue }
     \DeclareDocumentCommand \start { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~start~event} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~start~event} {##1} {##2} {1} }
     \DeclareDocumentCommand \catch { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~intermediate~catch~event} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~intermediate~catch~event} {##1} {##2} {1} }
     \DeclareDocumentCommand \throw { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~intermediate~throw~event} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~intermediate~throw~event} {##1} {##2} {1} }
     \DeclareDocumentCommand \boundary { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~boundary~event} {##1} {##2} {0} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~boundary~event} {##1} {##2} {0} }
     \DeclareDocumentCommand \endevent { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
     \DeclareDocumentCommand \finish { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~end~event} {##1} {##2} {1} }
     \DeclareDocumentCommand \task { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \usertask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~user~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~user~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \servicetask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~service~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~service~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \manualtask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~manual~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~manual~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \scripttask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~script~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~script~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \sendtask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~send~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~send~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \receivetask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~receive~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~receive~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \ruletask { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~business~rule~task} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~business~rule~task} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \subprocess { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~subprocess} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~subprocess} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \callactivity { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~call~activity} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~call~activity} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \transaction { O{} m m }
-      { \bpmnx_dsl_emit_box:nnnnn {bpmn~transaction} {##1} {##2} {##3} {1} }
+      { \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~transaction} {##1} {##2} {##3} {1} }
     \DeclareDocumentCommand \xor { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~exclusive~gateway} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~exclusive~gateway} {##1} {##2} {1} }
     \DeclareDocumentCommand \andgw { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~parallel~gateway} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~parallel~gateway} {##1} {##2} {1} }
     \DeclareDocumentCommand \orgw { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~inclusive~gateway} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~inclusive~gateway} {##1} {##2} {1} }
     \DeclareDocumentCommand \complexgw { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~complex~gateway} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~complex~gateway} {##1} {##2} {1} }
     \DeclareDocumentCommand \eventgw { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~event-based~gateway} {##1} {##2} {1} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~event-based~gateway} {##1} {##2} {1} }
     \DeclareDocumentCommand \dataobject { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~object} {##1} {##2} {0} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~data~object} {##1} {##2} {0} }
     \DeclareDocumentCommand \datainput { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~input} {##1} {##2} {0} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~data~input} {##1} {##2} {0} }
     \DeclareDocumentCommand \dataoutput { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~output} {##1} {##2} {0} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~data~output} {##1} {##2} {0} }
     \DeclareDocumentCommand \datastore { O{} m }
-      { \bpmnx_dsl_opt_caption:nnnn {bpmn~data~store} {##1} {##2} {0} }
+      { \modeltexbpmn_dsl_opt_caption:nnnn {bpmn~data~store} {##1} {##2} {0} }
     \DeclareDocumentCommand \note { O{} m m }
       {
-        \bpmnx_dsl_emit_box:nnnnn {bpmn~text~annotation} {##1} {##2} {##3} {0}
-        \tl_if_empty:NF \bpmnx@dsl@notefor
-          { \draw[bpmn~association] (##2.west) -- (\bpmnx@dsl@notefor); }
+        \modeltexbpmn_dsl_emit_box:nnnnn {bpmn~text~annotation} {##1} {##2} {##3} {0}
+        \tl_if_empty:NF \modeltexbpmn@dsl@notefor
+          { \draw[bpmn~association] (##2.west) -- (\modeltexbpmn@dsl@notefor); }
       }
     \DeclareDocumentCommand \pool { O{} m m m m }
       { \bpmnpool[##1]{##2}{##3}{##4}{##5} }
     \DeclareDocumentCommand \flow { O{} m }
-      { \bpmnx_dsl_flow:nnn {bpmn~sequence~flow} {##1} {##2} }
+      { \modeltexbpmn_dsl_flow:nnn {bpmn~sequence~flow} {##1} {##2} }
     \DeclareDocumentCommand \msgflow { O{} m }
-      { \bpmnx_dsl_flow:nnn {bpmn~message~flow} {##1} {##2} }
+      { \modeltexbpmn_dsl_flow:nnn {bpmn~message~flow} {##1} {##2} }
     \DeclareDocumentCommand \assoc { O{} m }
-      { \bpmnx_dsl_flow:nnn {bpmn~directed~association} {##1} {##2} }
+      { \modeltexbpmn_dsl_flow:nnn {bpmn~directed~association} {##1} {##2} }
   }
 
 \NewDocumentEnvironment{bpmndiagram}{ O{} }
   {
     \begingroup
-    \bpmnx@dsl@fitfalse
-    \bpmnx@dsl@haslastfalse
-    \def\bpmnx@dsl@dir{right}
-    \def\bpmnx@dsl@gap{1.1cm}
-    \def\bpmnx@dsl@fitwidth{\linewidth}
-    \tl_clear:N \bpmnx@dsl@tikzopts
-    \tl_clear:N \bpmnx@dsl@last
+    \modeltexbpmn@dsl@fitfalse
+    \modeltexbpmn@dsl@haslastfalse
+    \def\modeltexbpmn@dsl@dir{right}
+    \def\modeltexbpmn@dsl@gap{1.1cm}
+    \def\modeltexbpmn@dsl@fitwidth{\linewidth}
+    \tl_clear:N \modeltexbpmn@dsl@tikzopts
+    \tl_clear:N \modeltexbpmn@dsl@last
     \pgfqkeys{/bpmn/dsl/env}{#1}
-    \ifbpmnx@dsl@fit
-      \begin{lrbox}{\bpmnx@dsl@box}
+    \ifmodeltexbpmn@dsl@fit
+      \begin{lrbox}{\modeltexbpmn@dsl@box}
     \fi
-    \tl_if_empty:NTF \bpmnx@dsl@tikzopts
-      { \begin{tikzpicture}[node~distance=\bpmnx@dsl@gap] }
+    \tl_if_empty:NTF \modeltexbpmn@dsl@tikzopts
+      { \begin{tikzpicture}[node~distance=\modeltexbpmn@dsl@gap] }
       {
         \use:x
           {
-            \exp_not:N \begin{tikzpicture}[node~distance=\exp_not:V \bpmnx@dsl@gap, \exp_not:V \bpmnx@dsl@tikzopts]
+            \exp_not:N \begin{tikzpicture}[node~distance=\exp_not:V \modeltexbpmn@dsl@gap, \exp_not:V \modeltexbpmn@dsl@tikzopts]
           }
       }
-    \bpmnx@dsl@activate
+    \modeltexbpmn@dsl@activate
   }
   {
     \end{tikzpicture}
-    \ifbpmnx@dsl@fit
+    \ifmodeltexbpmn@dsl@fit
       \end{lrbox}
-      \bpmnfit[\bpmnx@dsl@fitwidth]{\usebox\bpmnx@dsl@box}
+      \bpmnfit[\modeltexbpmn@dsl@fitwidth]{\usebox\modeltexbpmn@dsl@box}
     \fi
     \endgroup
   }
 \ExplSyntaxOff
-\tikzset{bpmn dsl/.style={execute at begin picture={\bpmnx@dsl@haslastfalse\bpmnx@dsl@activate}}}
-%    \end{bpmnxcode}
+\tikzset{bpmn dsl/.style={execute at begin picture={\modeltexbpmn@dsl@haslastfalse\modeltexbpmn@dsl@activate}}}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</package>
 % \fi
 % \section{Implementation of the \TikZ\ library}\label{sec:impl-lib}
 %
-% All drawing code lives in \texttt{tikzlibrarybpmnx.code.tex}, so that the package can
-% also be used as a plain \TikZ\ library (\verb|\usetikzlibrary{bpmnx}|) in documents
-% that do not load \textsf{bpmnx.sty}, such as \textsf{beamer} presentations or
+% All drawing code lives in \texttt{tikzlibrarymodeltex-bpmn.code.tex}, so that the package can
+% also be used as a plain \TikZ\ library (\verb|\usetikzlibrary{modeltex-bpmn}|) in documents
+% that do not load \textsf{modeltex-bpmn.sty}, such as \textsf{beamer} presentations or
 % \textsf{standalone} figures. Internal names start with \cs{bpmn@}; \TikZ\ makes
 % \texttt{@} a letter while a library is loaded, as \LaTeX\ does for packages.
 % The file starts by loading the \TikZ\ libraries it needs:
@@ -1515,12 +1539,12 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=1,lastline=4]
-%% ===== bpmnx: TikZ library for BPMN 2.0 =====
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=4]
+%% ===== modeltex-bpmn: TikZ library for BPMN 2.0 =====
 \usetikzlibrary{arrows.meta,shapes.geometric,calc,positioning,fit,backgrounds,%
   decorations.markings,intersections}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -1545,7 +1569,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=5,lastline=52]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=5,lastline=52]
 %% ---------- 1. Parameters ----------
 \def\bpmnset#1{\pgfqkeys{/bpmn}{#1}}
 \newif\ifbpmn@colors
@@ -1598,7 +1622,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
   colors=false,
 }
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -1618,12 +1642,12 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=57,lastline=4]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=57,lastline=4]
 %% ---------- 2. Infrastructure ----------
 %% bpmn after: draws after the node (for objects without their own fill)
 \tikzset{bpmn after/.style={append after command={\pgfextra{%
   \let\bpmn@n\tikzlastnode\pgfinterruptpath#1\endpgfinterruptpath}}}}
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -1652,7 +1676,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=61,lastline=140]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=61,lastline=140]
 %% ---------- 3. Icons ----------
 \pgfqkeys{/bpmn/icon}{
   size/.store in=\bpmn@is, size=3.6mm,
@@ -1668,7 +1692,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
       draw=\bpmn@glyph, line join=round, every path/.append style={solid}]
     \useasboundingbox (-0.5,-0.5) rectangle (0.5,0.5);
     \expandafter\ifx\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\relax
-      \pgfutil@packagewarning{bpmnx}{Unknown icon: #2}%
+      \pgfutil@packagewarning{modeltexbpmn}{Unknown icon: #2}%
     \else\csname bpmn@glyph@\bpmn@glyphname{#2}\endcsname\fi
   \end{tikzpicture}}}
 \expandafter\def\csname bpmn@alias@business rule\endcsname{businessrule}
@@ -1793,7 +1817,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \def\bpmn@glyph@gweventbasedstart{\draw (0,0) circle (0.44) \bpmn@pentagon{0.22};}
 \def\bpmn@glyph@gwparallelevent{\draw (0,0) circle (0.44) \bpmn@pluspath{0.07}{0.25};}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -1829,7 +1853,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=201,lastline=77]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=201,lastline=77]
 %% ---------- 4. Activities ----------
 \tikzset{
   bpmn activity/.style={draw=\bpmn@taskdraw, fill=\bpmn@taskfill, line width=\bpmn@lw,
@@ -1902,12 +1926,12 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
   \pgfmathsetmacro\bpmn@dh{\pgf@y-\bpmn@taskh-2*\bpmn@lw}%
   \pgfmathparse{(\bpmn@dw>0.5||\bpmn@dh>0.5)?1:0}%
   \ifnum\pgfmathresult=1
-    \pgfutil@packagewarning{bpmnx}{Activity larger than the standard size
+    \pgfutil@packagewarning{modeltexbpmn}{Activity larger than the standard size
       (\bpmn@taskw\space x \bpmn@taskh): text too long? Shorten the
       text or adjust 'task width'/'task height'}%
   \fi}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -1943,7 +1967,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=278,lastline=69]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=278,lastline=69]
 %% ---------- 5. Events ----------
 \def\bpmn@position{start}
 \tikzset{
@@ -2009,11 +2033,11 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
   \edef\bpmn@tmp{\noexpand\pgfutil@in@{,#1,}{\csname
       bpmn@allowed@\bpmn@position\endcsname}}\bpmn@tmp
   \ifpgfutil@in@\else
-    \pgfutil@packagewarning{bpmnx}{Trigger '#1' is not allowed at position '\bpmn@position'
+    \pgfutil@packagewarning{modeltexbpmn}{Trigger '#1' is not allowed at position '\bpmn@position'
         (OMG BPMN 2.0.2)}%
   \fi}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2026,7 +2050,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=347,lastline=17]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=347,lastline=17]
 %% ---------- 6. Gateways ----------
 \tikzset{
   bpmn gateway/.style={diamond, aspect=1, minimum size=\bpmn@gwsize, inner sep=0pt,
@@ -2044,7 +2068,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
       bpmn gateway marker=eventbasedstart},
   bpmn parallel event-based gateway/.style={bpmn gateway, bpmn gateway marker=parallelevent},
 }
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2062,7 +2086,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=364,lastline=41]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=364,lastline=41]
 %% ---------- 7. Data ----------
 \tikzset{
   bpmn data object/.style={rectangle, draw=none, minimum width=7mm, minimum height=9.5mm,
@@ -2104,7 +2128,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
       radius=\bpmn@rx,y radius=\bpmn@ry];
   \end{scope}}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2115,7 +2139,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=405,lastline=11]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=405,lastline=11]
 %% ---------- 8. Artifacts ----------
 \tikzset{
   bpmn text annotation/.style={rectangle, draw=none, align=left, inner sep=1.5mm,
@@ -2127,7 +2151,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
     dash pattern=on 6pt off 2pt on 1pt off 2pt, inner sep=3mm},
 }
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2161,7 +2185,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=416,lastline=76]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=416,lastline=76]
 %% ---------- 9. Connectors ----------
 \tikzset{
   bpmn flow base/.style={draw=\bpmn@line, line width=\bpmn@lw, rounded corners=1.5mm,
@@ -2232,13 +2256,13 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
             bpmnflow\bpmn@j, total=\noexpand\bpmn@t}]
           \noexpand\pgfextra{\noexpand\xdef\noexpand\bpmn@tot{\noexpand\bpmn@t}};}\bpmn@tmp
         \ifnum\bpmn@tot>0
-          \pgfutil@packagewarning{bpmnx}{Flows \bpmn@i\space and \bpmn@j\space
+          \pgfutil@packagewarning{modeltexbpmn}{Flows \bpmn@i\space and \bpmn@j\space
             (drawing order) cross or touch at \bpmn@tot\space point(s)}%
         \fi
       \fi}}%
   \fi}
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2258,7 +2282,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=492,lastline=81]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=492,lastline=81]
 %% ---------- 10. Pools and lanes ----------
 %% \bpmnpool[<options>]{<label>}{<left x>,<top y>}{<width>}
 %%          {<id>/<label>/<height>, ...}
@@ -2340,7 +2364,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
     minimum height=1cm, font=\bpmn@font},
 }
 %%
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
@@ -2354,7 +2378,7 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=573,lastline=21]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=573,lastline=21]
 %% ---------- 11. Choreography and conversation ----------
 \tikzset{
   bpmn choreography task/.style 2 args={rectangle, rounded corners=\bpmn@taskr,
@@ -2376,11 +2400,11 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
       yshift=1mm]south:{\bpmnicon[size=2.4mm, line width={0.6*\bpmn@lw}]{subprocess}}}},
   bpmn call conversation/.style={bpmn conversation, line width={2.5*\bpmn@lw}},
 }
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</library>
 % \fi
-% \section{The Lua reader \texttt{bpmnx.lua}}\label{sec:impl-lua}
+% \section{The Lua reader \texttt{modeltex-bpmn.lua}}\label{sec:impl-lua}
 %
 % The reader turns a model drawn in another tool into \TikZ\ code for this package.
 % It is written in Lua~5.3 because Lua is the only interpreter present in every
@@ -2394,43 +2418,43 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % The program is organised as a pipeline. A \emph{reader} for each input format (BPMN
 % or XPDL) builds an \emph{intermediate model} made of plain Lua tables; a single
 % \emph{writer} turns that model into a \texttt{tikzpicture}. Two entry points use
-% the pipeline: \texttt{bpmnx.convert}, which returns the pictures, and
-% \texttt{bpmnx.cache}, which writes them to the cache files read by \cs{includebpmn}.
+% the pipeline: \texttt{modeltex-bpmn.convert}, which returns the pictures, and
+% \texttt{modeltex-bpmn.cache}, which writes them to the cache files read by \cs{includebpmn}.
 % The module starts by creating the table that will be returned to \texttt{require}
 % and a few local shortcuts.
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=1,lastline=21]
--- bpmnx.lua -- BPMN model reader for the bpmnx package
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=1,lastline=21]
+-- modeltex-bpmn.lua -- BPMN model reader for the modeltexbpmn package
 --
 -- Reads BPMN 2.0 XML (.bpmn: bpmn.io, Camunda, Signavio), Bizagi Modeler
--- (.bpm) and XPDL 2.2 (.xpdl) and writes TikZ code that uses the bpmnx styles.
+-- (.bpm) and XPDL 2.2 (.xpdl) and writes TikZ code that uses the modeltexbpmn styles.
 --
 -- Two ways of use:
 --   * inside LuaLaTeX, called by the package command \includebpmn;
 --   * on the command line, with the texlua that comes with TeX:
---       texlua bpmnx.lua input.bpmn [-o output.tex] [--standalone]
+--       texlua modeltex-bpmn.lua input.bpmn [-o output.tex] [--standalone]
 --              [--scale 0.025] [--font footnotesize] [--colors] [--cache]
 --
 -- Uses only what is built into LuaTeX (Lua 5.3, zlib and md5). XML and zip
 -- are read by code of its own. The output equals that of bpmn2tikz.py.
 -- License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 
-local bpmnx = { version = "1.0.1" }
+local modeltexbpmn = { version = "1.0.2" }
 
 -- local shortcuts: in Lua, locals are faster than globals
 local floor, format = math.floor, string.format
 local insert, concat = table.insert, table.concat
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
 % \subsection{Messages}
 %
 % Messages behave differently in the two modes. Inside a document they must reach the
-% log in the form \texttt{Package bpmnx Warning: \dots}, which Overleaf and
+% log in the form \texttt{Package modeltex-bpmn Warning: \dots}, which Overleaf and
 % \texttt{latexmk} recognise and list; on the command line they go to the standard
 % error stream. The mode is detected by the presence of \texttt{tex.print}: the
 % \texttt{texlua} interpreter also has a \texttt{tex} table, but that function only
@@ -2442,7 +2466,7 @@ local insert, concat = table.insert, table.concat
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=22,lastline=27]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=22,lastline=27]
 -- Are we inside a document? texlua also has the 'tex' table, but without
 -- 'tex.print', which only exists while a document is being typeset.
 local in_tex = (tex ~= nil and texio ~= nil and tex.print ~= nil)
@@ -2451,10 +2475,10 @@ local in_tex = (tex ~= nil and texio ~= nil and tex.print ~= nil)
 -- Overleaf and latexmk recognise; on the command line, goes to stderr.
 local function warn(msg)
   if in_tex then
-    texio.write_nl("term and log", "Package bpmnx Warning: " .. msg)
+    texio.write_nl("term and log", "Package modeltexbpmn Warning: " .. msg)
     texio.write_nl("term and log", "")
   else
-    io.stderr:write("bpmnx: warning: " .. msg .. "\n")
+    io.stderr:write("modeltexbpmn: warning: " .. msg .. "\n")
   end
 end
 
@@ -2462,15 +2486,15 @@ end
 -- cache file does not appear); on the command line, stops the program.
 local function fail(msg)
   if in_tex then
-    texio.write_nl("term and log", "Package bpmnx Error: " .. msg)
+    texio.write_nl("term and log", "Package modeltexbpmn Error: " .. msg)
     texio.write_nl("term and log", "")
     return nil
   end
-  io.stderr:write("bpmnx: error: " .. msg .. "\n")
+  io.stderr:write("modeltexbpmn: error: " .. msg .. "\n")
   os.exit(1)
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2491,7 +2515,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=49,lastline=21]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=49,lastline=21]
 -- utf8.char exists in Lua 5.3; the fallback only covers ASCII
 local utf8char = utf8 and utf8.char or function(c) return string.char(c % 256) end
 
@@ -2513,7 +2537,7 @@ local function localname(name)
   return name:match(":([^:]+)$") or name
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2530,7 +2554,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=70,lastline=59]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=70,lastline=59]
 -- Parses the XML text and returns the root element. Each element is a table
 --   { tag = local name, attr = {attributes}, kids = {children}, text = text }
 -- Reading jumps from '<' to '<' and keeps a stack of open elements.
@@ -2590,7 +2614,7 @@ local function parse_xml(s)
   return root.kids[1]
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2603,7 +2627,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=129,lastline=31]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=129,lastline=31]
 -- Queries on the tree, equivalent to those of Python's ElementTree.
 
 -- el and all its descendants, in preorder (like Element.iter())
@@ -2635,7 +2659,7 @@ local function children(el, tag)
   return r
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2658,7 +2682,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=160,lastline=40]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=160,lastline=40]
 -- Reads a zip archive held in a string and returns
 --   files = { [name] = content },  order = { names in archive order }
 -- Uses the central directory (at the end of the archive) to find each entry
@@ -2699,7 +2723,7 @@ local function unzip(data)
   return files, order
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2708,7 +2732,7 @@ end
 % Both readers produce the same structure, so the writer does not need to know the
 % input format. A \emph{shape} is anything drawn in a box: activity, event, gateway,
 % data object or artifact. Its \texttt{style} field already holds the name of the
-% \textsf{bpmnx} style, and \texttt{trigger} and \texttt{markers} hold the values of the
+% \textsf{modeltex-bpmn} style, and \texttt{trigger} and \texttt{markers} hold the values of the
 % \texttt{bpmn trigger} and \texttt{bpmn markers} keys. An \emph{edge} is a connector
 % with its list of points. A \emph{container} is a pool or a lane. All coordinates are
 % the pixels of the source file, with the $y$ axis pointing down, as in the files.
@@ -2716,7 +2740,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=200,lastline=38]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=200,lastline=38]
 -- Intermediate model, the same for all input formats.
 -- Coordinates in pixels of the source file, with the y axis pointing down.
 
@@ -2724,7 +2748,7 @@ end
 local function Shape(id, kind, name, x, y, w, h)
   return { id = id, kind = kind, name = name or "",
            x = x or 0, y = y or 0, w = w or 0, h = h or 0,
-           style = "",          -- bpmnx style, e.g. "bpmn user task"
+           style = "",          -- modeltexbpmn style, e.g. "bpmn user task"
            trigger = nil,       -- event trigger: "message", "timer" ...
            markers = {},        -- bottom markers: "loop", "adhoc" ...
            label = nil,         -- label box {x, y, w, h}, if any
@@ -2755,7 +2779,7 @@ local function num(v, default)
   return tonumber(v) or default or 0
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2769,8 +2793,8 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=238,lastline=32]
--- Translation of BPMN 2.0 element names into bpmnx styles.
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=238,lastline=32]
+-- Translation of BPMN 2.0 element names into modeltexbpmn styles.
 local TASKS = {
   task = "bpmn task", userTask = "bpmn user task",
   manualTask = "bpmn manual task", serviceTask = "bpmn service task",
@@ -2802,7 +2826,7 @@ local function bounds(el)
   return { num(b.attr.x), num(b.attr.y), num(b.attr.width), num(b.attr.height) }
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2820,7 +2844,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=270,lastline=36]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=270,lastline=36]
 -- Converts the <definitions> root into a Diagram. The graphical part (BPMNDI)
 -- says where each thing is; the semantic part says what it is. They are linked
 -- by the bpmnElement attribute, which holds the id of the semantic element.
@@ -2857,7 +2881,7 @@ local function read_bpmn(root)
           local s = Shape(ref, kind, name, bb[1], bb[2], bb[3], bb[4])
           s.label = lb
           local ok = true                       -- false: element skipped
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2870,7 +2894,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=306,lastline=22]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=306,lastline=22]
           if TASKS[kind] then
             s.style = TASKS[kind]
             if kind == "subProcess" or kind == "transaction"
@@ -2893,7 +2917,7 @@ local function read_bpmn(root)
             if el.attr.isForCompensation == "true" then
               insert(s.markers, "compensationmarker")
             end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2904,7 +2928,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=328,lastline=12]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=328,lastline=12]
           elseif GATEWAYS[kind] then
             s.style = GATEWAYS[kind]
             -- the X of the exclusive gateway is optional in the notation
@@ -2917,7 +2941,7 @@ local function read_bpmn(root)
                         and "bpmn parallel event-based gateway"
                         or "bpmn exclusive event-based gateway"
             end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2931,7 +2955,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=340,lastline=29]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=340,lastline=29]
           elseif kind:match("Event$") then
             -- trigger: no definition = none; several = multiple
             local defs = {}
@@ -2961,7 +2985,7 @@ local function read_bpmn(root)
             else
               s.style = "bpmn intermediate catch event"
             end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -2972,7 +2996,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=369,lastline=28]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=369,lastline=28]
           elseif kind == "dataObjectReference" or kind == "dataObject" then
             s.style = "bpmn data object"
             -- the collection is marked on the data object, not on the reference
@@ -3001,7 +3025,7 @@ local function read_bpmn(root)
       end
     end
   end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3016,7 +3040,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=397,lastline=40]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=397,lastline=40]
   -- Connectors: <BPMNEdge> with the <di:waypoint> points.
   for _, edg in ipairs(all) do
     if edg.tag == "BPMNEdge" then
@@ -3057,7 +3081,7 @@ local function read_bpmn(root)
   return d
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3078,8 +3102,8 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=437,lastline=62]
--- Translation of XPDL 2.2 (Bizagi) names into bpmnx styles.
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=437,lastline=62]
+-- Translation of XPDL 2.2 (Bizagi) names into modeltexbpmn styles.
 local XPDL_TASKS = {
   TaskUser = "bpmn user task", TaskManual = "bpmn manual task",
   TaskService = "bpmn service task", TaskScript = "bpmn script task",
@@ -3141,7 +3165,7 @@ local function cgi(el)
   return {}, nil
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3155,7 +3179,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=499,lastline=33]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=499,lastline=33]
 local function read_xpdl(root)
   local d = Diagram()
   -- Pools and lanes. In Bizagi, lane coordinates are relative to the pool;
@@ -3189,7 +3213,7 @@ local function read_xpdl(root)
       end
     end
   end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3206,7 +3230,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=532,lastline=68]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=532,lastline=68]
   -- Activities. In XPDL, events and gateways are also <Activity>: the kind
   -- is given by the child <Event>, <Route> or <Implementation>.
   for _, act in ipairs(find_all(root, "Activity")) do
@@ -3275,7 +3299,7 @@ local function read_xpdl(root)
       insert(d.shapes, s)
     end
   end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3285,7 +3309,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=600,lastline=26]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=600,lastline=26]
   -- Data objects and data stores (those at (0,0) were not drawn in the
   -- diagram) and artifacts (annotations and groups).
   for _, pair in ipairs({ { "DataObject", "bpmn data object" },
@@ -3312,7 +3336,7 @@ local function read_xpdl(root)
       insert(d.shapes, s)
     end
   end
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3322,7 +3346,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=626,lastline=28]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=626,lastline=28]
   -- Transitions (sequence flows), message flows and associations.
   for _, t in ipairs(find_all(root, "Transition")) do
     local pts, lab = cgi(t)
@@ -3351,7 +3375,7 @@ local function read_xpdl(root)
   return d
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3366,7 +3390,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=654,lastline=29]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=654,lastline=29]
 -- Detects the format from the content and returns the list of diagrams.
 --   * starts with "PK": Bizagi zip; each .diag is another zip, holding the
 --     Diagram.xml of one page;
@@ -3396,7 +3420,7 @@ local function load_data(data)
   return nil, "unrecognised format: " .. root.tag
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3416,7 +3440,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=683,lastline=56]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=683,lastline=56]
 -- LaTeX special characters and their replacements.
 local SPECIAL = {
   ["\\"] = "\\textbackslash{}", ["&"] = "\\&", ["%"] = "\\%", ["$"] = "\\$",
@@ -3473,7 +3497,7 @@ local EDGE_STYLES = {
   dataInputAssociation = "bpmn data association",
   dataOutputAssociation = "bpmn data association" }
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3486,7 +3510,7 @@ local EDGE_STYLES = {
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=739,lastline=32]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=739,lastline=32]
 -- Writes one diagram as a tikzpicture. k = centimetres per pixel.
 local function write_diagram(d, k, font, colors)
   local out = {}
@@ -3510,16 +3534,16 @@ local function write_diagram(d, k, font, colors)
   local tw, th = mode(tw_list, 100), mode(th_list, 80)
   local ev, gw = mode(ev_list, 36), mode(gw_list, 50)
 
-  emit("% generated by bpmnx.lua " .. bpmnx.version .. " -- edit freely")
+  emit("% generated by modeltex-bpmn.lua " .. modeltexbpmn.version .. " -- edit freely")
   emit("\\begin{tikzpicture}[font=\\" .. font .. "]")
-  -- the bpmnx diamond diagonal is larger than the file box: 0.85
+  -- the modeltexbpmn diamond diagonal is larger than the file box: 0.85
   local opts = { "task width=" .. L(tw), "task height=" .. L(th), "event size=" .. L(ev),
     "gateway size=" .. L(gw * 0.85), "font=\\" .. font, "label font=\\scriptsize",
     "pool band width=" .. L(30) }
   if colors then insert(opts, "colors") end
   emit("\\bpmnset{" .. concat(opts, ", ") .. "}")
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3529,7 +3553,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=771,lastline=18]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=771,lastline=18]
   -- pools (black boxes become a node; open ones, \bpmnpoolbox) and lanes
   for _, p in ipairs(d.pools) do
     if p.blackbox then
@@ -3548,7 +3572,7 @@ local function write_diagram(d, k, font, colors)
       P(l.x, l.y + l.h), P(l.x + l.w, l.y), texify(l.name)))
   end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3562,7 +3586,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=789,lastline=65]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=789,lastline=65]
   -- Drawing order: groups and expanded subprocesses first (they stay behind),
   -- boundary events last (they sit on the activity border). The original
   -- index breaks ties, because table.sort is not stable.
@@ -3628,7 +3652,7 @@ local function write_diagram(d, k, font, colors)
     end
   end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3638,7 +3662,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=854,lastline=29]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=854,lastline=29]
   -- connectors: the points of the file joined by straight segments
   for _, e in ipairs(d.edges) do
     if #e.points < 2 then
@@ -3668,7 +3692,7 @@ local function write_diagram(d, k, font, colors)
   return concat(out, "\n")
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3681,7 +3705,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=883,lastline=44]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=883,lastline=44]
 -- Reading and writing whole files (binary mode: the content may be a zip,
 -- and UTF-8 must pass untouched).
 local function read_file(path)
@@ -3724,21 +3748,21 @@ local function stem(path) return (path:gsub("%.[^./\\]*$", "")) end
 -- complete document for the --standalone option
 local STANDALONE = "\\documentclass[border=5mm]{standalone}\n" ..
   "\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n" ..
-  "\\usepackage{bpmnx}\n\\begin{document}\n%s\n\\end{document}\n"
+  "\\usepackage{modeltex-bpmn}\n\\begin{document}\n%s\n\\end{document}\n"
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
-% \texttt{bpmnx.convert} joins the pieces: locate and read the file, detect the format,
+% \texttt{modeltex-bpmn.convert} joins the pieces: locate and read the file, detect the format,
 % write one picture per diagram and report the warnings collected by the readers and
 % the writer.
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=927,lastline=15]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=927,lastline=15]
 -- Converts a file; returns the list of pictures (one per diagram).
-function bpmnx.convert(path, scale, font, colors)
+function modeltexbpmn.convert(path, scale, font, colors)
   local real = locate(path)
   if not real then return nil, "file not found: " .. path end
   local data = read_file(real)
@@ -3752,15 +3776,15 @@ function bpmnx.convert(path, scale, font, colors)
   return pics
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
-% \texttt{bpmnx.cache} is the function called by \cs{includebpmn}. It writes one file
+% \texttt{modeltex-bpmn.cache} is the function called by \cs{includebpmn}. It writes one file
 % with all diagrams and one file per diagram, so that the option \texttt{diagram=N}
-% only needs to choose a file name. Each picture is wrapped in \cs{bpmnxpicture}, which
+% only needs to choose a file name. Each picture is wrapped in \cs{modeltexbpmnpicture}, which
 % the package defines to apply the \texttt{width} and \texttt{max width} options, and the
-% pictures are separated by \cs{bpmnxsep}. The first line of the cache is a signature
+% pictures are separated by \cs{modeltexbpmnsep}. The first line of the cache is a signature
 % with the checksum of the model and the options that change the output; when it is
 % unchanged, the cache is reused, which keeps repeated compilations fast. The same
 % file can be produced on the command line, which is how pdf\LaTeX\ and Xe\LaTeX\ users
@@ -3768,42 +3792,42 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=942,lastline=34]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=942,lastline=34]
 -- Called by \includebpmn. Writes
---   x.bpmn.tex    all diagrams, separated by \bpmnxsep
+--   x.bpmn.tex    all diagrams, separated by \modeltexbpmnsep
 --   x.bpmn-N.tex  only diagram N
--- with each picture inside \bpmnxpicture{...}, which applies width/max width.
+-- with each picture inside \modeltexbpmnpicture{...}, which applies width/max width.
 -- The first line keeps the signature (md5 of the model and options); if it
 -- did not change, nothing is redone. Returns the number of diagrams (0 on error).
-function bpmnx.cache(path, scale, font, colors)
+function modeltexbpmn.cache(path, scale, font, colors)
   scale = tonumber(scale) or 0.025
   font = (font and font ~= "") and font or "footnotesize"
   local real = locate(path)
   if not real then fail("file not found: " .. path); return 0 end
   local data = read_file(real)
-  local sig = format("%% bpmnx-cache md5=%s scale=%s font=%s colors=%s",
+  local sig = format("%% modeltexbpmn-cache md5=%s scale=%s font=%s colors=%s",
     hexmd5(data), tostring(scale), font, tostring(colors and true or false))
   local old = read_file(path .. ".tex")
   if old and old:sub(1, #sig) == sig then       -- cache is up to date
     return tonumber(old:match("diagrams=(%d+)")) or 1
   end
-  local pics, err = bpmnx.convert(path, scale, font, colors)
+  local pics, err = modeltexbpmn.convert(path, scale, font, colors)
   if not pics then fail(err); return 0 end
   local header = sig .. format(" diagrams=%d\n", #pics)
   local wrapped = {}
   for i, pic in ipairs(pics) do
-    wrapped[i] = "\\bpmnxpicture{%\n" .. pic .. "}"
+    wrapped[i] = "\\modeltexbpmnpicture{%\n" .. pic .. "}"
     if not write_file(format("%s-%d.tex", path, i), header .. wrapped[i] .. "\n") then
       fail("could not write " .. path .. "-" .. i .. ".tex"); return 0
     end
   end
-  if not write_file(path .. ".tex", header .. concat(wrapped, "\n\\bpmnxsep\n") .. "\n") then
+  if not write_file(path .. ".tex", header .. concat(wrapped, "\n\\modeltexbpmnsep\n") .. "\n") then
     fail("could not write " .. path .. ".tex"); return 0
   end
   return #pics
 end
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3817,8 +3841,8 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxlua,firstnumber=976,lastline=43]
--- Command line: texlua bpmnx.lua input [options]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=976,lastline=43]
+-- Command line: texlua modeltex-bpmn.lua input [options]
 local function main(args)
   local input, output, standalone, cache, colors
   local scale, font = 0.025, "footnotesize"
@@ -3831,9 +3855,9 @@ local function main(args)
     elseif a == "--font" then i = i + 1; font = args[i]
     elseif a == "--colors" then colors = true
     elseif a == "--cache" then cache = true
-    elseif a == "--version" then print("bpmnx.lua " .. bpmnx.version); return
+    elseif a == "--version" then print("modeltex-bpmn.lua " .. modeltexbpmn.version); return
     elseif a == "-h" or a == "--help" then
-      print("usage: texlua bpmnx.lua input.(bpmn|bpm|xpdl) [-o output.tex] [--standalone]\n" ..
+      print("usage: texlua modeltex-bpmn.lua input.(bpmn|bpm|xpdl) [-o output.tex] [--standalone]\n" ..
             "       [--scale 0.025] [--font footnotesize] [--colors] [--cache]")
       return
     else input = a end
@@ -3841,27 +3865,27 @@ local function main(args)
   end
   if not input then fail("give the input file (see --help)") end
   if cache then                                 -- same cache as \includebpmn
-    local n = bpmnx.cache(input, scale, font, colors)
-    io.stderr:write(format("bpmnx: %d diagram(s) in %s.tex\n", n, input))
+    local n = modeltexbpmn.cache(input, scale, font, colors)
+    io.stderr:write(format("modeltexbpmn: %d diagram(s) in %s.tex\n", n, input))
     return
   end
-  local pics, err = bpmnx.convert(input, scale, font, colors)
+  local pics, err = modeltexbpmn.convert(input, scale, font, colors)
   if not pics then fail(err) end
   local body = concat(pics, "\n\n")
   if standalone then body = format(STANDALONE, body) end
   output = output or (stem(input) .. ".tex")
   if not write_file(output, body .. "\n") then fail("could not write " .. output) end
-  io.stderr:write(format("bpmnx: %d diagram(s) written to %s\n", #pics, output))
+  io.stderr:write(format("modeltexbpmn: %d diagram(s) written to %s\n", #pics, output))
 end
 
 -- Runs main only when this file is the program called by texlua; when it is
 -- loaded with require (by \includebpmn), it just returns the module.
-if not in_tex and arg and arg[0] and arg[0]:match("bpmnx%.lua$") then
+if not in_tex and arg and arg[0] and arg[0]:match("modeltexbpmn%.lua$") then
   main(arg)
 end
 
-return bpmnx
-%    \end{bpmnxcode}
+return modeltexbpmn
+%    \end{modeltexbpmncode}
 % \iffalse
 %</lua>
 % \fi
@@ -3879,10 +3903,10 @@ return bpmnx
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=1,lastline=22]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=1,lastline=22]
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""bpmn2tikz -- converts BPMN models into TikZ code for the bpmnx package.
+"""bpmn2tikz -- converts BPMN models into TikZ code for the modeltexbpmn package.
 
 Input formats:
   * BPMN 2.0 XML with BPMNDI (.bpmn): bpmn.io, Camunda Modeler, Signavio etc.
@@ -3893,16 +3917,16 @@ Usage:
   python bpmn2tikz.py input.bpmn [-o output.tex] [--standalone] [--scale 0.025]
                       [--font footnotesize] [--colors]
 
-Uses only the Python 3 standard library. Does the same as bpmnx.lua, the
+Uses only the Python 3 standard library. Does the same as modeltex-bpmn.lua, the
 reader used by the \\includebpmn command; both produce the same code.
 License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 """
 import argparse, collections, io, os, re, sys, zipfile
 import xml.etree.ElementTree as ET
 
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -3914,7 +3938,7 @@ VERSION = "1.0.1"
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=23,lastline=37]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=23,lastline=37]
 # Intermediate model, the same for all input formats.
 # Coordinates in pixels of the source file, with the y axis pointing down.
 class Shape:
@@ -3922,7 +3946,7 @@ class Shape:
     def __init__(self, sid, kind, name="", x=0.0, y=0.0, w=0.0, h=0.0):
         self.id, self.kind, self.name = sid, kind, name or ""
         self.x, self.y, self.w, self.h = x, y, w, h
-        self.style = ""        # bpmnx style, e.g. "bpmn user task"
+        self.style = ""        # modeltexbpmn style, e.g. "bpmn user task"
         self.trigger = None    # event trigger: "message", "timer" ...
         self.markers = []      # bottom markers: "loop", "adhoc" ...
         self.label = None      # label box (x, y, w, h), if any
@@ -3952,7 +3976,7 @@ class Diagram:
         self.shapes, self.edges, self.pools, self.lanes = [], [], [], []
         self.warnings = []
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -3965,7 +3989,7 @@ class Diagram:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=60,lastline=40]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=60,lastline=40]
 # BPMN 2.0 namespaces used in ElementTree searches.
 NS = {"bpmn": "http://www.omg.org/spec/BPMN/20100524/MODEL",
       "bpmndi": "http://www.omg.org/spec/BPMN/20100524/DI",
@@ -3973,7 +3997,7 @@ NS = {"bpmn": "http://www.omg.org/spec/BPMN/20100524/MODEL",
       "di": "http://www.omg.org/spec/DD/20100524/DI"}
 B = "{%s}" % NS["bpmn"]
 
-# Translation of BPMN 2.0 element names into bpmnx styles.
+# Translation of BPMN 2.0 element names into modeltexbpmn styles.
 TASKS = {"task": "bpmn task", "userTask": "bpmn user task",
          "manualTask": "bpmn manual task", "serviceTask": "bpmn service task",
          "scriptTask": "bpmn script task", "sendTask": "bpmn send task",
@@ -4006,7 +4030,7 @@ def bounds(el):
         return None
     return tuple(float(b.get(k)) for k in ("x", "y", "width", "height"))
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4018,7 +4042,7 @@ def bounds(el):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=100,lastline=35]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=100,lastline=35]
 def read_bpmn(root):
     """Converts the <definitions> root into a Diagram.
 
@@ -4054,7 +4078,7 @@ def read_bpmn(root):
             continue
         s = Shape(ref, kind, name, *bb)
         s.label = lb
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4065,7 +4089,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=135,lastline=18]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=135,lastline=18]
         if kind in TASKS:
             s.style = TASKS[kind]
             if kind in ("subProcess", "transaction", "adHocSubProcess"):
@@ -4084,7 +4108,7 @@ def read_bpmn(root):
                 s.markers.append("misequential" if seq else "miparallel")
             if el.get("isForCompensation") == "true":
                 s.markers.append("compensationmarker")
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4092,7 +4116,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=153,lastline=11]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=153,lastline=11]
         elif kind in GATEWAYS:
             s.style = GATEWAYS[kind]
             # the X of the exclusive gateway is optional in the notation
@@ -4104,7 +4128,7 @@ def read_bpmn(root):
                     s.style = "bpmn parallel event-based gateway"
                 else:
                     s.style = "bpmn exclusive event-based gateway"
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4113,7 +4137,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=164,lastline=27]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=164,lastline=27]
         elif kind.endswith("Event"):
             # trigger: no definition = none; several = multiple
             defs = [EVENTDEFS[local(c.tag)] for c in el if local(c.tag) in EVENTDEFS]
@@ -4141,7 +4165,7 @@ def read_bpmn(root):
                            else "bpmn boundary event non-interrupting")
             else:
                 s.style = "bpmn intermediate catch event"
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4150,7 +4174,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=191,lastline=26]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=191,lastline=26]
         elif kind in ("dataObjectReference", "dataObject"):
             s.style = "bpmn data object"
             # the collection is marked on the data object, not on the reference
@@ -4177,7 +4201,7 @@ def read_bpmn(root):
             d.warnings.append("unsupported element: %s (%s)" % (kind, ref))
             continue
         d.shapes.append(s)
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4186,7 +4210,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=217,lastline=31]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=217,lastline=31]
     # Connectors: <BPMNEdge> with the <di:waypoint> points.
     for edg in root.iter("{%s}BPMNEdge" % NS["bpmndi"]):
         ref = edg.get("bpmnElement")
@@ -4218,7 +4242,7 @@ def read_bpmn(root):
         d.edges.append(e)
     return d
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4231,8 +4255,8 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=248,lastline=59]
-# Translation of XPDL 2.2 (Bizagi) names into bpmnx styles.
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=248,lastline=59]
+# Translation of XPDL 2.2 (Bizagi) names into modeltexbpmn styles.
 XPDL_TASKS = {"TaskUser": "bpmn user task", "TaskManual": "bpmn manual task",
               "TaskService": "bpmn service task", "TaskScript": "bpmn script task",
               "TaskSend": "bpmn send task", "TaskReceive": "bpmn receive task",
@@ -4291,7 +4315,7 @@ def cgi(el):
         return pts, lab
     return [], None
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4301,7 +4325,7 @@ def cgi(el):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=307,lastline=28]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=307,lastline=28]
 def read_xpdl(root):
     """Converts an XPDL <Package> (one Bizagi page) into a Diagram."""
     d = Diagram()
@@ -4330,7 +4354,7 @@ def read_xpdl(root):
                 d.lanes.append(Container(l.get("Id"), "lane", l.get("Name"),
                                          px + lx - band, py + ly,
                                          lw + band, lh, band=band))
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4339,7 +4363,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=335,lastline=58]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=335,lastline=58]
     # Activities. In XPDL, events and gateways are also <Activity>: the kind
     # is given by the child <Event>, <Route> or <Implementation>.
     for act in xfind_all(root, "Activity"):
@@ -4398,7 +4422,7 @@ def read_xpdl(root):
                 seq = mi is not None and mi.get("MI_Ordering") == "Sequential"
                 s.markers.append("misequential" if seq else "miparallel")
         d.shapes.append(s)
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4406,7 +4430,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=393,lastline=24]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=393,lastline=24]
     # Data objects and data stores (those at (0,0) were not drawn in the
     # diagram) and artifacts (annotations and groups).
     for tag, style in (("DataObject", "bpmn data object"),
@@ -4431,7 +4455,7 @@ def read_xpdl(root):
         s = Shape(a.get("Id"), t, text, x, y, w, h)
         s.style = art_styles.get(t, "bpmn text annotation")
         d.shapes.append(s)
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4439,7 +4463,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=417,lastline=23]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=417,lastline=23]
     # Transitions (sequence flows), message flows and associations.
     for t in xfind_all(root, "Transition"):
         pts, lab = cgi(t)
@@ -4463,7 +4487,7 @@ def read_xpdl(root):
         d.edges.append(Edge(a.get("Id"), kind, a.get("Source"), a.get("Target"), "", pts))
     return d
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4476,7 +4500,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=440,lastline=24]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=440,lastline=24]
 def load(path):
     """Detects the format from the content and returns the list of diagrams.
 
@@ -4501,7 +4525,7 @@ def load(path):
         return [read_xpdl(root)]
     raise SystemExit("unrecognised format: %s" % local(root.tag))
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4513,7 +4537,7 @@ def load(path):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=464,lastline=34]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=464,lastline=34]
 # LaTeX special characters and their replacements.
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -4548,7 +4572,7 @@ EDGE_STYLES = {"sequenceFlow": "bpmn sequence flow",
                "dataInputAssociation": "bpmn data association",
                "dataOutputAssociation": "bpmn data association"}
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4556,7 +4580,7 @@ EDGE_STYLES = {"sequenceFlow": "bpmn sequence flow",
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=498,lastline=37]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=498,lastline=37]
 class Writer:
     """Writes one diagram as a tikzpicture; k = centimetres per pixel."""
     def __init__(self, d, scale, font, colors):
@@ -4586,7 +4610,7 @@ class Writer:
         gw = mode([s.w for s in d.shapes if "gateway" in s.style], 50)
         self.emit("%% generated by bpmn2tikz %s -- edit freely" % VERSION)
         self.emit(r"\begin{tikzpicture}[font=\%s]" % self.font)
-        # the bpmnx diamond diagonal is larger than the file box: 0.85
+        # the modeltexbpmn diamond diagonal is larger than the file box: 0.85
         opts = ["task width=%s" % self.L(tw), "task height=%s" % self.L(th),
                 "event size=%s" % self.L(ev), "gateway size=%s" % self.L(gw * 0.85),
                 "font=\\%s" % self.font, "label font=\\scriptsize",
@@ -4594,7 +4618,7 @@ class Writer:
         if self.colors:
             opts.append("colors")
         self.emit(r"\bpmnset{%s}" % ", ".join(opts))
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4602,7 +4626,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=535,lastline=15]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=535,lastline=15]
         # pools (black boxes become a node; open ones, \bpmnpoolbox) and lanes
         for p in d.pools:
             if p.blackbox:
@@ -4618,7 +4642,7 @@ class Writer:
             self.emit(r"\begin{scope}\bpmnset{pool band width=%s}" % self.L(l.band))
             self.emit(r"\bpmnlanebox{%s}{%s}{%s}\end{scope}"
                       % (self.P(l.x, l.y + l.h), self.P(l.x + l.w, l.y), tex(l.name)))
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4627,7 +4651,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=550,lastline=68]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=550,lastline=68]
         # drawing order: groups and expanded subprocesses first (they stay
         # behind), boundary events last; sorted() is stable
         def layer(s):
@@ -4696,7 +4720,7 @@ class Writer:
                 self.emit(r"\node[bpmn label, below=1pt of %s, text width=2.4cm] {%s};"
                           % (nid, text))
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4704,7 +4728,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=618,lastline=22]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=618,lastline=22]
     def edge(self, e):
         """Writes one connector: the points of the file joined by segments."""
         if len(e.points) < 2:
@@ -4727,7 +4751,7 @@ class Writer:
                 pos = self.P((x1 + x2) / 2, (y1 + y2) / 2 - 8)
             self.emit(r"\node[bpmn label] at %s {%s};" % (pos, tex(e.name)))
 
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4735,16 +4759,16 @@ class Writer:
 %
 % \texttt{argparse} defines the options and the help text. The converter writes the
 % editable \texttt{.tex} file; the cache used by \cs{includebpmn} is produced by
-% \texttt{bpmnx.lua --cache}.
+% \texttt{modeltex-bpmn.lua --cache}.
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxpy,firstnumber=640,lastline=40]
+%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=640,lastline=40]
 # complete document for the --standalone option
 STANDALONE = r"""\documentclass[border=5mm]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{bpmnx}
+\usepackage{modeltex-bpmn}
 \begin{document}
 """ + "%s" + r"""
 \end{document}
@@ -4753,7 +4777,7 @@ STANDALONE = r"""\documentclass[border=5mm]{standalone}
 def main(argv=None):
     """Command line: python bpmn2tikz.py input [options]."""
     ap = argparse.ArgumentParser(
-        description="Converts BPMN 2.0 (.bpmn), Bizagi (.bpm) or XPDL into TikZ/bpmnx.")
+        description="Converts BPMN 2.0 (.bpmn), Bizagi (.bpm) or XPDL into TikZ/modeltexbpmn.")
     ap.add_argument("input")
     ap.add_argument("-o", "--output", help="output file (default: input with .tex)")
     ap.add_argument("--standalone", action="store_true",
@@ -4762,7 +4786,7 @@ def main(argv=None):
                     help="cm per pixel (default 0.025)")
     ap.add_argument("--font", default="footnotesize",
                     help="activity font (default footnotesize)")
-    ap.add_argument("--colors", action="store_true", help="turns on the bpmnx default colours")
+    ap.add_argument("--colors", action="store_true", help="turns on the modeltexbpmn default colours")
     ap.add_argument("--version", action="version", version="bpmn2tikz " + VERSION)
     a = ap.parse_args(argv)
     pics = []
@@ -4780,7 +4804,7 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</converter>
 % \fi
@@ -4796,13 +4820,13 @@ if __name__ == "__main__":
 % \iffalse
 %<*latexmkrc>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxperl,firstnumber=1,lastline=19]
-# latexmkrc -- bpmnx
+%    \begin{modeltexbpmncode}[style=modeltexbpmnperl,firstnumber=1,lastline=19]
+# latexmkrc -- modeltexbpmn
 # Works on Overleaf, MiKTeX and TeX Live.
-# Local use: `latexmk` compiles the manual (bpmnx.dtx) and the quick reference.
-# On Overleaf the main document is main.tex (which does \input{bpmnx.dtx}).
+# Local use: `latexmk` compiles the manual (modeltex-bpmn.dtx) and the quick reference.
+# On Overleaf the main document is main.tex (which does \input{modeltex-bpmn.dtx}).
 
-@default_files = ('bpmnx.dtx', 'bpmnx-quickref.tex');
+@default_files = ('modeltex-bpmn.dtx', 'modeltex-bpmn-quickref.tex');
 
 $pdf_mode = 4;              # lualatex -> PDF (\includebpmn reads .bpmn/.bpm); 1 = pdflatex
 $bibtex_use = 2;            # runs BibTeX when needed and deletes the .bbl on cleanup
@@ -4816,39 +4840,39 @@ $hash_calc_ignore_pattern{'bib'} = '^';
 $clean_ext = 'hd glo gls ilg ind idx out synctex.gz run.xml bcf';
 # Files removed by `latexmk -C`
 $clean_full_ext = 'pdf';
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</latexmkrc>
 % \fi
-% \subsection{\texttt{bpmnx.ins}}
+% \subsection{\texttt{modeltex-bpmn.ins}}
 %
-% The classic installation file, for those who prefer \texttt{latex bpmnx.ins} to
+% The classic installation file, for those who prefer \texttt{latex modeltex-bpmn.ins} to
 % compiling the \texttt{.dtx}.
 % \iffalse
 %<*ins>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=1,lastline=20]
-%% bpmnx.ins -- classic installation: latex bpmnx.ins (or lualatex; not plain tex)
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=20]
+%% modeltex-bpmn.ins -- classic installation: latex modeltex-bpmn.ins (or lualatex; not plain tex)
 \input docstrip.tex
 \keepsilent
 \askforoverwritefalse
 \preamble
 
-bpmnx -- BPMN 2.0 diagrams with TikZ
+modeltexbpmn -- BPMN 2.0 diagrams with TikZ
 Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 Distributed under the LaTeX Project Public License, version 1.3c or later.
-GENERATED FILE: do not edit; change bpmnx.dtx instead.
+GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 
 \endpreamble
-\generate{\file{bpmnx-quickref.tex}{\from{bpmnx.dtx}{quickref}}}
+\generate{\file{modeltex-bpmn-quickref.tex}{\from{modeltex-bpmn.dtx}{quickref}}}
 \nopreamble\nopostamble
-\generate{\file{bpmnx.sty}{\from{bpmnx.dtx}{package}}
-          \file{tikzlibrarybpmnx.code.tex}{\from{bpmnx.dtx}{library}}
-          \file{bpmnx.lua}{\from{bpmnx.dtx}{lua}}
-          \file{bpmn2tikz.py}{\from{bpmnx.dtx}{converter}}
-          \file{bpmnx.bib}{\from{bpmnx.dtx}{bib}}}
+\generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
+          \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
+          \file{modeltex-bpmn.lua}{\from{modeltex-bpmn.dtx}{lua}}
+          \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
+          \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}}
 \endbatchfile
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</ins>
 % \fi
@@ -4858,8 +4882,8 @@ GENERATED FILE: do not edit; change bpmnx.dtx instead.
 % \iffalse
 %<*readme>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxplain,firstnumber=1,lastline=42]
-# bpmnx - BPMN 2.0 diagrams with TikZ
+%    \begin{modeltexbpmncode}[style=modeltexbpmnplain,firstnumber=1,lastline=42]
+# modeltexbpmn - BPMN 2.0 diagrams with TikZ
 
 LaTeX package for drawing BPMN 2.0 diagrams (OMG/ISO 19510) with TikZ:
 activities, all events (with validation of the trigger matrix), gateways, data,
@@ -4868,21 +4892,21 @@ and off (per type and per box), absolute, relative, grid and lane placement, a
 rule for boundary events, routes with intermediate points, movable labels, and
 warnings for task size and flow crossings.
 
-Everything is in `bpmnx.dtx`, written as a literate program: package, library,
-manual, examples, quick reference, bibliography, the reader `bpmnx.lua`, the
+Everything is in `modeltex-bpmn.dtx`, written as a literate program: package, library,
+manual, examples, quick reference, bibliography, the reader `modeltex-bpmn.lua`, the
 converter `bpmn2tikz.py` and `latexmkrc`.
 
 ## Compiling
 
     latexmk                 # manual and quick reference (MiKTeX or TeX Live)
 
-or `lualatex bpmnx.dtx`, `bibtex bpmnx`, `lualatex bpmnx.dtx` (twice). On Overleaf,
-the main document is `main.tex` (`\input{bpmnx.dtx}`) with the LuaLaTeX compiler;
+or `lualatex modeltex-bpmn.dtx`, `bibtex modeltexbpmn`, `lualatex modeltex-bpmn.dtx` (twice). On Overleaf,
+the main document is `main.tex` (`\input{modeltex-bpmn.dtx}`) with the LuaLaTeX compiler;
 `quickref.tex` compiles the quick reference.
 
 ## Using
 
-    \usepackage{bpmnx}      % or \usepackage[colors]{bpmnx}
+    \usepackage{modeltex-bpmn}      % or \usepackage[colors]{modeltex-bpmn}
 
 ## Including models from other tools
 
@@ -4893,50 +4917,50 @@ With LuaLaTeX (Overleaf or MiKTeX, no shell-escape):
 
 With pdfLaTeX/XeLaTeX, write the cache first (`texlua` comes with MiKTeX and TeX Live):
 
-    texlua bpmnx.lua model.bpmn --cache
+    texlua modeltex-bpmn.lua model.bpmn --cache
 
 For an editable `.tex` file:
 
-    texlua bpmnx.lua model.bpmn --standalone
+    texlua modeltex-bpmn.lua model.bpmn --standalone
     python bpmn2tikz.py model.bpmn --standalone     # same output
 
 License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</readme>
 % \fi
 % \subsection{\texttt{quickref.tex}}
 %
 % Overleaf can only choose files of the project as main document, and
-% \texttt{bpmnx-quickref.tex} only exists after a compilation. This small file extracts
+% \texttt{modeltex-bpmn-quickref.tex} only exists after a compilation. This small file extracts
 % the package, the library and the quick reference and typesets the sheet. It is
 % generated here for completeness, but on Overleaf it must be in the project.
 % \iffalse
 %<*overleafqr>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=1,lastline=13]
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=13]
 %% quickref.tex -- compiles the quick reference on Overleaf
-%% (Menu > Main document: quickref.tex). Extracts from bpmnx.dtx only what the
-%% sheet needs and typesets it. Keep this file in the project next to bpmnx.dtx.
+%% (Menu > Main document: quickref.tex). Extracts from modeltex-bpmn.dtx only what the
+%% sheet needs and typesets it. Keep this file in the project next to modeltex-bpmn.dtx.
 \begingroup
 \input docstrip.tex
 \keepsilent
 \askforoverwritefalse
 \nopreamble\nopostamble
-\generate{\file{bpmnx.sty}{\from{bpmnx.dtx}{package}}
-          \file{tikzlibrarybpmnx.code.tex}{\from{bpmnx.dtx}{library}}
-          \file{bpmnx-quickref.tex}{\from{bpmnx.dtx}{quickref}}}
+\generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
+          \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
+          \file{modeltex-bpmn-quickref.tex}{\from{modeltex-bpmn.dtx}{quickref}}}
 \endgroup
-\input{bpmnx-quickref.tex}
-%    \end{bpmnxcode}
+\input{modeltex-bpmn-quickref.tex}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</overleafqr>
 % \fi
-% \subsection{Macros of the manual (\texttt{bpmnx-doc.sty})}
+% \subsection{Macros of the manual (\texttt{modeltex-bpmn-doc.sty})}
 %
 % These macros are used only to typeset this manual. The \textsf{listings} styles give
 % the implementation chunks their colours and the red arrow at broken lines;
-% \texttt{bpmnxcode} is the environment of every code chunk of \texttt{bpmnx.dtx}.
+% \texttt{modeltexbpmncode} is the environment of every code chunk of \texttt{modeltex-bpmn.dtx}.
 % \cs{example}, \cs{fullexample} and \cs{landscapeexample} show a generated picture,
 % fitted with \cs{bpmnfit}, followed by its code. \cs{sym} and \cs{flowsym} draw the
 % symbols of the tables, \cs{icn} shows an icon with its name, and \cs{evrow} builds a
@@ -4944,13 +4968,13 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 % \iffalse
 %<*docaux>
 % \fi
-%    \begin{bpmnxcode}[style=bpmnxtex,firstnumber=1,lastline=61]
-%% bpmnx-doc.sty -- macros used only by the bpmnx manual
+%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=61]
+%% modeltex-bpmn-doc.sty -- macros used only by the modeltex-bpmn manual
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bpmnx-doc}[2026/12/11 macros of the bpmnx manual]
+\ProvidesPackage{modeltex-bpmn-doc}[2026/12/11 macros of the modeltexbpmn manual]
 \RequirePackage{listings,xcolor,pdflscape}
 %% --- listings: one base style and one style per language ---
-\lstdefinestyle{bpmnxbase}{basicstyle=\ttfamily\scriptsize, columns=fullflexible,
+\lstdefinestyle{modeltexbpmnbase}{basicstyle=\ttfamily\scriptsize, columns=fullflexible,
   keepspaces=true, breaklines=true, breakatwhitespace=false,
   postbreak=\mbox{\textcolor{red}{$\hookrightarrow$}\space},
   numbers=left, numberstyle=\tiny\color{gray}, numbersep=6pt,
@@ -4963,26 +4987,26 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
            {â}{{\^a}}1 {ê}{{\^e}}1 {ô}{{\^o}}1 {ã}{{\~a}}1 {õ}{{\~o}}1
            {ç}{{\c c}}1 {à}{{\`a}}1 {ü}{{\"u}}1 {Á}{{\'A}}1 {É}{{\'E}}1
            {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1 {Ã}{{\~A}}1 {Ç}{{\c C}}1}
-\lstdefinestyle{bpmnxtex}{style=bpmnxbase, language=[LaTeX]TeX, alsoletter={@},
+\lstdefinestyle{modeltexbpmntex}{style=modeltexbpmnbase, language=[LaTeX]TeX, alsoletter={@},
   texcsstyle=*\color{blue!55!black}}
-\lstdefinestyle{bpmnxlua}{style=bpmnxbase, language={[5.3]Lua}}
-\lstdefinestyle{bpmnxpy}{style=bpmnxbase, language=Python}
-\lstdefinestyle{bpmnxperl}{style=bpmnxbase, language=Perl}
-\lstdefinestyle{bpmnxplain}{style=bpmnxbase}
-\lstdefinestyle{bpmnxexample}{style=bpmnxtex, numbers=none, frame=single,
+\lstdefinestyle{modeltexbpmnlua}{style=modeltexbpmnbase, language={[5.3]Lua}}
+\lstdefinestyle{modeltexbpmnpy}{style=modeltexbpmnbase, language=Python}
+\lstdefinestyle{modeltexbpmnperl}{style=modeltexbpmnbase, language=Perl}
+\lstdefinestyle{modeltexbpmnplain}{style=modeltexbpmnbase}
+\lstdefinestyle{modeltexbpmnexample}{style=modeltexbpmntex, numbers=none, frame=single,
   framerule=0.4pt, xleftmargin=0pt}
-%% the implementation chunks of bpmnx.dtx
-\lstnewenvironment{bpmnxcode}[1][]{\lstset{style=bpmnxtex,#1}}{}
+%% the implementation chunks of modeltex-bpmn.dtx
+\lstnewenvironment{modeltexbpmncode}[1][]{\lstset{style=modeltexbpmntex,#1}}{}
 %% --- examples: the picture, then its code ---
 \newcommand\example[2]{\par\medskip\noindent\textbf{Example: #2}\par\nopagebreak
-  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{bpmnx-ex-#1.tex}}\end{center}\nopagebreak
-  \lstinputlisting[style=bpmnxexample]{bpmnx-ex-#1.tex}}
+  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{modeltex-bpmn-ex-#1.tex}}\end{center}\nopagebreak
+  \lstinputlisting[style=modeltexbpmnexample]{modeltex-bpmn-ex-#1.tex}}
 \newcommand\fullexample[3]{\subsection{#2}\label{#3}%
-  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{bpmnx-ex-#1.tex}}\end{center}
-  \lstinputlisting[style=bpmnxexample]{bpmnx-ex-#1.tex}}
+  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{modeltex-bpmn-ex-#1.tex}}\end{center}
+  \lstinputlisting[style=modeltexbpmnexample]{modeltex-bpmn-ex-#1.tex}}
 \newcommand\landscapeexample[3]{\begin{landscape}\subsection{#2}\label{#3}%
-  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{bpmnx-ex-#1.tex}}\end{center}\end{landscape}
-  \lstinputlisting[style=bpmnxexample]{bpmnx-ex-#1.tex}}
+  \begin{center}\bpmnfit{\catcode`\%=14\relax\input{modeltex-bpmn-ex-#1.tex}}\end{center}\end{landscape}
+  \lstinputlisting[style=modeltexbpmnexample]{modeltex-bpmn-ex-#1.tex}}
 %% --- symbols of the tables ---
 \newcommand\sym[2][]{\tikz[baseline=(bpmncat.base)]{\bpmnset{task width=2.1cm,
   task height=1.15cm, font=\scriptsize}\node[#2] (bpmncat) {#1};}}
@@ -5006,7 +5030,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 \def\MacroFont{\fontencoding\encodingdefault\fontfamily\ttdefault
   \fontseries\mddefault\fontshape\updefault\scriptsize}
 \renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}
-%    \end{bpmnxcode}
+%    \end{modeltexbpmncode}
 % \iffalse
 %</docaux>
 % \fi
@@ -5600,7 +5624,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 \usepackage{lmodern}
 \usepackage[english]{babel}
 \usepackage[margin=1.1cm]{geometry}
-\usepackage{bpmnx}
+\usepackage{modeltex-bpmn}
 \usepackage{multicol,array,booktabs}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -5611,8 +5635,8 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 \newcommand\head[1]{\multicolumn{2}{@{}l}{\bfseries\color{black!70}#1}\\[1pt]}
 \newcommand\hd[1]{\par\smallskip{\bfseries\color{black!70}#1}\par}
 \begin{document}
-\IfFileExists{images/bpmnx-logo.png}{\raisebox{-0.22\height}{\includegraphics[height=8mm]{images/bpmnx-logo.png}}}{{\Large\bfseries bpmnx}} \hfill {\small Quick reference -- BPMN 2.0 diagrams with Ti\emph{k}Z \quad
-\texttt{\textbackslash usepackage[colors]\{bpmnx\}}}\par\smallskip\hrule\medskip
+\IfFileExists{images/modeltex-bpmn-logo.png}{\raisebox{-0.22\height}{\includegraphics[height=8mm]{images/modeltex-bpmn-logo.png}}}{{\Large\bfseries modeltexbpmn}} \hfill {\small Quick reference -- BPMN 2.0 diagrams with Ti\emph{k}Z \quad
+\texttt{\textbackslash usepackage[colors]\{modeltexbpmn\}}}\par\smallskip\hrule\medskip
 \begin{multicols*}{3}\small
 \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
 \head{Activities (\texttt{bpmn \dots})}
@@ -5718,8 +5742,8 @@ invalid trigger for the position: warning\\[3pt]}
 \hd{Models from other tools}
 {\scriptsize \verb!\includebpmn[max width=\linewidth]{model.bpmn}! (LuaLaTeX)\\
 options: \texttt{scale}, \texttt{font}, \texttt{colors}, \texttt{diagram=N}, \texttt{width}\\
-pdfLaTeX: run \verb!texlua bpmnx.lua model.bpmn --cache! first\\
-\verb!texlua bpmnx.lua model.bpm --standalone! (writes .tex)\\
+pdfLaTeX: run \verb!texlua modeltex-bpmn.lua model.bpmn --cache! first\\
+\verb!texlua modeltex-bpmn.lua model.bpm --standalone! (writes .tex)\\
 reads .bpmn (bpmn.io, Camunda), .bpm (Bizagi) and XPDL 2.2}
 \end{multicols*}
 \end{document}

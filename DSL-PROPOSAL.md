@@ -1,25 +1,25 @@
-# `bpmnx` Surface Syntax Proposal (`bpmndiagram`)
+# `modeltex-bpmn` Surface Syntax Proposal (`bpmndiagram`)
 
 ## Architecture (Language-Engineering Framing)
 
-In compiler and Model-Driven Engineering (MDE) terms, `bpmnx` separates three clean layers inside a **single package** (`bpmnx.sty`) and **single literate manual** (`bpmnx.dtx`):
+In compiler and Model-Driven Engineering (MDE) terms, `modeltex-bpmn` separates three clean layers inside a **single package** (`modeltex-bpmn.sty`) and **single literate manual** (`modeltex-bpmn.dtx`):
 
 | Layer | Role | Implementation |
 | --- | --- | --- |
 | **Abstract Syntax** | OMG BPMN 2.0.2 metamodel concepts (Events, Activities, Gateways, Flows, Pools/Lanes, Artifacts) | Conceptual model |
-| **Core TikZ API (Target Notation)** | Low-level, explicit TikZ styles (`\node[bpmn user task]`, `\draw[bpmn sequence flow]`, `\bpmnpool`) | `tikzlibrarybpmnx.code.tex` *(completely untouched)* |
-| **Surface Concrete Syntax (High-Level DSL)** | Human-oriented, Mermaid-inspired notation inside `\begin{bpmndiagram}` (or `\begin{tikzpicture}[bpmn dsl]`) that **desugars** directly to the Core TikZ API | `bpmnx.sty` (generated from `bpmnx.dtx`) |
+| **Core TikZ API (Target Notation)** | Low-level, explicit TikZ styles (`\node[bpmn user task]`, `\draw[bpmn sequence flow]`, `\bpmnpool`) | `tikzlibrarymodeltex-bpmn.code.tex` *(completely untouched)* |
+| **Surface Concrete Syntax (High-Level DSL)** | Human-oriented, Mermaid-inspired notation inside `\begin{bpmndiagram}` (or `\begin{tikzpicture}[bpmn dsl]`) that **desugars** directly to the Core TikZ API | `modeltex-bpmn.sty` (generated from `modeltex-bpmn.dtx`) |
 
 Because the surface DSL is a pure translation (desugaring) layer:
-- Existing TikZ styles and commands in `tikzlibrarybpmnx.code.tex` and `bpmnx.sty` are **completely preserved**.
+- Existing TikZ styles and commands in `tikzlibrarymodeltex-bpmn.code.tex` and `modeltex-bpmn.sty` are **completely preserved**.
 - You can freely **mix both notations** inside the same diagram (`\begin{bpmndiagram}` or `\begin{tikzpicture}[bpmn dsl]`).
-- Pure TeX / `expl3` + `pgfkeys` — works in **pdfLaTeX, XeLaTeX, and LuaLaTeX** with `\usepackage{bpmnx}` and zero extra packages.
+- Pure TeX / `expl3` + `pgfkeys` — works in **pdfLaTeX, XeLaTeX, and LuaLaTeX** with `\usepackage{modeltex-bpmn}` and zero extra packages.
 
 ---
 
 ## Side-by-Side Comparison
 
-### Core TikZ API (`bpmnx`)
+### Core TikZ API (`modeltex-bpmn`)
 ```latex
 \begin{tikzpicture}[node distance=1.1cm]
   \node[bpmn start event, bpmn trigger=message, bpmn caption={Order\\received}] (s) {};
@@ -39,7 +39,7 @@ Because the surface DSL is a pure translation (desugaring) layer:
 \end{tikzpicture}
 ```
 
-### High-Level Surface DSL (`\usepackage{bpmnx}`)
+### High-Level Surface DSL (`\usepackage{modeltex-bpmn}`)
 ```latex
 \begin{bpmndiagram}[LR, colors, fit]
   \start[message]{s}{Order\\received}

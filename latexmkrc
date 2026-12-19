@@ -1,9 +1,9 @@
-# latexmkrc -- bpmnx
+# latexmkrc -- modeltex-bpmn
 # Works on Overleaf, MiKTeX and TeX Live.
-# Local use: `latexmk` compiles the manual (bpmnx.dtx) and the quick reference.
-# On Overleaf the main document is main.tex (which does \input{bpmnx.dtx}).
+# Local use: `latexmk` compiles the manual (modeltex-bpmn.dtx) and the quick reference.
+# On Overleaf the main document is main.tex (which does \input{modeltex-bpmn.dtx}).
 
-@default_files = ('bpmnx.dtx', 'bpmnx-quickref.tex');
+@default_files = ('modeltex-bpmn.dtx', 'modeltex-bpmn-quickref.tex');
 
 $pdf_mode = 4;              # lualatex -> PDF (\includebpmn reads .bpmn/.bpm); 1 = pdflatex
 $bibtex_use = 2;            # runs BibTeX when needed and deletes the .bbl on cleanup

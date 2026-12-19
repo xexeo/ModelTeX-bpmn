@@ -23,10 +23,10 @@
 texput.log
 
 # Generated example fragments & cached .bpmn outputs
-bpmnx-ex-*.tex
-bpmnx-ex-*.bpmn
-bpmnx-doc.sty
-bpmnx.bib
+modeltex-bpmn-ex-*.tex
+modeltex-bpmn-ex-*.bpmn
+modeltex-bpmn-doc.sty
+modeltex-bpmn.bib
 
 # OS / Editor
 .DS_Store

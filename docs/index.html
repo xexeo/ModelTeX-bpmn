@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>bpmnx — BPMN 2.0 Diagrams with TikZ for LaTeX</title>
+  <title>modeltex-bpmn — BPMN 2.0 Diagrams with TikZ for LaTeX</title>
   <meta name="description" content="Open-source LaTeX/TikZ package for OMG BPMN 2.0 process and collaboration diagrams, with LuaLaTeX .bpmn/.bpm import and Python converter.">
   <meta name="author" content="Geraldo Xexéo">
   <link rel="author" href="https://xexeo.net">
@@ -279,20 +279,38 @@
       .nav-links { gap: 12px; font-size: 0.85rem; }
       .hero { padding: 44px 0 38px; }
     }
-  </style>
+  
+/* ModelTeX top header (family bar) and flags */
+.mtx-bar{background:#1B2540;color:#fff;font-size:.82rem}
+.mtx-inner{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:7px 0}
+.mtx-brand{color:#fff;font-weight:800;letter-spacing:.02em;font-size:.95rem;text-decoration:none}
+.mtx-brand::first-letter{color:#E08A2E}
+.mtx-tag{color:#C9D1E6}
+.mtx-links{margin-left:auto;display:flex;flex-wrap:wrap;gap:4px 14px}
+.mtx-links a{color:#E8ECF7;text-decoration:none}
+.mtx-links a:hover{color:#E08A2E}
+.flag{display:inline-block;width:18px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px;background-size:cover;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.flag-us{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 19 13'><rect width='19' height='13' fill='%23fff'/><g fill='%23B22234'><rect width='19' height='1'/><rect y='2' width='19' height='1'/><rect y='4' width='19' height='1'/><rect y='6' width='19' height='1'/><rect y='8' width='19' height='1'/><rect y='10' width='19' height='1'/><rect y='12' width='19' height='1'/></g><rect width='8' height='7' fill='%233C3B6E'/></svg>")}
+.flag-br{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 14'><rect width='20' height='14' fill='%23009C3B'/><path d='M10 1.6 18.2 7 10 12.4 1.8 7z' fill='%23FFDF00'/><circle cx='10' cy='7' r='3.1' fill='%23002776'/></svg>")}
+
+.mtx-lang{display:inline-flex;gap:3px;background:rgba(255,255,255,.12);border-radius:999px;padding:2px;font-weight:700;font-size:.78rem}
+.mtx-lang a{padding:2px 10px;border-radius:999px;color:#E8ECF7;text-decoration:none}
+.mtx-lang a[aria-current="page"]{background:#fff;color:#1B2540}
+</style>
 </head>
 <body>
-  <header>
+  <div class="mtx-bar" id="modeltex-bar"><div class="wrap mtx-inner"><a class="mtx-brand" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a><span class="mtx-tag">Diagrams for LaTeX &amp; TikZ</span><span class="mtx-links" aria-label="All packages"><a href="https://xexeo.github.io/ModelTeX-bpmn/">BPMN</a><a href="https://xexeo.github.io/ModelTeX-uml/">UML</a><a href="https://xexeo.github.io/ModelTeX-er/">ER</a><a href="https://xexeo.github.io/ModelTeX-dfd/">DFD</a><a href="https://xexeo.github.io/ModelTeX-idef/">IDEF</a><a href="https://xexeo.github.io/ModelTeX-pertcpm/">PERT/CPM</a><a href="https://xexeo.github.io/ModelTeX-aris/">ARIS</a><a href="https://xexeo.github.io/ModelTeX-organogram/">Organogram</a><a href="https://xexeo.github.io/ModelTeX-archimate/">ArchiMate</a></span><span class="mtx-lang" aria-label="Language"><a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a><a href="pt/"><span class="flag flag-br"></span>PT-BR</a></span></div></div>
+<header>
     <div class="container nav">
       <a class="nav-brand" href="#">
-        <img src="assets/bpmnx-logo.png" alt="bpmnx">
+        <img src="assets/modeltex-bpmn-logo.png" alt="modeltex-bpmn">
       </a>
       <nav class="nav-links">
         <a href="#features">Features</a>
         <a href="#quickstart">Quick Start</a>
         <a href="#docs">Documentation</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/xexeo/bpmnx" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/xexeo/ModelTeX-bpmn" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
@@ -300,7 +318,7 @@
   <main>
     <section class="hero">
       <div class="container">
-        <img class="hero-logo" src="assets/bpmnx-logo.png" alt="bpmnx — BPMN 2.0 diagrams with TikZ">
+        <img class="hero-logo" src="assets/modeltex-bpmn-logo.png" alt="modeltex-bpmn — BPMN 2.0 diagrams with TikZ">
         <h1>OMG BPMN 2.0 diagrams natively in LaTeX &amp; TikZ</h1>
         <p class="lead">
           Draw publication-quality process and collaboration models with swimlanes, all 13 event triggers,
@@ -313,9 +331,9 @@
           <span class="badge amber">LPPL 1.3c+</span>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="bpmnx.pdf">Complete Manual (PDF)</a>
-          <a class="btn btn-secondary" href="bpmnx-quickref.pdf">Quick Reference (PDF)</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/bpmnx" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-primary" href="modeltex-bpmn.pdf">Complete Manual (PDF)</a>
+          <a class="btn btn-secondary" href="modeltex-bpmn-quickref.pdf">Quick Reference (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-bpmn" target="_blank" rel="noopener">View on GitHub</a>
         </div>
       </div>
     </section>
@@ -324,7 +342,7 @@
       <div class="container">
         <h2>Everything you need for BPMN 2.0 in LaTeX</h2>
         <p class="section-sub">
-          Engineered as a single literate <code>bpmnx.dtx</code> source that generates the LaTeX package,
+          Engineered as a single literate <code>modeltex-bpmn.dtx</code> source that generates the LaTeX package,
           TikZ library, LuaLaTeX model reader, standalone Python converter, and full documentation.
         </p>
         <div class="grid">
@@ -352,7 +370,7 @@
       <div class="container">
         <h2>Quick Start</h2>
         <p class="section-sub">
-          Copy <code>bpmnx.sty</code> and <code>tikzlibrarybpmnx.code.tex</code> from <code>dist/</code> into your LaTeX or Overleaf project and start modeling immediately.
+          Copy <code>modeltex-bpmn.sty</code> and <code>tikzlibrarymodeltex-bpmn.code.tex</code> from <code>dist/</code> into your LaTeX or Overleaf project and start modeling immediately.
         </p>
 
         <div class="preview-box" aria-label="Sample BPMN 2.0 swimlane diagram">
@@ -412,7 +430,7 @@
         <div class="code-wrap">
           <button class="copy-btn" onclick="copySnippet(this)">Copy</button>
 <pre id="snippet">\documentclass{article}
-\usepackage[colors]{bpmnx}
+\usepackage[colors]{modeltex-bpmn}
 
 \begin{document}
 \begin{bpmndiagram}[fit]
@@ -440,7 +458,7 @@
       <div class="container">
         <h2>Distribution &amp; Documentation</h2>
         <p class="section-sub">
-          Everything is generated reproducibly from <code>bpmnx.dtx</code> and packaged in <code>dist/</code> for direct drop-in use in Overleaf, TeX Live, or MiKTeX.
+          Everything is generated reproducibly from <code>modeltex-bpmn.dtx</code> and packaged in <code>dist/</code> for direct drop-in use in Overleaf, TeX Live, or MiKTeX.
         </p>
         <table>
           <thead>
@@ -452,24 +470,24 @@
           </thead>
           <tbody>
             <tr>
-              <td><code>bpmnx.pdf</code></td>
+              <td><code>modeltex-bpmn.pdf</code></td>
               <td>Complete user manual, gallery of examples, and literate implementation</td>
-              <td><a href="bpmnx.pdf">Download PDF</a></td>
+              <td><a href="modeltex-bpmn.pdf">Download PDF</a></td>
             </tr>
             <tr>
-              <td><code>bpmnx-quickref.pdf</code></td>
+              <td><code>modeltex-bpmn-quickref.pdf</code></td>
               <td>One-page landscape cheat sheet of all BPMN 2.0 elements &amp; commands</td>
-              <td><a href="bpmnx-quickref.pdf">Download PDF</a></td>
+              <td><a href="modeltex-bpmn-quickref.pdf">Download PDF</a></td>
             </tr>
             <tr>
               <td><code>dist/</code></td>
-              <td>Ready-to-use bundle (<code>bpmnx.sty</code>, <code>tikzlibrarybpmnx.code.tex</code>, <code>bpmnx.lua</code>, <code>bpmn2tikz.py</code>)</td>
-              <td><a href="https://github.com/xexeo/bpmnx/tree/main/dist" target="_blank" rel="noopener">Browse dist/</a></td>
+              <td>Ready-to-use bundle (<code>modeltex-bpmn.sty</code>, <code>tikzlibrarymodeltex-bpmn.code.tex</code>, <code>modeltex-bpmn.lua</code>, <code>bpmn2tikz.py</code>)</td>
+              <td><a href="https://github.com/xexeo/ModelTeX-bpmn/tree/main/dist" target="_blank" rel="noopener">Browse dist/</a></td>
             </tr>
             <tr>
-              <td><code>bpmnx.dtx</code></td>
+              <td><code>modeltex-bpmn.dtx</code></td>
               <td>Unique literate source file (LPPL 1.3c+)</td>
-              <td><a href="https://github.com/xexeo/bpmnx/blob/main/bpmnx.dtx" target="_blank" rel="noopener">View source</a></td>
+              <td><a href="https://github.com/xexeo/ModelTeX-bpmn/blob/main/modeltex-bpmn.dtx" target="_blank" rel="noopener">View source</a></td>
             </tr>
           </tbody>
         </table>
@@ -488,7 +506,7 @@
             <summary>How do the Core TikZ API and the Mermaid-inspired surface syntax relate, and can they be mixed?</summary>
             <div class="faq-body">
               <p>
-                In language-engineering terms, <code>bpmnx</code> separates three layers inside a single package and single manual: the <strong>abstract syntax</strong> (OMG BPMN 2.0.2 metamodel), the <strong>core TikZ API</strong> (<code>\node[bpmn ...]</code>, <code>\draw[bpmn ...]</code>, <code>\bpmnpool</code>), and the <strong>surface concrete syntax</strong> (<code>bpmndiagram</code>, included in <code>bpmnx.sty</code>) with human-friendly commands like <code>\start</code>, <code>\usertask</code>, <code>\xor</code>, and chained <code>\flow{a -&gt; b -&gt; c}</code>.
+                In language-engineering terms, <code>modeltex-bpmn</code> separates three layers inside a single package and single manual: the <strong>abstract syntax</strong> (OMG BPMN 2.0.2 metamodel), the <strong>core TikZ API</strong> (<code>\node[bpmn ...]</code>, <code>\draw[bpmn ...]</code>, <code>\bpmnpool</code>), and the <strong>surface concrete syntax</strong> (<code>bpmndiagram</code>, included in <code>modeltex-bpmn.sty</code>) with human-friendly commands like <code>\start</code>, <code>\usertask</code>, <code>\xor</code>, and chained <code>\flow{a -&gt; b -&gt; c}</code>.
               </p>
               <p>
                 Because every surface command desugars 1-to-1 into standard <code>\node[bpmn ...]</code> and <code>\draw[bpmn ...]</code> calls, both notations can be mixed freely inside the same <code>bpmndiagram</code> or inside <code>\begin{tikzpicture}[bpmn dsl]</code>.
@@ -497,13 +515,13 @@
           </details>
 
           <details class="faq-item" open>
-            <summary>Does <code>bpmnx</code> work with and without <code>babel</code>?</summary>
+            <summary>Does <code>modeltex-bpmn</code> work with and without <code>babel</code>?</summary>
             <div class="faq-body">
               <p>
-                Yes. <code>bpmnx</code> hardcodes no natural-language text inside diagrams—all node captions and edge labels are user-supplied and inherit your document's active language and hyphenation rules. It works out of the box without <code>babel</code> and with <code>babel</code> languages that do not activate <code>&lt;</code>, <code>&gt;</code>, or <code>|</code> (such as <code>english</code>, <code>portuguese</code>, and <code>brazilian</code>). Message-flow arrows (<code>~&gt;</code>) accept both active and inactive tildes.
+                Yes. <code>modeltex-bpmn</code> hardcodes no natural-language text inside diagrams—all node captions and edge labels are user-supplied and inherit your document's active language and hyphenation rules. It works out of the box without <code>babel</code> and with <code>babel</code> languages that do not activate <code>&lt;</code>, <code>&gt;</code>, or <code>|</code> (such as <code>english</code>, <code>portuguese</code>, and <code>brazilian</code>). Message-flow arrows (<code>~&gt;</code>) accept both active and inactive tildes.
               </p>
               <p>
-                TikZ's <code>babel</code> library (<code>\usetikzlibrary{babel}</code>) is intentionally <strong>not</strong> loaded automatically, because its node-label re-tokenization changes the category code of <code>@</code> and conflicts with internal <code>\bpmn@</code> macros in <code>tikzlibrarybpmnx.code.tex</code>. If you use a <code>babel</code> language with active <code>&lt;</code> or <code>&gt;</code> shorthands (such as <code>spanish</code>), simply disable the conflicting shorthands—for example with <code>\usepackage[spanish,es-noquoting]{babel}</code> or <code>\shorthandoff{&lt;&gt;}</code> around the diagram.
+                TikZ's <code>babel</code> library (<code>\usetikzlibrary{babel}</code>) is intentionally <strong>not</strong> loaded automatically, because its node-label re-tokenization changes the category code of <code>@</code> and conflicts with internal <code>\bpmn@</code> macros in <code>tikzlibrarymodeltex-bpmn.code.tex</code>. If you use a <code>babel</code> language with active <code>&lt;</code> or <code>&gt;</code> shorthands (such as <code>spanish</code>), simply disable the conflicting shorthands—for example with <code>\usepackage[spanish,es-noquoting]{babel}</code> or <code>\shorthandoff{&lt;&gt;}</code> around the diagram.
               </p>
             </div>
           </details>
@@ -512,7 +530,7 @@
             <summary>Will short DSL commands like <code>\start</code>, <code>\task</code>, <code>\note</code>, or <code>\flow</code> clash with other packages?</summary>
             <div class="faq-body">
               <p>
-                No. Globally, the surface layer defines only the <code>bpmndiagram</code> environment and the <code>bpmn dsl</code> TikZ style, while all internal helpers use <code>\bpmnx@dsl@</code> and <code>\bpmnx_dsl_</code> prefixes.
+                No. Globally, the surface layer defines only the <code>bpmndiagram</code> environment and the <code>bpmn dsl</code> TikZ style, while all internal helpers use <code>\modeltexbpmn@dsl@</code> and <code>\modeltexbpmn_dsl_</code> prefixes.
               </p>
               <p>
                 Short commands (<code>\start</code>, <code>\task</code>, <code>\note</code>, <code>\flow</code>, etc.) are bound strictly inside the local group of <code>bpmndiagram</code> (or <code>tikzpicture[bpmn dsl]</code>) and are restored automatically when the environment ends—so packages such as <code>beamer</code>, <code>amsmath</code>, or <code>todonotes</code> are unaffected.
@@ -527,25 +545,25 @@
                 Drawing diagrams natively (both Core TikZ API and <code>bpmndiagram</code>) works in <strong>pdfLaTeX</strong>, <strong>XeLaTeX</strong>, and <strong>LuaLaTeX</strong> with no external tools or <code>shell-escape</code>.
               </p>
               <p>
-                Direct <code>\includebpmn{model.bpmn}</code> / <code>.bpm</code> / <code>.xpdl</code> import runs natively inside <strong>LuaLaTeX</strong> via <code>bpmnx.lua</code>. For pdfLaTeX or XeLaTeX workflows, run <code>texlua bpmnx.lua model.bpmn --cache</code> or <code>python bpmn2tikz.py model.bpmn</code> once to generate the cached TikZ file.
+                Direct <code>\includebpmn{model.bpmn}</code> / <code>.bpm</code> / <code>.xpdl</code> import runs natively inside <strong>LuaLaTeX</strong> via <code>modeltex-bpmn.lua</code>. For pdfLaTeX or XeLaTeX workflows, run <code>texlua modeltex-bpmn.lua model.bpmn --cache</code> or <code>python bpmn2tikz.py model.bpmn</code> once to generate the cached TikZ file.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>How do I use <code>bpmnx</code> on Overleaf?</summary>
+            <summary>How do I use <code>modeltex-bpmn</code> on Overleaf?</summary>
             <div class="faq-body">
               <p>
-                Copy <code>bpmnx.sty</code> and <code>tikzlibrarybpmnx.code.tex</code> (plus <code>bpmnx.lua</code> if you use <code>\includebpmn</code>) from <a href="https://github.com/xexeo/bpmnx/tree/main/dist" target="_blank" rel="noopener"><code>dist/</code></a> into the root of your Overleaf project, then load <code>\usepackage[colors]{bpmnx}</code> in your preamble.
+                Copy <code>modeltex-bpmn.sty</code> and <code>tikzlibrarymodeltex-bpmn.code.tex</code> (plus <code>modeltex-bpmn.lua</code> if you use <code>\includebpmn</code>) from <a href="https://github.com/xexeo/ModelTeX-bpmn/tree/main/dist" target="_blank" rel="noopener"><code>dist/</code></a> into the root of your Overleaf project, then load <code>\usepackage[colors]{modeltex-bpmn}</code> in your preamble.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>What license does <code>bpmnx</code> use?</summary>
+            <summary>What license does <code>modeltex-bpmn</code> use?</summary>
             <div class="faq-body">
               <p>
-                <code>bpmnx</code> is distributed under the <a href="https://github.com/xexeo/bpmnx/blob/main/LICENSE" target="_blank" rel="noopener">LaTeX Project Public License (LPPL) 1.3c or later</a>, allowing free use in academic papers, theses, books, presentations, and commercial documents.
+                <code>modeltex-bpmn</code> is distributed under the <a href="https://github.com/xexeo/ModelTeX-bpmn/blob/main/LICENSE" target="_blank" rel="noopener">LaTeX Project Public License (LPPL) 1.3c or later</a>, allowing free use in academic papers, theses, books, presentations, and commercial documents.
               </p>
             </div>
           </details>
@@ -557,11 +575,11 @@
   <footer>
     <div class="container footer-inner">
       <div>
-        <strong>bpmnx</strong> — <a href="https://xexeo.net" target="_blank" rel="noopener">Geraldo Xexéo</a> · <a href="https://xexeo.github.io/">xexeo.github.io</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.
+        <strong>modeltex-bpmn</strong> — <a href="https://xexeo.net" target="_blank" rel="noopener">Geraldo Xexéo</a> · <a href="https://xexeo.github.io/">xexeo.github.io</a> · Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.
       </div>
       <div>
-        Licensed under <a href="https://github.com/xexeo/bpmnx/blob/main/LICENSE" target="_blank" rel="noopener">LPPL 1.3c+</a> ·
-        <a href="https://github.com/xexeo/bpmnx" target="_blank" rel="noopener">github.com/xexeo/bpmnx</a>
+        Licensed under <a href="https://github.com/xexeo/ModelTeX-bpmn/blob/main/LICENSE" target="_blank" rel="noopener">LPPL 1.3c+</a> ·
+        <a href="https://github.com/xexeo/ModelTeX-bpmn" target="_blank" rel="noopener">github.com/xexeo/ModelTeX-bpmn</a>
       </div>
     </div>
   </footer>

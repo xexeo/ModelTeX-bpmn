@@ -1,10 +1,23 @@
+%%
+%% This is file `modeltex-bpmn-quickref.tex',
+%% generated with the docstrip utility.
+%%
+%% The original source files were:
+%%
+%% modeltex-bpmn.dtx  (with options: `quickref')
+%% 
+%% modeltexbpmn -- BPMN 2.0 diagrams with TikZ
+%% Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
+%% Distributed under the LaTeX Project Public License, version 1.3c or later.
+%% GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
+%% 
 \documentclass[a4paper,landscape,10pt]{article}
 \usepackage[T1]{fontenc}
 \ifdefined\directlua\else\usepackage[utf8]{inputenc}\fi
 \usepackage{lmodern}
 \usepackage[english]{babel}
 \usepackage[margin=1.1cm]{geometry}
-\usepackage{bpmnx}
+\usepackage{modeltex-bpmn}
 \usepackage{multicol,array,booktabs}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
@@ -15,8 +28,8 @@
 \newcommand\head[1]{\multicolumn{2}{@{}l}{\bfseries\color{black!70}#1}\\[1pt]}
 \newcommand\hd[1]{\par\smallskip{\bfseries\color{black!70}#1}\par}
 \begin{document}
-\IfFileExists{images/bpmnx-logo.png}{\raisebox{-0.22\height}{\includegraphics[height=8mm]{images/bpmnx-logo.png}}}{{\Large\bfseries bpmnx}} \hfill {\small Quick reference -- BPMN 2.0 diagrams with Ti\emph{k}Z \quad
-\texttt{\textbackslash usepackage[colors]\{bpmnx\}}}\par\smallskip\hrule\medskip
+\IfFileExists{images/modeltex-bpmn-logo.png}{\raisebox{-0.22\height}{\includegraphics[height=8mm]{images/modeltex-bpmn-logo.png}}}{{\Large\bfseries modeltexbpmn}} \hfill {\small Quick reference -- BPMN 2.0 diagrams with Ti\emph{k}Z \quad
+\texttt{\textbackslash usepackage[colors]\{modeltexbpmn\}}}\par\smallskip\hrule\medskip
 \begin{multicols*}{3}\small
 \begin{tabular}{@{}c>{\raggedright\arraybackslash}p{4.1cm}@{}}
 \head{Activities (\texttt{bpmn \dots})}
@@ -122,8 +135,11 @@ invalid trigger for the position: warning\\[3pt]}
 \hd{Models from other tools}
 {\scriptsize \verb!\includebpmn[max width=\linewidth]{model.bpmn}! (LuaLaTeX)\\
 options: \texttt{scale}, \texttt{font}, \texttt{colors}, \texttt{diagram=N}, \texttt{width}\\
-pdfLaTeX: run \verb!texlua bpmnx.lua model.bpmn --cache! first\\
-\verb!texlua bpmnx.lua model.bpm --standalone! (writes .tex)\\
+pdfLaTeX: run \verb!texlua modeltex-bpmn.lua model.bpmn --cache! first\\
+\verb!texlua modeltex-bpmn.lua model.bpm --standalone! (writes .tex)\\
 reads .bpmn (bpmn.io, Camunda), .bpm (Bizagi) and XPDL 2.2}
 \end{multicols*}
 \end{document}
+\endinput
+%%
+%% End of file `modeltex-bpmn-quickref.tex'.

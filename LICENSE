@@ -17,6 +17,6 @@ and version 1.3c or later is part of all distributions of LaTeX version
 This work has the LPPL maintenance status `maintained'.
 The Current Maintainer of this work is Geraldo Xexéo.
 
-This work consists of the source file bpmnx.dtx and the derived files
-generated from it (bpmnx.ins, bpmnx.sty, tikzlibrarybpmnx.code.tex,
-bpmnx.lua, bpmn2tikz.py, bpmnx-quickref.tex, examples and documentation).
+This work consists of the source file modeltex-bpmn.dtx and the derived files
+generated from it (modeltex-bpmn.ins, modeltex-bpmn.sty, tikzlibrarymodeltex-bpmn.code.tex,
+modeltex-bpmn.lua, bpmn2tikz.py, modeltex-bpmn-quickref.tex, examples and documentation).

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/bpmnx-logo.png" alt="bpmnx — BPMN 2.0 diagrams with TikZ" width="420">
+  <img src="images/modeltex-bpmn-logo.png" alt="modeltex-bpmn — BPMN 2.0 diagrams with TikZ" width="420">
 </p>
 
 <p align="center">
@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://xexeo.github.io/bpmnx/">Website &amp; Docs</a> ·
-  <a href="bpmnx.pdf">Complete Manual (PDF)</a> ·
-  <a href="bpmnx-quickref.pdf">Quick Reference (PDF)</a> ·
+  <a href="https://xexeo.github.io/ModelTeX-bpmn/">Website &amp; Docs</a> ·
+  <a href="modeltex-bpmn.pdf">Complete Manual (PDF)</a> ·
+  <a href="modeltex-bpmn-quickref.pdf">Quick Reference (PDF)</a> ·
   <a href="README-pt-br.md">Versão em Português</a>
 </p>
 
@@ -18,18 +18,18 @@
 
 ## Overview
 
-**`bpmnx`** is a LaTeX/TikZ package for drawing **OMG BPMN 2.0** (*Business Process Model and Notation*) process and collaboration diagrams natively in LaTeX.
+**`modeltex-bpmn`** is a LaTeX/TikZ package for drawing **OMG BPMN 2.0** (*Business Process Model and Notation*) process and collaboration diagrams natively in LaTeX.
 
 - **Complete BPMN 2.0 palette:** activities and task types (`user`, `manual`, `service`, `script`, `send`, `receive`, `business rule`, subprocesses, transactions, call activities), all events (start, intermediate catch/throw, boundary interrupting/non-interrupting, end) with all **13 triggers**, all gateways, data objects/stores, annotations, groups, pools, swimlanes, choreographies and conversations.
 - **Clean layout & routing:** absolute, relative, grid (`bpmn cell`), and swimlane (`bpmn in lane`) placement, explicit boundary attachment (`bpmn attach`), orthogonal routing (`bpmn hvh`, `bpmn vhv`, `bpmn via`), and automatic scaling (`\bpmnfit`).
 - **Built-in quality checks:** equal task size warnings, flow-crossing detection (`bpmn check crossings`), and OMG BPMN 2.0.2 trigger-position validation.
-- **Import from external BPMN tools:** `\includebpmn{model.bpmn}` reads `.bpmn` (bpmn.io, Camunda), `.bpm` (Bizagi), and XPDL 2.2 files directly in **LuaLaTeX** via `bpmnx.lua`, or converts them to editable TikZ code with `bpmn2tikz.py`.
+- **Import from external BPMN tools:** `\includebpmn{model.bpmn}` reads `.bpmn` (bpmn.io, Camunda), `.bpm` (Bizagi), and XPDL 2.2 files directly in **LuaLaTeX** via `modeltex-bpmn.lua`, or converts them to editable TikZ code with `bpmn2tikz.py`.
 
 ## Quick start
 
 ```latex
 \documentclass{article}
-\usepackage[colors]{bpmnx}
+\usepackage[colors]{modeltex-bpmn}
 
 \begin{document}
 \bpmnfit[\linewidth]{%
@@ -59,18 +59,18 @@
 
 ## Installation & Distribution
 
-Copy `bpmnx.sty` and `tikzlibrarybpmnx.code.tex` (plus `bpmnx.lua` if using `\includebpmn`) from [`dist/`](dist/) into your project folder (works directly on **Overleaf**, **TeX Live**, and **MiKTeX**).
+Copy `modeltex-bpmn.sty` and `tikzlibrarymodeltex-bpmn.code.tex` (plus `modeltex-bpmn.lua` if using `\includebpmn`) from [`dist/`](dist/) into your project folder (works directly on **Overleaf**, **TeX Live**, and **MiKTeX**).
 
 ### Rebuilding from the single `.dtx` source
 
-[`bpmnx.dtx`](bpmnx.dtx) is the single editable source for the package, TikZ library, Lua reader, Python converter, quick reference, and complete manual:
+[`modeltex-bpmn.dtx`](modeltex-bpmn.dtx) is the single editable source for the package, TikZ library, Lua reader, Python converter, quick reference, and complete manual:
 
 ```sh
-lualatex bpmnx.dtx
-bibtex bpmnx
-lualatex bpmnx.dtx
-lualatex bpmnx.dtx
-lualatex bpmnx-quickref.tex
+lualatex modeltex-bpmn.dtx
+bibtex modeltex-bpmn
+lualatex modeltex-bpmn.dtx
+lualatex modeltex-bpmn.dtx
+lualatex modeltex-bpmn-quickref.tex
 ```
 
 On Windows, run `makedist.bat` to rebuild the PDFs and refresh `dist/` and `docs/`.
@@ -79,15 +79,15 @@ On Windows, run `makedist.bat` to rebuild the PDFs and refresh `dist/` and `docs
 
 | Path | Description |
 | :--- | :--- |
-| `bpmnx.dtx` | Unique literate source (code + manual + examples + readers) |
-| `bpmnx.ins` | Docstrip installer script |
-| `bpmnx.sty`, `tikzlibrarybpmnx.code.tex` | Core LaTeX package and TikZ library |
-| `bpmnx.lua`, `bpmn2tikz.py` | Direct LuaLaTeX `.bpmn`/`.bpm` reader and standalone Python converter |
-| `bpmnx.pdf`, `bpmnx-quickref.pdf` | Complete manual and 1-page quick reference |
+| `modeltex-bpmn.dtx` | Unique literate source (code + manual + examples + readers) |
+| `modeltex-bpmn.ins` | Docstrip installer script |
+| `modeltex-bpmn.sty`, `tikzlibrarymodeltex-bpmn.code.tex` | Core LaTeX package and TikZ library |
+| `modeltex-bpmn.lua`, `bpmn2tikz.py` | Direct LuaLaTeX `.bpmn`/`.bpm` reader and standalone Python converter |
+| `modeltex-bpmn.pdf`, `modeltex-bpmn-quickref.pdf` | Complete manual and 1-page quick reference |
 | `main.tex`, `quickref.tex`, `referencia-rapida.tex`, `latexmkrc` | Overleaf & `latexmk` entry points |
 | `dist/` | Ready-to-copy distribution bundle |
 | `docs/` | GitHub Pages documentation site |
-| `images/` | Project logo (`bpmnx-logo.png`) |
+| `images/` | Project logo (`modeltex-bpmn-logo.png`) |
 
 ## Author & License
 
