@@ -80,6 +80,12 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{4pt plus 1pt}
 \usepackage{modeltex-bpmn-doc}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{modeltexmanualexample}{Verbatim}
+  {fontsize=\footnotesize,breaklines,breakanywhere,gobble=2}
+\DefineVerbatimEnvironment{modeltexmanualcode}{Verbatim}
+  {fontsize=\scriptsize,breaklines,breakanywhere,tabsize=4,frame=leftline,
+   framerule=0.6pt,rulecolor=\color{gray!40},xleftmargin=2em,numbers=left,numbersep=6pt}
 \begin{document}
 \DocInput{modeltex-bpmn.dtx}
 \end{document}
@@ -196,18 +202,18 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \texttt{modeltex-bpmn.dtx} and typesets it.
 %
 % \paragraph{MiKTeX and \TeX\ Live.} In the project folder, run
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % latexmk
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % The \texttt{latexmkrc} names \texttt{modeltex-bpmn.dtx} and \texttt{modeltex-bpmn-quickref.tex} as
 % default files. Without \texttt{latexmk}, use
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % lualatex modeltex-bpmn.dtx
 % bibtex   modeltex-bpmn
 % lualatex modeltex-bpmn.dtx
 % lualatex modeltex-bpmn.dtx
 % lualatex modeltex-bpmn-quickref.tex
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % The classic \texttt{latex modeltex-bpmn.ins} also writes the files (use a \LaTeX\ engine: plain \texttt{tex} would write the accented letters of the bibliography as escape codes). To use the package in
 % other projects, copy \texttt{modeltex-bpmn.sty} and \texttt{tikzlibrarymodeltex-bpmn.code.tex} (and
 % \texttt{modeltex-bpmn.lua}, for \cs{includebpmn}) to the document folder or to the local
@@ -217,9 +223,9 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \subsection{Loading the package}
 %
 % In \LaTeX\ documents:
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \usepackage{modeltex-bpmn}           % or \usepackage[colors]{modeltex-bpmn}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % The option \texttt{colors} switches the default colours on. Users of \TikZ\ in other
 % formats can load the library alone with \verb|\usetikzlibrary{modeltex-bpmn}|. The package
 % works with pdf\LaTeX, Lua\LaTeX\ and Xe\LaTeX; only the direct reading of models
@@ -816,9 +822,9 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 %
 % \par\medskip\noindent
 % \textbf{Example: a bpmn.io model read with \cs{includebpmn}}
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % \includebpmn[max width=\linewidth]{modeltex-bpmn-ex-order.bpmn}
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % \begin{center}\includebpmn[max width=\linewidth]{modeltex-bpmn-ex-order.bpmn}\end{center}
 % Note that the decision is made by the task \emph{Check customer credit}; the gateway
 % only routes the flow, and the conditions are on the arrows.
@@ -834,9 +840,9 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \paragraph{With pdf\LaTeX\ or Xe\LaTeX.} These engines do not run Lua, so
 % \cs{includebpmn} only reads the cache. It is created by a Lua\LaTeX\ run or on the
 % command line (\texttt{texlua} comes with MiKTeX and \TeX\ Live):
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % texlua modeltex-bpmn.lua process.bpmn --cache        (options: --scale, --font, --colors)
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % Without the cache, the package writes a warning and draws a box with the file name.
 % On Overleaf, cache files stay in the compile area and do not appear in the project
 % file list.
@@ -865,11 +871,11 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 %
 % To adjust the drawing by hand, write the \texttt{.tex} file and use it instead of
 % \cs{includebpmn}:
-% \begin{verbatim}
+% \begin{modeltexmanualexample}
 % texlua modeltex-bpmn.lua model.bpmn                  # writes model.tex (tikzpicture)
 % texlua modeltex-bpmn.lua model.bpm --standalone      # complete document
 % python bpmn2tikz.py model.bpmn --scale 0.02 --font scriptsize --colors
-% \end{verbatim}
+% \end{modeltexmanualexample}
 % The output uses absolute coordinates converted from pixels and the styles of this
 % package. Nodes are named after the identifiers in the file, so the generated code can
 % be edited by hand. Bizagi files with several pages give one picture per page.
@@ -944,7 +950,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*package>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=60]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=60]
 %% modeltex-bpmn -- BPMN 2.0 diagrams with TikZ
 %% Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
@@ -1005,7 +1011,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
     \fi
     \fbox{\ttfamily\detokenize{#2}?}}%
   \endgroup}
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
@@ -1020,7 +1026,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*package>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex]
+%    \begin{modeltexmanualcode}
 %% ---------- Surface DSL (bpmndiagram) ----------
 \newsavebox\modeltexbpmn@dsl@box
 \newif\ifmodeltexbpmn@dsl@fit
@@ -1519,7 +1525,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
   }
 \ExplSyntaxOff
 \tikzset{bpmn dsl/.style={execute at begin picture={\modeltexbpmn@dsl@haslastfalse\modeltexbpmn@dsl@activate}}}
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</package>
 % \fi
@@ -1539,12 +1545,12 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=4]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=4]
 %% ===== modeltex-bpmn: TikZ library for BPMN 2.0 =====
 \usetikzlibrary{arrows.meta,shapes.geometric,calc,positioning,fit,backgrounds,%
   decorations.markings,intersections}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -1569,7 +1575,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=5,lastline=52]
+%    \begin{modeltexmanualcode}[firstnumber=5,lastline=52]
 %% ---------- 1. Parameters ----------
 \def\bpmnset#1{\pgfqkeys{/bpmn}{#1}}
 \newif\ifbpmn@colors
@@ -1622,7 +1628,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
   colors=false,
 }
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -1642,12 +1648,12 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=57,lastline=4]
+%    \begin{modeltexmanualcode}[firstnumber=57,lastline=4]
 %% ---------- 2. Infrastructure ----------
 %% bpmn after: draws after the node (for objects without their own fill)
 \tikzset{bpmn after/.style={append after command={\pgfextra{%
   \let\bpmn@n\tikzlastnode\pgfinterruptpath#1\endpgfinterruptpath}}}}
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -1676,7 +1682,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=61,lastline=140]
+%    \begin{modeltexmanualcode}[firstnumber=61,lastline=140]
 %% ---------- 3. Icons ----------
 \pgfqkeys{/bpmn/icon}{
   size/.store in=\bpmn@is, size=3.6mm,
@@ -1817,7 +1823,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \def\bpmn@glyph@gweventbasedstart{\draw (0,0) circle (0.44) \bpmn@pentagon{0.22};}
 \def\bpmn@glyph@gwparallelevent{\draw (0,0) circle (0.44) \bpmn@pluspath{0.07}{0.25};}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -1853,7 +1859,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=201,lastline=77]
+%    \begin{modeltexmanualcode}[firstnumber=201,lastline=77]
 %% ---------- 4. Activities ----------
 \tikzset{
   bpmn activity/.style={draw=\bpmn@taskdraw, fill=\bpmn@taskfill, line width=\bpmn@lw,
@@ -1931,7 +1937,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
       text or adjust 'task width'/'task height'}%
   \fi}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -1967,7 +1973,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=278,lastline=69]
+%    \begin{modeltexmanualcode}[firstnumber=278,lastline=69]
 %% ---------- 5. Events ----------
 \def\bpmn@position{start}
 \tikzset{
@@ -2037,7 +2043,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
         (OMG BPMN 2.0.2)}%
   \fi}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2050,7 +2056,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=347,lastline=17]
+%    \begin{modeltexmanualcode}[firstnumber=347,lastline=17]
 %% ---------- 6. Gateways ----------
 \tikzset{
   bpmn gateway/.style={diamond, aspect=1, minimum size=\bpmn@gwsize, inner sep=0pt,
@@ -2068,7 +2074,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
       bpmn gateway marker=eventbasedstart},
   bpmn parallel event-based gateway/.style={bpmn gateway, bpmn gateway marker=parallelevent},
 }
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2086,7 +2092,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=364,lastline=41]
+%    \begin{modeltexmanualcode}[firstnumber=364,lastline=41]
 %% ---------- 7. Data ----------
 \tikzset{
   bpmn data object/.style={rectangle, draw=none, minimum width=7mm, minimum height=9.5mm,
@@ -2128,7 +2134,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
       radius=\bpmn@rx,y radius=\bpmn@ry];
   \end{scope}}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2139,7 +2145,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=405,lastline=11]
+%    \begin{modeltexmanualcode}[firstnumber=405,lastline=11]
 %% ---------- 8. Artifacts ----------
 \tikzset{
   bpmn text annotation/.style={rectangle, draw=none, align=left, inner sep=1.5mm,
@@ -2151,7 +2157,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
     dash pattern=on 6pt off 2pt on 1pt off 2pt, inner sep=3mm},
 }
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2185,7 +2191,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=416,lastline=76]
+%    \begin{modeltexmanualcode}[firstnumber=416,lastline=76]
 %% ---------- 9. Connectors ----------
 \tikzset{
   bpmn flow base/.style={draw=\bpmn@line, line width=\bpmn@lw, rounded corners=1.5mm,
@@ -2262,7 +2268,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
       \fi}}%
   \fi}
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2282,7 +2288,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=492,lastline=81]
+%    \begin{modeltexmanualcode}[firstnumber=492,lastline=81]
 %% ---------- 10. Pools and lanes ----------
 %% \bpmnpool[<options>]{<label>}{<left x>,<top y>}{<width>}
 %%          {<id>/<label>/<height>, ...}
@@ -2364,7 +2370,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
     minimum height=1cm, font=\bpmn@font},
 }
 %%
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2378,7 +2384,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*library>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=573,lastline=21]
+%    \begin{modeltexmanualcode}[firstnumber=573,lastline=21]
 %% ---------- 11. Choreography and conversation ----------
 \tikzset{
   bpmn choreography task/.style 2 args={rectangle, rounded corners=\bpmn@taskr,
@@ -2400,7 +2406,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
       yshift=1mm]south:{\bpmnicon[size=2.4mm, line width={0.6*\bpmn@lw}]{subprocess}}}},
   bpmn call conversation/.style={bpmn conversation, line width={2.5*\bpmn@lw}},
 }
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</library>
 % \fi
@@ -2425,7 +2431,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=1,lastline=21]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=21]
 -- modeltex-bpmn.lua -- BPMN model reader for the modeltexbpmn package
 --
 -- Reads BPMN 2.0 XML (.bpmn: bpmn.io, Camunda, Signavio), Bizagi Modeler
@@ -2447,7 +2453,7 @@ local modeltexbpmn = { version = "1.0.2" }
 local floor, format = math.floor, string.format
 local insert, concat = table.insert, table.concat
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2466,7 +2472,7 @@ local insert, concat = table.insert, table.concat
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=22,lastline=27]
+%    \begin{modeltexmanualcode}[firstnumber=22,lastline=27]
 -- Are we inside a document? texlua also has the 'tex' table, but without
 -- 'tex.print', which only exists while a document is being typeset.
 local in_tex = (tex ~= nil and texio ~= nil and tex.print ~= nil)
@@ -2494,7 +2500,7 @@ local function fail(msg)
   os.exit(1)
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2515,7 +2521,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=49,lastline=21]
+%    \begin{modeltexmanualcode}[firstnumber=49,lastline=21]
 -- utf8.char exists in Lua 5.3; the fallback only covers ASCII
 local utf8char = utf8 and utf8.char or function(c) return string.char(c % 256) end
 
@@ -2537,7 +2543,7 @@ local function localname(name)
   return name:match(":([^:]+)$") or name
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2554,7 +2560,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=70,lastline=59]
+%    \begin{modeltexmanualcode}[firstnumber=70,lastline=59]
 -- Parses the XML text and returns the root element. Each element is a table
 --   { tag = local name, attr = {attributes}, kids = {children}, text = text }
 -- Reading jumps from '<' to '<' and keeps a stack of open elements.
@@ -2614,7 +2620,7 @@ local function parse_xml(s)
   return root.kids[1]
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2627,7 +2633,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=129,lastline=31]
+%    \begin{modeltexmanualcode}[firstnumber=129,lastline=31]
 -- Queries on the tree, equivalent to those of Python's ElementTree.
 
 -- el and all its descendants, in preorder (like Element.iter())
@@ -2659,7 +2665,7 @@ local function children(el, tag)
   return r
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2682,7 +2688,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=160,lastline=40]
+%    \begin{modeltexmanualcode}[firstnumber=160,lastline=40]
 -- Reads a zip archive held in a string and returns
 --   files = { [name] = content },  order = { names in archive order }
 -- Uses the central directory (at the end of the archive) to find each entry
@@ -2723,7 +2729,7 @@ local function unzip(data)
   return files, order
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2740,7 +2746,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=200,lastline=38]
+%    \begin{modeltexmanualcode}[firstnumber=200,lastline=38]
 -- Intermediate model, the same for all input formats.
 -- Coordinates in pixels of the source file, with the y axis pointing down.
 
@@ -2779,7 +2785,7 @@ local function num(v, default)
   return tonumber(v) or default or 0
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2793,7 +2799,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=238,lastline=32]
+%    \begin{modeltexmanualcode}[firstnumber=238,lastline=32]
 -- Translation of BPMN 2.0 element names into modeltexbpmn styles.
 local TASKS = {
   task = "bpmn task", userTask = "bpmn user task",
@@ -2826,7 +2832,7 @@ local function bounds(el)
   return { num(b.attr.x), num(b.attr.y), num(b.attr.width), num(b.attr.height) }
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2844,7 +2850,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=270,lastline=36]
+%    \begin{modeltexmanualcode}[firstnumber=270,lastline=36]
 -- Converts the <definitions> root into a Diagram. The graphical part (BPMNDI)
 -- says where each thing is; the semantic part says what it is. They are linked
 -- by the bpmnElement attribute, which holds the id of the semantic element.
@@ -2881,7 +2887,7 @@ local function read_bpmn(root)
           local s = Shape(ref, kind, name, bb[1], bb[2], bb[3], bb[4])
           s.label = lb
           local ok = true                       -- false: element skipped
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2894,7 +2900,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=306,lastline=22]
+%    \begin{modeltexmanualcode}[firstnumber=306,lastline=22]
           if TASKS[kind] then
             s.style = TASKS[kind]
             if kind == "subProcess" or kind == "transaction"
@@ -2917,7 +2923,7 @@ local function read_bpmn(root)
             if el.attr.isForCompensation == "true" then
               insert(s.markers, "compensationmarker")
             end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2928,7 +2934,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=328,lastline=12]
+%    \begin{modeltexmanualcode}[firstnumber=328,lastline=12]
           elseif GATEWAYS[kind] then
             s.style = GATEWAYS[kind]
             -- the X of the exclusive gateway is optional in the notation
@@ -2941,7 +2947,7 @@ local function read_bpmn(root)
                         and "bpmn parallel event-based gateway"
                         or "bpmn exclusive event-based gateway"
             end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2955,7 +2961,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=340,lastline=29]
+%    \begin{modeltexmanualcode}[firstnumber=340,lastline=29]
           elseif kind:match("Event$") then
             -- trigger: no definition = none; several = multiple
             local defs = {}
@@ -2985,7 +2991,7 @@ local function read_bpmn(root)
             else
               s.style = "bpmn intermediate catch event"
             end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -2996,7 +3002,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=369,lastline=28]
+%    \begin{modeltexmanualcode}[firstnumber=369,lastline=28]
           elseif kind == "dataObjectReference" or kind == "dataObject" then
             s.style = "bpmn data object"
             -- the collection is marked on the data object, not on the reference
@@ -3025,7 +3031,7 @@ local function read_bpmn(root)
       end
     end
   end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3040,7 +3046,7 @@ local function read_bpmn(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=397,lastline=40]
+%    \begin{modeltexmanualcode}[firstnumber=397,lastline=40]
   -- Connectors: <BPMNEdge> with the <di:waypoint> points.
   for _, edg in ipairs(all) do
     if edg.tag == "BPMNEdge" then
@@ -3081,7 +3087,7 @@ local function read_bpmn(root)
   return d
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3102,7 +3108,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=437,lastline=62]
+%    \begin{modeltexmanualcode}[firstnumber=437,lastline=62]
 -- Translation of XPDL 2.2 (Bizagi) names into modeltexbpmn styles.
 local XPDL_TASKS = {
   TaskUser = "bpmn user task", TaskManual = "bpmn manual task",
@@ -3165,7 +3171,7 @@ local function cgi(el)
   return {}, nil
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3179,7 +3185,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=499,lastline=33]
+%    \begin{modeltexmanualcode}[firstnumber=499,lastline=33]
 local function read_xpdl(root)
   local d = Diagram()
   -- Pools and lanes. In Bizagi, lane coordinates are relative to the pool;
@@ -3213,7 +3219,7 @@ local function read_xpdl(root)
       end
     end
   end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3230,7 +3236,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=532,lastline=68]
+%    \begin{modeltexmanualcode}[firstnumber=532,lastline=68]
   -- Activities. In XPDL, events and gateways are also <Activity>: the kind
   -- is given by the child <Event>, <Route> or <Implementation>.
   for _, act in ipairs(find_all(root, "Activity")) do
@@ -3299,7 +3305,7 @@ local function read_xpdl(root)
       insert(d.shapes, s)
     end
   end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3309,7 +3315,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=600,lastline=26]
+%    \begin{modeltexmanualcode}[firstnumber=600,lastline=26]
   -- Data objects and data stores (those at (0,0) were not drawn in the
   -- diagram) and artifacts (annotations and groups).
   for _, pair in ipairs({ { "DataObject", "bpmn data object" },
@@ -3336,7 +3342,7 @@ local function read_xpdl(root)
       insert(d.shapes, s)
     end
   end
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3346,7 +3352,7 @@ local function read_xpdl(root)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=626,lastline=28]
+%    \begin{modeltexmanualcode}[firstnumber=626,lastline=28]
   -- Transitions (sequence flows), message flows and associations.
   for _, t in ipairs(find_all(root, "Transition")) do
     local pts, lab = cgi(t)
@@ -3375,7 +3381,7 @@ local function read_xpdl(root)
   return d
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3390,7 +3396,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=654,lastline=29]
+%    \begin{modeltexmanualcode}[firstnumber=654,lastline=29]
 -- Detects the format from the content and returns the list of diagrams.
 --   * starts with "PK": Bizagi zip; each .diag is another zip, holding the
 --     Diagram.xml of one page;
@@ -3420,7 +3426,7 @@ local function load_data(data)
   return nil, "unrecognised format: " .. root.tag
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3440,7 +3446,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=683,lastline=56]
+%    \begin{modeltexmanualcode}[firstnumber=683,lastline=56]
 -- LaTeX special characters and their replacements.
 local SPECIAL = {
   ["\\"] = "\\textbackslash{}", ["&"] = "\\&", ["%"] = "\\%", ["$"] = "\\$",
@@ -3497,7 +3503,7 @@ local EDGE_STYLES = {
   dataInputAssociation = "bpmn data association",
   dataOutputAssociation = "bpmn data association" }
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3510,7 +3516,7 @@ local EDGE_STYLES = {
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=739,lastline=32]
+%    \begin{modeltexmanualcode}[firstnumber=739,lastline=32]
 -- Writes one diagram as a tikzpicture. k = centimetres per pixel.
 local function write_diagram(d, k, font, colors)
   local out = {}
@@ -3543,7 +3549,7 @@ local function write_diagram(d, k, font, colors)
   if colors then insert(opts, "colors") end
   emit("\\bpmnset{" .. concat(opts, ", ") .. "}")
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3553,7 +3559,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=771,lastline=18]
+%    \begin{modeltexmanualcode}[firstnumber=771,lastline=18]
   -- pools (black boxes become a node; open ones, \bpmnpoolbox) and lanes
   for _, p in ipairs(d.pools) do
     if p.blackbox then
@@ -3572,7 +3578,7 @@ local function write_diagram(d, k, font, colors)
       P(l.x, l.y + l.h), P(l.x + l.w, l.y), texify(l.name)))
   end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3586,7 +3592,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=789,lastline=65]
+%    \begin{modeltexmanualcode}[firstnumber=789,lastline=65]
   -- Drawing order: groups and expanded subprocesses first (they stay behind),
   -- boundary events last (they sit on the activity border). The original
   -- index breaks ties, because table.sort is not stable.
@@ -3652,7 +3658,7 @@ local function write_diagram(d, k, font, colors)
     end
   end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3662,7 +3668,7 @@ local function write_diagram(d, k, font, colors)
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=854,lastline=29]
+%    \begin{modeltexmanualcode}[firstnumber=854,lastline=29]
   -- connectors: the points of the file joined by straight segments
   for _, e in ipairs(d.edges) do
     if #e.points < 2 then
@@ -3692,7 +3698,7 @@ local function write_diagram(d, k, font, colors)
   return concat(out, "\n")
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3705,7 +3711,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=883,lastline=44]
+%    \begin{modeltexmanualcode}[firstnumber=883,lastline=44]
 -- Reading and writing whole files (binary mode: the content may be a zip,
 -- and UTF-8 must pass untouched).
 local function read_file(path)
@@ -3750,7 +3756,7 @@ local STANDALONE = "\\documentclass[border=5mm]{standalone}\n" ..
   "\\usepackage[T1]{fontenc}\n\\usepackage[utf8]{inputenc}\n" ..
   "\\usepackage{modeltex-bpmn}\n\\begin{document}\n%s\n\\end{document}\n"
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3760,7 +3766,7 @@ local STANDALONE = "\\documentclass[border=5mm]{standalone}\n" ..
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=927,lastline=15]
+%    \begin{modeltexmanualcode}[firstnumber=927,lastline=15]
 -- Converts a file; returns the list of pictures (one per diagram).
 function modeltexbpmn.convert(path, scale, font, colors)
   local real = locate(path)
@@ -3776,7 +3782,7 @@ function modeltexbpmn.convert(path, scale, font, colors)
   return pics
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3792,7 +3798,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=942,lastline=34]
+%    \begin{modeltexmanualcode}[firstnumber=942,lastline=34]
 -- Called by \includebpmn. Writes
 --   x.bpmn.tex    all diagrams, separated by \modeltexbpmnsep
 --   x.bpmn-N.tex  only diagram N
@@ -3827,7 +3833,7 @@ function modeltexbpmn.cache(path, scale, font, colors)
   return #pics
 end
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3841,7 +3847,7 @@ end
 % \iffalse
 %<*lua>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnlua,firstnumber=976,lastline=43]
+%    \begin{modeltexmanualcode}[firstnumber=976,lastline=43]
 -- Command line: texlua modeltex-bpmn.lua input [options]
 local function main(args)
   local input, output, standalone, cache, colors
@@ -3885,7 +3891,7 @@ if not in_tex and arg and arg[0] and arg[0]:match("modeltexbpmn%.lua$") then
 end
 
 return modeltexbpmn
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</lua>
 % \fi
@@ -3903,7 +3909,7 @@ return modeltexbpmn
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=1,lastline=22]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=22]
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """bpmn2tikz -- converts BPMN models into TikZ code for the modeltexbpmn package.
@@ -3926,7 +3932,7 @@ import xml.etree.ElementTree as ET
 
 VERSION = "1.0.2"
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -3938,7 +3944,7 @@ VERSION = "1.0.2"
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=23,lastline=37]
+%    \begin{modeltexmanualcode}[firstnumber=23,lastline=37]
 # Intermediate model, the same for all input formats.
 # Coordinates in pixels of the source file, with the y axis pointing down.
 class Shape:
@@ -3976,7 +3982,7 @@ class Diagram:
         self.shapes, self.edges, self.pools, self.lanes = [], [], [], []
         self.warnings = []
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -3989,7 +3995,7 @@ class Diagram:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=60,lastline=40]
+%    \begin{modeltexmanualcode}[firstnumber=60,lastline=40]
 # BPMN 2.0 namespaces used in ElementTree searches.
 NS = {"bpmn": "http://www.omg.org/spec/BPMN/20100524/MODEL",
       "bpmndi": "http://www.omg.org/spec/BPMN/20100524/DI",
@@ -4030,7 +4036,7 @@ def bounds(el):
         return None
     return tuple(float(b.get(k)) for k in ("x", "y", "width", "height"))
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4042,7 +4048,7 @@ def bounds(el):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=100,lastline=35]
+%    \begin{modeltexmanualcode}[firstnumber=100,lastline=35]
 def read_bpmn(root):
     """Converts the <definitions> root into a Diagram.
 
@@ -4078,7 +4084,7 @@ def read_bpmn(root):
             continue
         s = Shape(ref, kind, name, *bb)
         s.label = lb
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4089,7 +4095,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=135,lastline=18]
+%    \begin{modeltexmanualcode}[firstnumber=135,lastline=18]
         if kind in TASKS:
             s.style = TASKS[kind]
             if kind in ("subProcess", "transaction", "adHocSubProcess"):
@@ -4108,7 +4114,7 @@ def read_bpmn(root):
                 s.markers.append("misequential" if seq else "miparallel")
             if el.get("isForCompensation") == "true":
                 s.markers.append("compensationmarker")
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4116,7 +4122,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=153,lastline=11]
+%    \begin{modeltexmanualcode}[firstnumber=153,lastline=11]
         elif kind in GATEWAYS:
             s.style = GATEWAYS[kind]
             # the X of the exclusive gateway is optional in the notation
@@ -4128,7 +4134,7 @@ def read_bpmn(root):
                     s.style = "bpmn parallel event-based gateway"
                 else:
                     s.style = "bpmn exclusive event-based gateway"
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4137,7 +4143,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=164,lastline=27]
+%    \begin{modeltexmanualcode}[firstnumber=164,lastline=27]
         elif kind.endswith("Event"):
             # trigger: no definition = none; several = multiple
             defs = [EVENTDEFS[local(c.tag)] for c in el if local(c.tag) in EVENTDEFS]
@@ -4165,7 +4171,7 @@ def read_bpmn(root):
                            else "bpmn boundary event non-interrupting")
             else:
                 s.style = "bpmn intermediate catch event"
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4174,7 +4180,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=191,lastline=26]
+%    \begin{modeltexmanualcode}[firstnumber=191,lastline=26]
         elif kind in ("dataObjectReference", "dataObject"):
             s.style = "bpmn data object"
             # the collection is marked on the data object, not on the reference
@@ -4201,7 +4207,7 @@ def read_bpmn(root):
             d.warnings.append("unsupported element: %s (%s)" % (kind, ref))
             continue
         d.shapes.append(s)
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4210,7 +4216,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=217,lastline=31]
+%    \begin{modeltexmanualcode}[firstnumber=217,lastline=31]
     # Connectors: <BPMNEdge> with the <di:waypoint> points.
     for edg in root.iter("{%s}BPMNEdge" % NS["bpmndi"]):
         ref = edg.get("bpmnElement")
@@ -4242,7 +4248,7 @@ def read_bpmn(root):
         d.edges.append(e)
     return d
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4255,7 +4261,7 @@ def read_bpmn(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=248,lastline=59]
+%    \begin{modeltexmanualcode}[firstnumber=248,lastline=59]
 # Translation of XPDL 2.2 (Bizagi) names into modeltexbpmn styles.
 XPDL_TASKS = {"TaskUser": "bpmn user task", "TaskManual": "bpmn manual task",
               "TaskService": "bpmn service task", "TaskScript": "bpmn script task",
@@ -4315,7 +4321,7 @@ def cgi(el):
         return pts, lab
     return [], None
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4325,7 +4331,7 @@ def cgi(el):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=307,lastline=28]
+%    \begin{modeltexmanualcode}[firstnumber=307,lastline=28]
 def read_xpdl(root):
     """Converts an XPDL <Package> (one Bizagi page) into a Diagram."""
     d = Diagram()
@@ -4354,7 +4360,7 @@ def read_xpdl(root):
                 d.lanes.append(Container(l.get("Id"), "lane", l.get("Name"),
                                          px + lx - band, py + ly,
                                          lw + band, lh, band=band))
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4363,7 +4369,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=335,lastline=58]
+%    \begin{modeltexmanualcode}[firstnumber=335,lastline=58]
     # Activities. In XPDL, events and gateways are also <Activity>: the kind
     # is given by the child <Event>, <Route> or <Implementation>.
     for act in xfind_all(root, "Activity"):
@@ -4422,7 +4428,7 @@ def read_xpdl(root):
                 seq = mi is not None and mi.get("MI_Ordering") == "Sequential"
                 s.markers.append("misequential" if seq else "miparallel")
         d.shapes.append(s)
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4430,7 +4436,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=393,lastline=24]
+%    \begin{modeltexmanualcode}[firstnumber=393,lastline=24]
     # Data objects and data stores (those at (0,0) were not drawn in the
     # diagram) and artifacts (annotations and groups).
     for tag, style in (("DataObject", "bpmn data object"),
@@ -4455,7 +4461,7 @@ def read_xpdl(root):
         s = Shape(a.get("Id"), t, text, x, y, w, h)
         s.style = art_styles.get(t, "bpmn text annotation")
         d.shapes.append(s)
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4463,7 +4469,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=417,lastline=23]
+%    \begin{modeltexmanualcode}[firstnumber=417,lastline=23]
     # Transitions (sequence flows), message flows and associations.
     for t in xfind_all(root, "Transition"):
         pts, lab = cgi(t)
@@ -4487,7 +4493,7 @@ def read_xpdl(root):
         d.edges.append(Edge(a.get("Id"), kind, a.get("Source"), a.get("Target"), "", pts))
     return d
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4500,7 +4506,7 @@ def read_xpdl(root):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=440,lastline=24]
+%    \begin{modeltexmanualcode}[firstnumber=440,lastline=24]
 def load(path):
     """Detects the format from the content and returns the list of diagrams.
 
@@ -4525,7 +4531,7 @@ def load(path):
         return [read_xpdl(root)]
     raise SystemExit("unrecognised format: %s" % local(root.tag))
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4537,7 +4543,7 @@ def load(path):
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=464,lastline=34]
+%    \begin{modeltexmanualcode}[firstnumber=464,lastline=34]
 # LaTeX special characters and their replacements.
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
            "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -4572,7 +4578,7 @@ EDGE_STYLES = {"sequenceFlow": "bpmn sequence flow",
                "dataInputAssociation": "bpmn data association",
                "dataOutputAssociation": "bpmn data association"}
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4580,7 +4586,7 @@ EDGE_STYLES = {"sequenceFlow": "bpmn sequence flow",
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=498,lastline=37]
+%    \begin{modeltexmanualcode}[firstnumber=498,lastline=37]
 class Writer:
     """Writes one diagram as a tikzpicture; k = centimetres per pixel."""
     def __init__(self, d, scale, font, colors):
@@ -4618,7 +4624,7 @@ class Writer:
         if self.colors:
             opts.append("colors")
         self.emit(r"\bpmnset{%s}" % ", ".join(opts))
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4626,7 +4632,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=535,lastline=15]
+%    \begin{modeltexmanualcode}[firstnumber=535,lastline=15]
         # pools (black boxes become a node; open ones, \bpmnpoolbox) and lanes
         for p in d.pools:
             if p.blackbox:
@@ -4642,7 +4648,7 @@ class Writer:
             self.emit(r"\begin{scope}\bpmnset{pool band width=%s}" % self.L(l.band))
             self.emit(r"\bpmnlanebox{%s}{%s}{%s}\end{scope}"
                       % (self.P(l.x, l.y + l.h), self.P(l.x + l.w, l.y), tex(l.name)))
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4651,7 +4657,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=550,lastline=68]
+%    \begin{modeltexmanualcode}[firstnumber=550,lastline=68]
         # drawing order: groups and expanded subprocesses first (they stay
         # behind), boundary events last; sorted() is stable
         def layer(s):
@@ -4720,7 +4726,7 @@ class Writer:
                 self.emit(r"\node[bpmn label, below=1pt of %s, text width=2.4cm] {%s};"
                           % (nid, text))
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4728,7 +4734,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=618,lastline=22]
+%    \begin{modeltexmanualcode}[firstnumber=618,lastline=22]
     def edge(self, e):
         """Writes one connector: the points of the file joined by segments."""
         if len(e.points) < 2:
@@ -4751,7 +4757,7 @@ class Writer:
                 pos = self.P((x1 + x2) / 2, (y1 + y2) / 2 - 8)
             self.emit(r"\node[bpmn label] at %s {%s};" % (pos, tex(e.name)))
 
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4763,7 +4769,7 @@ class Writer:
 % \iffalse
 %<*converter>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnpy,firstnumber=640,lastline=40]
+%    \begin{modeltexmanualcode}[firstnumber=640,lastline=40]
 # complete document for the --standalone option
 STANDALONE = r"""\documentclass[border=5mm]{standalone}
 \usepackage[T1]{fontenc}
@@ -4804,7 +4810,7 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</converter>
 % \fi
@@ -4820,7 +4826,7 @@ if __name__ == "__main__":
 % \iffalse
 %<*latexmkrc>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnperl,firstnumber=1,lastline=19]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=19]
 # latexmkrc -- modeltexbpmn
 # Works on Overleaf, MiKTeX and TeX Live.
 # Local use: `latexmk` compiles the manual (modeltex-bpmn.dtx) and the quick reference.
@@ -4840,7 +4846,7 @@ $hash_calc_ignore_pattern{'bib'} = '^';
 $clean_ext = 'hd glo gls ilg ind idx out synctex.gz run.xml bcf';
 # Files removed by `latexmk -C`
 $clean_full_ext = 'pdf';
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</latexmkrc>
 % \fi
@@ -4851,7 +4857,7 @@ $clean_full_ext = 'pdf';
 % \iffalse
 %<*ins>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=20]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=20]
 %% modeltex-bpmn.ins -- classic installation: latex modeltex-bpmn.ins (or lualatex; not plain tex)
 \input docstrip.tex
 \keepsilent
@@ -4872,7 +4878,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
           \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
           \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}}
 \endbatchfile
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</ins>
 % \fi
@@ -4882,7 +4888,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % \iffalse
 %<*readme>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmnplain,firstnumber=1,lastline=42]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=42]
 # modeltexbpmn - BPMN 2.0 diagrams with TikZ
 
 LaTeX package for drawing BPMN 2.0 diagrams (OMG/ISO 19510) with TikZ:
@@ -4925,7 +4931,7 @@ For an editable `.tex` file:
     python bpmn2tikz.py model.bpmn --standalone     # same output
 
 License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</readme>
 % \fi
@@ -4938,7 +4944,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 % \iffalse
 %<*overleafqr>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=13]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=13]
 %% quickref.tex -- compiles the quick reference on Overleaf
 %% (Menu > Main document: quickref.tex). Extracts from modeltex-bpmn.dtx only what the
 %% sheet needs and typesets it. Keep this file in the project next to modeltex-bpmn.dtx.
@@ -4952,7 +4958,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
           \file{modeltex-bpmn-quickref.tex}{\from{modeltex-bpmn.dtx}{quickref}}}
 \endgroup
 \input{modeltex-bpmn-quickref.tex}
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</overleafqr>
 % \fi
@@ -4968,7 +4974,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 % \iffalse
 %<*docaux>
 % \fi
-%    \begin{modeltexbpmncode}[style=modeltexbpmntex,firstnumber=1,lastline=61]
+%    \begin{modeltexmanualcode}[firstnumber=1,lastline=61]
 %% modeltex-bpmn-doc.sty -- macros used only by the modeltex-bpmn manual
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{modeltex-bpmn-doc}[2026/12/11 macros of the modeltexbpmn manual]
@@ -5030,7 +5036,7 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 \def\MacroFont{\fontencoding\encodingdefault\fontfamily\ttdefault
   \fontseries\mddefault\fontshape\updefault\scriptsize}
 \renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{2.9em}}
-%    \end{modeltexbpmncode}
+%    \end{modeltexmanualcode}
 % \iffalse
 %</docaux>
 % \fi
