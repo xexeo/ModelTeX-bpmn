@@ -1,0 +1,15 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[colors]{modeltex-bpmn}
+\begin{document}
+\begin{tikzpicture}
+\node[bpmn user task] (t) at (0,0) {Analyse proposal};
+\node[bpmn boundary event, bpmn trigger=timer, bpmn attach={t at bottom 0.75},
+      bpmn caption right={2 days}] (b1) {};
+\node[bpmn boundary event non-interrupting, bpmn trigger=message,
+      bpmn attach={t at top 0.8}, bpmn caption right={customer question}] (b2) {};
+\node[bpmn task] (r) at (4,-1.9) {Cancel proposal};
+\node[bpmn task] (q) at (4,1.9) {Answer question};
+\draw[bpmn sequence flow] (b1) |- (r);
+\draw[bpmn sequence flow] (b2) |- (q);
+\end{tikzpicture}
+\end{document}

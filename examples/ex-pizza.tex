@@ -1,0 +1,32 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[colors]{modeltex-bpmn}
+\begin{document}
+\begin{tikzpicture}
+\node[bpmn start event, bpmn caption={Pizza\\wanted}] (s) at (0,0) {};
+\node[bpmn task] (order) at (1.9,0) {Order Pizza};
+\node[bpmn event-based gateway] (g1) at (3.8,0) {};
+\node[bpmn intermediate catch event, bpmn trigger=message, bpmn caption={Pizza received}] (r1) at (5.1,0) {};
+\node[bpmn intermediate catch event, bpmn trigger=timer, bpmn caption={30 minutes}] (t1) at (5.1,-2.2) {};
+\node[bpmn task] (compl) at (7.2,-2.2) {Complain to Delivery Service};
+\node[bpmn event-based gateway] (g2) at (9.1,-2.2) {};
+\node[bpmn intermediate catch event, bpmn trigger=message, bpmn caption={Pizza received}] (r2) at (10.4,-2.2) {};
+\node[bpmn intermediate catch event, bpmn trigger=timer, bpmn caption={20 minutes}] (t2) at (10.4,-4.2) {};
+\node[bpmn task] (eat) at (12.8,0) {Eat Pizza};
+\node[bpmn task] (cancel) at (12.8,-4.2) {Cancel Order};
+\node[bpmn end event, bpmn caption={Pizza\\eaten}] (e1) at (14.7,0) {};
+\node[bpmn end event, bpmn caption={Order\\cancelled}] (e2) at (14.7,-4.2) {};
+\draw[bpmn sequence flow] (s) -- (order);
+\draw[bpmn sequence flow] (order) -- (g1);
+\draw[bpmn sequence flow] (g1) -- (r1);
+\draw[bpmn sequence flow] (r1) -- (eat);
+\draw[bpmn sequence flow] (g1) |- (t1);
+\draw[bpmn sequence flow] (t1) -- (compl);
+\draw[bpmn sequence flow] (compl) -- (g2);
+\draw[bpmn sequence flow] (g2) -- (r2);
+\draw[bpmn sequence flow] (r2) -| (eat);
+\draw[bpmn sequence flow] (g2) |- (t2);
+\draw[bpmn sequence flow] (t2) -- (cancel);
+\draw[bpmn sequence flow] (eat) -- (e1);
+\draw[bpmn sequence flow] (cancel) -- (e2);
+\end{tikzpicture}
+\end{document}

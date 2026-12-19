@@ -1,0 +1,16 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[colors]{modeltex-bpmn}
+\begin{document}
+\begin{bpmndiagram}[LR, colors, fit]
+  \start[message]{s}{Order\\received}
+  \usertask{t1}{Verify order}
+  \xor[caption right]{g}{In stock?}
+  \servicetask[above right=0.5cm and 1.2cm of g]{t2}{Ship goods}
+  \endevent{e1}{Shipped}
+  \sendtask[below right=0.5cm and 1.2cm of g]{t3}{Notify delay}
+  \endevent[error]{e2}{Backorder}
+  \flow{s -> t1 -> g}
+  \flow{g |->|Yes| t2 -> e1}
+  \flow[pos=0.75, below]{g |=>|No| t3 -> e2}
+\end{bpmndiagram}
+\end{document}

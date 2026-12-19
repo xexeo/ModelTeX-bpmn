@@ -296,7 +296,20 @@
 .mtx-lang{display:inline-flex;gap:3px;background:rgba(255,255,255,.12);border-radius:999px;padding:2px;font-weight:700;font-size:.78rem}
 .mtx-lang a{padding:2px 10px;border-radius:999px;color:#E8ECF7;text-decoration:none}
 .mtx-lang a[aria-current="page"]{background:#fff;color:#1B2540}
-</style>
+
+    /* mtx-gallery */
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:22px; margin-top:28px; }
+    .shot { background:var(--white,#fff); border:1px solid var(--border,#d6e1e3); border-radius:var(--radius,10px); box-shadow:var(--shadow,0 8px 24px rgba(0,0,0,.06)); overflow:hidden; display:flex; flex-direction:column; }
+    .shot .art { background:#fff; padding:20px; display:flex; align-items:center; justify-content:center; min-height:170px; border-bottom:1px solid var(--border,#d6e1e3); }
+    .shot .art img { max-width:100%; height:auto; max-height:300px; }
+    .shot .cap { padding:14px 18px 6px; }
+    .shot .cap h3 { font-size:1.02rem; color:var(--ink,#16474d); margin:0 0 4px; }
+    .shot .cap p { font-size:.9rem; color:var(--soft,#5b6b70); margin:0; }
+    .shot details { padding:6px 18px 16px; }
+    .shot summary { cursor:pointer; font-size:.85rem; font-weight:600; color:var(--ink,#16474d); padding:6px 0; }
+    .shot pre { background:#0e3136; color:#e8f1f2; border-radius:8px; padding:12px 14px; font-size:.78rem; line-height:1.5; overflow:auto; max-height:320px; margin-top:6px; }
+    .shot pre code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+  </style>
 </head>
 <body>
   <div class="mtx-bar" id="modeltex-bar"><div class="wrap mtx-inner"><a class="mtx-brand" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a><span class="mtx-tag">Diagramas para LaTeX e TikZ</span><span class="mtx-links" aria-label="Todos os pacotes"><a href="https://xexeo.github.io/ModelTeX-bpmn/pt/">BPMN</a><a href="https://xexeo.github.io/ModelTeX-uml/pt/">UML</a><a href="https://xexeo.github.io/ModelTeX-er/pt/">ER</a><a href="https://xexeo.github.io/ModelTeX-dfd/pt/">DFD</a><a href="https://xexeo.github.io/ModelTeX-idef/pt/">IDEF</a><a href="https://xexeo.github.io/ModelTeX-pertcpm/pt/">PERT/CPM</a><a href="https://xexeo.github.io/ModelTeX-aris/pt/">ARIS</a><a href="https://xexeo.github.io/ModelTeX-organogram/pt/">Organogram</a><a href="https://xexeo.github.io/ModelTeX-archimate/pt/">ArchiMate</a></span><span class="mtx-lang" aria-label="Language"><a href="../"><span class="flag flag-us"></span>EN</a><a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a></span></div></div>
@@ -307,6 +320,7 @@
       </a>
       <nav class="nav-links">
         <a href="#features">Recursos</a>
+        <a href="#examples">Exemplos</a>
         <a href="#quickstart">Início rápido</a>
         <a href="#docs">Documentação</a>
         <a href="#faq">FAQ</a>
@@ -326,7 +340,7 @@
         <div class="badges">
           <span class="badge">v1.0</span>
           <span class="badge">BPMN 2.0.2</span>
-          <span class="badge">LuaLaTeX · pdfLaTeX · XeLaTeX</span>
+          <span class="badge">LuaLaTeX · pdfLaTeX</span>
           <span class="badge amber">LPPL 1.3c+</span>
         </div>
         <div class="cta-row">
@@ -360,6 +374,114 @@
             <h3>Importe modelos .bpmn e .bpm</h3>
             <p>Use <code>\includebpmn{model.bpmn}</code> no LuaLaTeX para desenhar diagramas exportados do bpmn.io, Camunda, Bizagi ou XPDL 2.2, ou converta para TikZ editável com <code>bpmn2tikz.py</code>.</p>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="examples">
+      <div class="container">
+        <h2>Exemplos</h2>
+        <p class="section-sub">Todas as figuras abaixo são geradas pelo pacote; abra Código para ver o fonte.</p>
+        <div class="gallery">
+        <figure class="shot">
+          <div class="art"><img src="../ex-pizza.png" alt="Gateway baseado em evento" loading="lazy"></div>
+          <div class="cap"><h3>Gateway baseado em evento</h3><p>O clássico processo de pedido de pizza: eventos de mensagem e de tempo, dois gateways baseados em evento e eventos de fim.</p></div>
+          <details><summary>Código</summary><pre><code>\begin{tikzpicture}
+\node[bpmn start event, bpmn caption={Pizza\\wanted}] (s) at (0,0) {};
+\node[bpmn task] (order) at (1.9,0) {Order Pizza};
+\node[bpmn event-based gateway] (g1) at (3.8,0) {};
+\node[bpmn intermediate catch event, bpmn trigger=message, bpmn caption={Pizza received}] (r1) at (5.1,0) {};
+\node[bpmn intermediate catch event, bpmn trigger=timer, bpmn caption={30 minutes}] (t1) at (5.1,-2.2) {};
+\node[bpmn task] (compl) at (7.2,-2.2) {Complain to Delivery Service};
+\node[bpmn event-based gateway] (g2) at (9.1,-2.2) {};
+\node[bpmn intermediate catch event, bpmn trigger=message, bpmn caption={Pizza received}] (r2) at (10.4,-2.2) {};
+\node[bpmn intermediate catch event, bpmn trigger=timer, bpmn caption={20 minutes}] (t2) at (10.4,-4.2) {};
+\node[bpmn task] (eat) at (12.8,0) {Eat Pizza};
+\node[bpmn task] (cancel) at (12.8,-4.2) {Cancel Order};
+\node[bpmn end event, bpmn caption={Pizza\\eaten}] (e1) at (14.7,0) {};
+\node[bpmn end event, bpmn caption={Order\\cancelled}] (e2) at (14.7,-4.2) {};
+\draw[bpmn sequence flow] (s) -- (order);
+\draw[bpmn sequence flow] (order) -- (g1);
+\draw[bpmn sequence flow] (g1) -- (r1);
+\draw[bpmn sequence flow] (r1) -- (eat);
+\draw[bpmn sequence flow] (g1) |- (t1);
+\draw[bpmn sequence flow] (t1) -- (compl);
+\draw[bpmn sequence flow] (compl) -- (g2);
+\draw[bpmn sequence flow] (g2) -- (r2);
+\draw[bpmn sequence flow] (r2) -| (eat);
+\draw[bpmn sequence flow] (g2) |- (t2);
+\draw[bpmn sequence flow] (t2) -- (cancel);
+\draw[bpmn sequence flow] (eat) -- (e1);
+\draw[bpmn sequence flow] (cancel) -- (e2);
+\end{tikzpicture}</code></pre></details>
+        </figure>
+        <figure class="shot">
+          <div class="art"><img src="../ex-lanes.png" alt="Piscinas e raias" loading="lazy"></div>
+          <div class="cap"><h3>Piscinas e raias</h3><p>Uma piscina com duas raias; os nós são posicionados por raia e os fluxos em cotovelo cruzam a fronteira.</p></div>
+          <details><summary>Código</summary><pre><code>\begin{tikzpicture}
+\bpmnpool{Shop}{0,0}{11}{cli/Customer/2.2, ven/Seller/2.2}
+\node[bpmn start event, bpmn in lane={cli}{2.2}] (s) {};
+\node[bpmn task, bpmn in lane={cli}{4.2}] (p) {Place order};
+\node[bpmn task, bpmn in lane={ven}{7}] (a) {Handle order};
+\node[bpmn end event, bpmn in lane={ven}{9.8}] (e) {};
+\draw[bpmn sequence flow] (s) -- (p);
+\draw[bpmn sequence flow] (p) -| (a);
+\draw[bpmn sequence flow] (a) -- (e);
+\end{tikzpicture}</code></pre></details>
+        </figure>
+        <figure class="shot">
+          <div class="art"><img src="../ex-boundary.png" alt="Eventos de borda" loading="lazy"></div>
+          <div class="cap"><h3>Eventos de borda</h3><p>Eventos de tempo (interruptor) e de mensagem (não interruptor) presos a uma tarefa de usuário, com legendas.</p></div>
+          <details><summary>Código</summary><pre><code>\begin{tikzpicture}
+\node[bpmn user task] (t) at (0,0) {Analyse proposal};
+\node[bpmn boundary event, bpmn trigger=timer, bpmn attach={t at bottom 0.75},
+      bpmn caption right={2 days}] (b1) {};
+\node[bpmn boundary event non-interrupting, bpmn trigger=message,
+      bpmn attach={t at top 0.8}, bpmn caption right={customer question}] (b2) {};
+\node[bpmn task] (r) at (4,-1.9) {Cancel proposal};
+\node[bpmn task] (q) at (4,1.9) {Answer question};
+\draw[bpmn sequence flow] (b1) |- (r);
+\draw[bpmn sequence flow] (b2) |- (q);
+\end{tikzpicture}</code></pre></details>
+        </figure>
+        <figure class="shot">
+          <div class="art"><img src="../ex-colors.png" alt="Cores e temas" loading="lazy"></div>
+          <div class="cap"><h3>Cores e temas</h3><p>Cores globais, uma exceção por elemento e tipos de tarefa redefinidos.</p></div>
+          <details><summary>Código</summary><pre><code>\begin{tikzpicture}
+\bpmnset{colors}
+\node[bpmn start event] (s) at (0,0) {};
+\node[bpmn user task] (a) at (2,0) {Default};
+\node[bpmn exclusive gateway] (g) at (4,0) {};
+\node[bpmn task, fill=purple!15, draw=purple!60!black] (b) at (6,0.9) {Only this box};
+\begin{scope}
+\bpmnset{task fill=teal!15, task draw=teal!60!black}
+\node[bpmn service task] (c) at (6,-0.9) {Redefined type};
+\end{scope}
+\node[bpmn end event] (e) at (8,0) {};
+\draw[bpmn sequence flow] (s) -- (a);
+\draw[bpmn sequence flow] (a) -- (g);
+\draw[bpmn sequence flow] (g) |- (b);
+\draw[bpmn sequence flow] (g) |- (c);
+\draw[bpmn sequence flow] (b) -| (e);
+\draw[bpmn sequence flow] (c) -| (e);
+\end{tikzpicture}</code></pre></details>
+        </figure>
+        <figure class="shot">
+          <div class="art"><img src="../ex-dsl.png" alt="Linguagem fácil" loading="lazy"></div>
+          <div class="cap"><h3>Linguagem fácil</h3><p>A sintaxe de superfície: uma linha por fluxo, rótulos com barras e encadeamento automático.</p></div>
+          <details><summary>Código</summary><pre><code>\begin{bpmndiagram}[LR, colors, fit]
+  \start[message]{s}{Order\\received}
+  \usertask{t1}{Verify order}
+  \xor[caption right]{g}{In stock?}
+  \servicetask[above right=0.5cm and 1.2cm of g]{t2}{Ship goods}
+  \endevent{e1}{Shipped}
+  \sendtask[below right=0.5cm and 1.2cm of g]{t3}{Notify delay}
+  \endevent[error]{e2}{Backorder}
+  \flow{s -&gt; t1 -&gt; g}
+  \flow{g |-&gt;|Yes| t2 -&gt; e1}
+  \flow[pos=0.75, below]{g |=&gt;|No| t3 -&gt; e2}
+\end{bpmndiagram}</code></pre></details>
+        </figure>
         </div>
       </div>
     </section>

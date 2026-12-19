@@ -1,0 +1,22 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[colors]{modeltex-bpmn}
+\begin{document}
+\begin{tikzpicture}
+\bpmnset{colors}
+\node[bpmn start event] (s) at (0,0) {};
+\node[bpmn user task] (a) at (2,0) {Default};
+\node[bpmn exclusive gateway] (g) at (4,0) {};
+\node[bpmn task, fill=purple!15, draw=purple!60!black] (b) at (6,0.9) {Only this box};
+\begin{scope}
+\bpmnset{task fill=teal!15, task draw=teal!60!black}
+\node[bpmn service task] (c) at (6,-0.9) {Redefined type};
+\end{scope}
+\node[bpmn end event] (e) at (8,0) {};
+\draw[bpmn sequence flow] (s) -- (a);
+\draw[bpmn sequence flow] (a) -- (g);
+\draw[bpmn sequence flow] (g) |- (b);
+\draw[bpmn sequence flow] (g) |- (c);
+\draw[bpmn sequence flow] (b) -| (e);
+\draw[bpmn sequence flow] (c) -| (e);
+\end{tikzpicture}
+\end{document}

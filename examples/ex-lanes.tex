@@ -1,0 +1,14 @@
+\documentclass[border=6pt]{standalone}
+\usepackage[colors]{modeltex-bpmn}
+\begin{document}
+\begin{tikzpicture}
+\bpmnpool{Shop}{0,0}{11}{cli/Customer/2.2, ven/Seller/2.2}
+\node[bpmn start event, bpmn in lane={cli}{2.2}] (s) {};
+\node[bpmn task, bpmn in lane={cli}{4.2}] (p) {Place order};
+\node[bpmn task, bpmn in lane={ven}{7}] (a) {Handle order};
+\node[bpmn end event, bpmn in lane={ven}{9.8}] (e) {};
+\draw[bpmn sequence flow] (s) -- (p);
+\draw[bpmn sequence flow] (p) -| (a);
+\draw[bpmn sequence flow] (a) -- (e);
+\end{tikzpicture}
+\end{document}

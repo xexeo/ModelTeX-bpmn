@@ -1,6 +1,6 @@
 # Logo change request: ModelTeX-bpmn
 
-**Status: pending (change of name).** This repository is now named **`ModelTeX-bpmn`** (LaTeX package `modeltex-bpmn`) as part of the **ModelTeX** family. The current `logo.*` files still show the old name and must be redrawn by another AI or designer.
+**Status: redrawn.** The logo now shows the wordmark **ModelTeX-bpmn** (the old name and the spark that meant "magic" are gone). A designer may still refine it.
 
 ## What changed
 - New name: **ModelTeX-bpmn** (package `modeltex-bpmn`). Every trace of the previous name in the current logo files must be removed.

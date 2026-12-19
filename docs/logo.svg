@@ -10,7 +10,6 @@
       <path d="M40.5 32h5"/>
       <circle cx="51" cy="32" r="5.2" fill="#EAF2F3" stroke="#16474D" stroke-width="3.8"/>
     </g>
-    <path fill="#E08A2E" d="M53.5 5.5q1.1 4.2 5.3 5.3-4.2 1.1-5.3 5.3-1.1-4.2-5.3-5.3 4.2-1.1 5.3-5.3Z"/>
   </g>
   <text x="184" y="96" fill="#1B2540" font-family="Bahnschrift, 'Segoe UI', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-1.2">ModelTeX<tspan fill="#16474D">-bpmn</tspan></text>
   <rect x="188" y="128" width="44" height="4" rx="2" fill="#E08A2E"/>
