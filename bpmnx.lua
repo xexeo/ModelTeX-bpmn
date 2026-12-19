@@ -13,7 +13,7 @@
 -- are read by code of its own. The output equals that of bpmn2tikz.py.
 -- License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 
-local bpmnx = { version = "1.0" }
+local bpmnx = { version = "1.0.1" }
 
 -- local shortcuts: in Lua, locals are faster than globals
 local floor, format = math.floor, string.format

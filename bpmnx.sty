@@ -1,5 +1,9 @@
+%% bpmnx -- BPMN 2.0 diagrams with TikZ
+%% Copyright (C) 2026 Geraldo Xexéo <xexeo@ufrj.br>
+%% Distributed under the LaTeX Project Public License, version 1.3c or later.
+%% GENERATED FILE: do not edit; change bpmnx.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{bpmnx}[2026/12/11 v1.0 BPMN 2.0 diagrams with TikZ]
+\ProvidesPackage{bpmnx}[2026/12/19 v1.0.1 BPMN 2.0 diagrams with TikZ]
 \RequirePackage{tikz}
 \RequirePackage{graphicx}
 \newif\ifbpmnx@colors
@@ -8,11 +12,13 @@
 \ProcessOptions\relax
 \usetikzlibrary{bpmnx}
 \ifbpmnx@colors\bpmnset{colors=true}\fi
+%% ---------- \bpmnfit: scale material down to a width, only if wider ----------
 \newsavebox\bpmnx@fitbox
 \newcommand\bpmnfit[2][\linewidth]{%
   \sbox\bpmnx@fitbox{#2}%
   \ifdim\wd\bpmnx@fitbox>#1\relax\resizebox{#1}{!}{\usebox\bpmnx@fitbox}%
   \else\usebox\bpmnx@fitbox\fi}
+%% ---------- \includebpmn: reads .bpmn, .bpm and .xpdl while compiling ----------
 \pgfkeys{/bpmn/include/.cd,
   scale/.store in=\bpmnx@i@scale,
   font/.store in=\bpmnx@i@font,
@@ -52,6 +58,7 @@
     \fi
     \fbox{\ttfamily\detokenize{#2}?}}%
   \endgroup}
+%% ---------- Surface DSL (bpmndiagram) ----------
 \newsavebox\bpmnx@dsl@box
 \newif\ifbpmnx@dsl@fit
 \newif\ifbpmnx@dsl@placed
