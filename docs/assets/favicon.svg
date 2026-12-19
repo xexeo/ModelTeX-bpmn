@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <polygon points="32,4 60,32 32,60 4,32" fill="#F4C869" stroke="#9A6B16" stroke-width="4" stroke-linejoin="round"/>
-  <path d="M22,22 L42,42 M42,22 L22,42" stroke="#16474D" stroke-width="5.5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img">
+  <title>ModelTeX-bpmn</title>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#FFFFFF" stroke="#1B2540" stroke-width="2.6"/>
+
+    <g stroke="#1B2540" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <circle cx="13" cy="32" r="5" fill="#EAF2F3" stroke="#16474D" stroke-width="2"/>
+      <path d="M18 32h5.5"/>
+      <rect x="23.5" y="23.5" width="17" height="17" rx="3.5" fill="#D9ECEE" stroke="#16474D"/>
+      <path d="M40.5 32h5"/>
+      <circle cx="51" cy="32" r="5.2" fill="#EAF2F3" stroke="#16474D" stroke-width="3.8"/>
+    </g>
+  <path fill="#E08A2E" d="M53.5 5.5q1.1 4.2 5.3 5.3-4.2 1.1-5.3 5.3-1.1-4.2-5.3-5.3 4.2-1.1 5.3-5.3Z"/>
 </svg>
