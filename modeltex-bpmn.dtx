@@ -32,18 +32,20 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
           \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
           \file{modeltex-bpmn.lua}{\from{modeltex-bpmn.dtx}{lua}}
-          \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
           \file{modeltex-bpmn-doc.sty}{\from{modeltex-bpmn.dtx}{docaux}}
           \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}
           \file{modeltex-bpmn.ins}{\from{modeltex-bpmn.dtx}{ins}}
+          \file{modeltex-bpmn-tests.tex}{\from{modeltex-bpmn.dtx}{test}}
           \file{README-ctan.md}{\from{modeltex-bpmn.dtx}{readme}}
           \file{quickref.tex}{\from{modeltex-bpmn.dtx}{overleafqr}}
           \file{modeltex-bpmn-ex-order.bpmn}{\from{modeltex-bpmn.dtx}{ex-order-bpmn}}}
+\IfFileExists{bpmn2tikz.py}{}{\generate{\file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}}}
 \generate{\file{modeltex-bpmn-ex-abs.tex}{\from{modeltex-bpmn.dtx}{ex-abs}}
           \file{modeltex-bpmn-ex-rel.tex}{\from{modeltex-bpmn.dtx}{ex-rel}}
           \file{modeltex-bpmn-ex-grid.tex}{\from{modeltex-bpmn.dtx}{ex-grid}}
           \file{modeltex-bpmn-ex-lanes.tex}{\from{modeltex-bpmn.dtx}{ex-lanes}}
           \file{modeltex-bpmn-ex-colors.tex}{\from{modeltex-bpmn.dtx}{ex-colors}}
+          \file{modeltex-bpmn-ex-monochrome.tex}{\from{modeltex-bpmn.dtx}{ex-monochrome}}
           \file{modeltex-bpmn-ex-boundary.tex}{\from{modeltex-bpmn.dtx}{ex-boundary}}
           \file{modeltex-bpmn-ex-routes.tex}{\from{modeltex-bpmn.dtx}{ex-routes}}
           \file{modeltex-bpmn-ex-labels.tex}{\from{modeltex-bpmn.dtx}{ex-labels}}
@@ -293,6 +295,15 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 % the node options, after the style.
 %
 % \example{colors}{Default colours, per type and per box}
+%
+% \subsection{Pure Black-and-White Output (\texttt{monochrome})}
+%
+% Passing \texttt{monochrome} to \texttt{modeltexdiagram[kind=bpmn/process,monochrome]}
+% (or to the \texttt{bpmn} DSL environment) forces a strict black-and-white
+% palette (pure white fills, pure black strokes and text, no greys or accent
+% colours), suitable for monochrome publication and printing.
+%
+% \example{monochrome}{Pure black-and-white OMG DD 1.1 BPMN diagram (\texttt{monochrome})}
 %
 % \begin{table}[htbp]\centering\small
 % \caption{Colour keys per category}\label{tab:colours}
@@ -956,21 +967,16 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
 %% GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-bpmn}[2026/12/19 v1.0.2 BPMN 2.0 diagrams with TikZ]
-\RequirePackage{tikz}
-\RequirePackage{graphicx}
+\ProvidesPackage{modeltex-bpmn}[2026/12/20 v1.1.0 BPMN 2.0 diagrams over OMG DD 1.1 (modeltex-base)]
+\RequirePackage{modeltex-base}[2026/12/20]
 \newif\ifmodeltexbpmn@colors
 \DeclareOption{colors}{\modeltexbpmn@colorstrue}
 \DeclareOption{nocolors}{\modeltexbpmn@colorsfalse}
 \ProcessOptions\relax
 \usetikzlibrary{modeltex-bpmn}
 \ifmodeltexbpmn@colors\bpmnset{colors=true}\fi
-%% ---------- \bpmnfit: scale material down to a width, only if wider ----------
-\newsavebox\modeltexbpmn@fitbox
-\newcommand\bpmnfit[2][\linewidth]{%
-  \sbox\modeltexbpmn@fitbox{#2}%
-  \ifdim\wd\modeltexbpmn@fitbox>#1\relax\resizebox{#1}{!}{\usebox\modeltexbpmn@fitbox}%
-  \else\usebox\modeltexbpmn@fitbox\fi}
+%% ---------- \bpmnfit: delegates to \diagramfit from modeltex-base ----------
+\newcommand\bpmnfit[2][\linewidth]{\diagramfit[#1]{#2}}
 %% ---------- \includebpmn: reads .bpmn, .bpm and .xpdl while compiling ----------
 \pgfkeys{/bpmn/include/.cd,
   scale/.store in=\modeltexbpmn@i@scale,
@@ -1078,6 +1084,7 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
   node distance/.store in=\modeltexbpmn@dsl@gap,
   colors/.code={\bpmnset{colors=true}},
   nocolors/.code={\bpmnset{colors=false}},
+  monochrome/.code={\bpmnset{colors=false}\ModelTeXMonochrome},
   fit/.code={\modeltexbpmn@dsl@fittrue\if\relax\detokenize{#1}\relax\else\def\modeltexbpmn@dsl@fitwidth{#1}\fi},
   fit/.default={},
   max width/.code={\modeltexbpmn@dsl@fittrue\def\modeltexbpmn@dsl@fitwidth{#1}},
@@ -1525,9 +1532,90 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
   }
 \ExplSyntaxOff
 \tikzset{bpmn dsl/.style={execute at begin picture={\modeltexbpmn@dsl@haslastfalse\modeltexbpmn@dsl@activate}}}
+%% ---------- OMG DD 1.1 Registration (modeltex-base v0.6.4+) ----------
+\ModelTeXDeclareDiagramKind{bpmn/process}{}
+\ModelTeXDefineShapeCommand\BpmnStart{bpmn/start}{bpmn start event}
+\ModelTeXDefineShapeCommand\BpmnTask{bpmn/task}{bpmn task}
+\ModelTeXDefineShapeCommand\BpmnUserTask{bpmn/user-task}{bpmn user task}
+\ModelTeXDefineShapeCommand\BpmnServiceTask{bpmn/service-task}{bpmn service task}
+\ModelTeXDefineShapeCommand\BpmnXor{bpmn/xor}{bpmn exclusive gateway}
+\ModelTeXDefineShapeCommand\BpmnAnd{bpmn/and}{bpmn parallel gateway}
+\ModelTeXDefineShapeCommand\BpmnEnd{bpmn/end}{bpmn end event}
+\ModelTeXDefineShapeCommand\BpmnDataObject{bpmn/data-object}{bpmn data object}
+\ModelTeXDefineShapeCommand\BpmnDataStore{bpmn/data-store}{bpmn data store}
+\ModelTeXDefineConnectorCommand\BpmnSeqFlow{bpmn/sequence-flow}{bpmn sequence flow}
+\ModelTeXDefineConnectorCommand\BpmnMsgFlow{bpmn/message-flow}{bpmn message flow}
+\ModelTeXDefineConnectorCommand\BpmnAssoc{bpmn/association}{bpmn association}
 %    \end{modeltexmanualcode}
 % \iffalse
 %</package>
+%<*test>
+\documentclass{article}
+\usepackage{modeltex-bpmn}
+\ExplSyntaxOn
+\msg_new:nnn {bpmn-test} {failed} {#1}
+\cs_new_protected:Npn \__bpmn_test_assert:nn #1#2
+  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {bpmn-test}{failed}{Expected~'#2',~got~'#1'.}}}
+\NewDocumentCommand \BpmnTestAssertModel {m m}
+  {\__bpmn_test_assert:nn {\ModelTeXGetModelElement{#1}}{#2}}
+\NewDocumentCommand \BpmnTestExpectedErrors {}
+  {
+    \msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+    \msg_redirect_name:nnn {modeltex}{duplicate-id}{warning}
+  }
+\ExplSyntaxOff
+\begin{document}
+% 1. OMG DD 1.1: forward references, ports, model=, bounds=, waypoints=, ModelTeXSetStyle.
+\begingroup
+\ModelTeXSetStyle{bpmn/task}{fill=blue!8,draw=blue!60!black}
+\begin{modeltexdiagram}[kind=bpmn/process,name=Order Flow]
+  \ModelTeXModelElement{dom-t1}{Task}{Check Credit}
+  \BpmnSeqFlow{st.out}{t1.in}{}
+  \ModelTeXViewPort{st}{out}{east}
+  \ModelTeXViewPort{t1}{in}{west}
+  \BpmnStart[at={(0,0)}]{st}{}
+  \BpmnTask[model=dom-t1,bounds={3.5,0,2.8cm,1.3cm}]{t1}{Check Credit}
+  \BpmnEnd[at={(7.5,0)}]{en}{}
+  \BpmnSeqFlow[waypoints={(5.5,0.9)}]{t1.n}{en.n}{ok}
+  \ModelTeXViewAnnotation{\BpmnTestAssertModel{t1}{dom-t1}}
+\end{modeltexdiagram}
+\endgroup
+\typeout{BPMN TEST omgdd passed}
+
+% 2. Invalid view suppression.
+\begingroup
+\BpmnTestExpectedErrors
+\begin{modeltexdiagram}[kind=bpmn/process]
+  \BpmnTask[at={(0,0)}]{a}{A}
+  \BpmnTask[at={(4,0)}]{a}{Dup}
+  \BpmnSeqFlow{a}{missing}{bad}
+\end{modeltexdiagram}
+\endgroup
+\typeout{BPMN TEST invalid passed}
+
+% 3. Monochrome pure black-and-white print mode (both OMG DD and bpmndiagram DSL).
+\begin{modeltexdiagram}[kind=bpmn/process,monochrome]
+  \BpmnStart[at={(0,0)}]{s}{}
+  \BpmnUserTask[at={(3.2,0)}]{u}{Review}
+  \BpmnEnd[at={(6.4,0)}]{e}{}
+  \BpmnSeqFlow{s.e}{u.w}{}
+  \BpmnSeqFlow{u.e}{e.w}{}
+\end{modeltexdiagram}
+\begin{bpmndiagram}[monochrome,LR]
+  \start{s}
+  \task{t1}{Receive Order}
+  \finish{e}
+  \flow{s -> t1 -> e}
+\end{bpmndiagram}
+\typeout{BPMN TEST monochrome passed}
+
+% 4. Isolation across consecutive diagrams and plain TikZ.
+\begin{modeltexdiagram}[kind=bpmn/process]\BpmnTask{t}{First}\end{modeltexdiagram}
+\begin{modeltexdiagram}[kind=bpmn/process]\BpmnTask{t}{Second}\end{modeltexdiagram}
+\begin{tikzpicture}\node[draw] (t) {Plain TikZ};\end{tikzpicture}
+\typeout{BPMN TEST isolation passed}
+\end{document}
+%</test>
 % \fi
 % \section{Implementation of the \TikZ\ library}\label{sec:impl-lib}
 %
@@ -4875,8 +4963,9 @@ GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \generate{\file{modeltex-bpmn.sty}{\from{modeltex-bpmn.dtx}{package}}
           \file{tikzlibrarymodeltex-bpmn.code.tex}{\from{modeltex-bpmn.dtx}{library}}
           \file{modeltex-bpmn.lua}{\from{modeltex-bpmn.dtx}{lua}}
-          \file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}
-          \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}}
+          \file{modeltex-bpmn.bib}{\from{modeltex-bpmn.dtx}{bib}}
+          \file{modeltex-bpmn-tests.tex}{\from{modeltex-bpmn.dtx}{test}}}
+\IfFileExists{bpmn2tikz.py}{}{\generate{\file{bpmn2tikz.py}{\from{modeltex-bpmn.dtx}{converter}}}}
 \endbatchfile
 %    \end{modeltexmanualcode}
 % \iffalse
@@ -5118,6 +5207,24 @@ License: LPPL 1.3c. Author: Geraldo Xexeo (LUDES, PESC/COPPE/UFRJ).
 \draw[bpmn sequence flow] (c) -| (e);
 \end{tikzpicture}
 %</ex-colors>
+% \fi
+% \iffalse
+%<*ex-monochrome>
+\begin{modeltexdiagram}[kind=bpmn/process,name=bpmn-mono,monochrome]
+  \BpmnStart[at={(0,0)}]{s}{}
+  \BpmnUserTask[at={(2.4,0)}]{t1}{Review\\Request}
+  \BpmnXor[at={(5.0,0)}]{g1}{}
+  \BpmnServiceTask[at={(7.6,0.9)}]{t2}{Approve}
+  \BpmnTask[at={(7.6,-0.9)}]{t3}{Reject}
+  \BpmnEnd[at={(10.0,0)}]{e1}{}
+  \BpmnSeqFlow{s}{t1}{}
+  \BpmnSeqFlow{t1}{g1}{}
+  \BpmnSeqFlow{g1}{t2}{OK}
+  \BpmnSeqFlow{g1}{t3}{No}
+  \BpmnSeqFlow{t2}{e1}{}
+  \BpmnSeqFlow{t3}{e1}{}
+\end{modeltexdiagram}
+%</ex-monochrome>
 % \fi
 % \iffalse
 %<*ex-boundary>

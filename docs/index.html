@@ -468,6 +468,24 @@
 \end{tikzpicture}</code></pre></details>
         </figure>
         <figure class="shot">
+          <div class="art"><img src="ex-monochrome.png" alt="Pure black-and-white (monochrome)" loading="lazy"></div>
+          <div class="cap"><h3>Pure black-and-white (monochrome)</h3><p>Strict black-and-white OMG DD 1.1 diagram using <code>[monochrome]</code>: white background, black strokes and text, zero accent colours.</p></div>
+          <details><summary>Code</summary><pre><code>\begin{modeltexdiagram}[kind=bpmn/process,name=bpmn-mono,monochrome]
+  \BpmnStart[at={(0,0)}]{s}{}
+  \BpmnUserTask[at={(2.4,0)}]{t1}{Review\\Request}
+  \BpmnXor[at={(5.0,0)}]{g1}{}
+  \BpmnServiceTask[at={(7.6,0.9)}]{t2}{Approve}
+  \BpmnTask[at={(7.6,-0.9)}]{t3}{Reject}
+  \BpmnEnd[at={(10.0,0)}]{e1}{}
+  \BpmnSeqFlow{s}{t1}{}
+  \BpmnSeqFlow{t1}{g1}{}
+  \BpmnSeqFlow{g1}{t2}{OK}
+  \BpmnSeqFlow{g1}{t3}{No}
+  \BpmnSeqFlow{t2}{e1}{}
+  \BpmnSeqFlow{t3}{e1}{}
+\end{modeltexdiagram}</code></pre></details>
+        </figure>
+        <figure class="shot">
           <div class="art"><img src="ex-dsl.png" alt="Easy language" loading="lazy"></div>
           <div class="cap"><h3>Easy language</h3><p>The surface syntax: one line per flow, inline labels with pipes, automatic chaining.</p></div>
           <details><summary>Code</summary><pre><code>\begin{bpmndiagram}[LR, colors, fit]

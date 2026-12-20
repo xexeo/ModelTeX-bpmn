@@ -1,0 +1,61 @@
+\documentclass{article}
+\usepackage{modeltex-bpmn}
+\ExplSyntaxOn
+\msg_new:nnn {bpmn-test} {failed} {#1}
+\cs_new_protected:Npn \__bpmn_test_assert:nn #1#2
+  {\str_if_eq:eeF {#1}{#2}{\msg_fatal:nnn {bpmn-test}{failed}{Expected~'#2',~got~'#1'.}}}
+\NewDocumentCommand \BpmnTestAssertModel {m m}
+  {\__bpmn_test_assert:nn {\ModelTeXGetModelElement{#1}}{#2}}
+\NewDocumentCommand \BpmnTestExpectedErrors {}
+  {
+    \msg_redirect_name:nnn {modeltex}{unknown-endpoint}{warning}
+    \msg_redirect_name:nnn {modeltex}{duplicate-id}{warning}
+  }
+\ExplSyntaxOff
+\begin{document}
+\begingroup
+\ModelTeXSetStyle{bpmn/task}{fill=blue!8,draw=blue!60!black}
+\begin{modeltexdiagram}[kind=bpmn/process,name=Order Flow]
+  \ModelTeXModelElement{dom-t1}{Task}{Check Credit}
+  \BpmnSeqFlow{st.out}{t1.in}{}
+  \ModelTeXViewPort{st}{out}{east}
+  \ModelTeXViewPort{t1}{in}{west}
+  \BpmnStart[at={(0,0)}]{st}{}
+  \BpmnTask[model=dom-t1,bounds={3.5,0,2.8cm,1.3cm}]{t1}{Check Credit}
+  \BpmnEnd[at={(7.5,0)}]{en}{}
+  \BpmnSeqFlow[waypoints={(5.5,0.9)}]{t1.n}{en.n}{ok}
+  \ModelTeXViewAnnotation{\BpmnTestAssertModel{t1}{dom-t1}}
+\end{modeltexdiagram}
+\endgroup
+\typeout{BPMN TEST omgdd passed}
+
+\begingroup
+\BpmnTestExpectedErrors
+\begin{modeltexdiagram}[kind=bpmn/process]
+  \BpmnTask[at={(0,0)}]{a}{A}
+  \BpmnTask[at={(4,0)}]{a}{Dup}
+  \BpmnSeqFlow{a}{missing}{bad}
+\end{modeltexdiagram}
+\endgroup
+\typeout{BPMN TEST invalid passed}
+
+\begin{modeltexdiagram}[kind=bpmn/process,monochrome]
+  \BpmnStart[at={(0,0)}]{s}{}
+  \BpmnUserTask[at={(3.2,0)}]{u}{Review}
+  \BpmnEnd[at={(6.4,0)}]{e}{}
+  \BpmnSeqFlow{s.e}{u.w}{}
+  \BpmnSeqFlow{u.e}{e.w}{}
+\end{modeltexdiagram}
+\begin{bpmndiagram}[monochrome,LR]
+  \start{s}
+  \task{t1}{Receive Order}
+  \finish{e}
+  \flow{s -> t1 -> e}
+\end{bpmndiagram}
+\typeout{BPMN TEST monochrome passed}
+
+\begin{modeltexdiagram}[kind=bpmn/process]\BpmnTask{t}{First}\end{modeltexdiagram}
+\begin{modeltexdiagram}[kind=bpmn/process]\BpmnTask{t}{Second}\end{modeltexdiagram}
+\begin{tikzpicture}\node[draw] (t) {Plain TikZ};\end{tikzpicture}
+\typeout{BPMN TEST isolation passed}
+\end{document}

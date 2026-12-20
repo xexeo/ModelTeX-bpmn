@@ -3,21 +3,16 @@
 %% Distributed under the LaTeX Project Public License, version 1.3c or later.
 %% GENERATED FILE: do not edit; change modeltex-bpmn.dtx instead.
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{modeltex-bpmn}[2026/12/19 v1.0.2 BPMN 2.0 diagrams with TikZ]
-\RequirePackage{tikz}
-\RequirePackage{graphicx}
+\ProvidesPackage{modeltex-bpmn}[2026/12/20 v1.1.0 BPMN 2.0 diagrams over OMG DD 1.1 (modeltex-base)]
+\RequirePackage{modeltex-base}[2026/12/20]
 \newif\ifmodeltexbpmn@colors
 \DeclareOption{colors}{\modeltexbpmn@colorstrue}
 \DeclareOption{nocolors}{\modeltexbpmn@colorsfalse}
 \ProcessOptions\relax
 \usetikzlibrary{modeltex-bpmn}
 \ifmodeltexbpmn@colors\bpmnset{colors=true}\fi
-%% ---------- \bpmnfit: scale material down to a width, only if wider ----------
-\newsavebox\modeltexbpmn@fitbox
-\newcommand\bpmnfit[2][\linewidth]{%
-  \sbox\modeltexbpmn@fitbox{#2}%
-  \ifdim\wd\modeltexbpmn@fitbox>#1\relax\resizebox{#1}{!}{\usebox\modeltexbpmn@fitbox}%
-  \else\usebox\modeltexbpmn@fitbox\fi}
+%% ---------- \bpmnfit: delegates to \diagramfit from modeltex-base ----------
+\newcommand\bpmnfit[2][\linewidth]{\diagramfit[#1]{#2}}
 %% ---------- \includebpmn: reads .bpmn, .bpm and .xpdl while compiling ----------
 \pgfkeys{/bpmn/include/.cd,
   scale/.store in=\modeltexbpmn@i@scale,
@@ -109,6 +104,7 @@
   node distance/.store in=\modeltexbpmn@dsl@gap,
   colors/.code={\bpmnset{colors=true}},
   nocolors/.code={\bpmnset{colors=false}},
+  monochrome/.code={\bpmnset{colors=false}\ModelTeXMonochrome},
   fit/.code={\modeltexbpmn@dsl@fittrue\if\relax\detokenize{#1}\relax\else\def\modeltexbpmn@dsl@fitwidth{#1}\fi},
   fit/.default={},
   max width/.code={\modeltexbpmn@dsl@fittrue\def\modeltexbpmn@dsl@fitwidth{#1}},
@@ -555,3 +551,17 @@
   }
 \ExplSyntaxOff
 \tikzset{bpmn dsl/.style={execute at begin picture={\modeltexbpmn@dsl@haslastfalse\modeltexbpmn@dsl@activate}}}
+%% ---------- OMG DD 1.1 Registration (modeltex-base v0.6.4+) ----------
+\ModelTeXDeclareDiagramKind{bpmn/process}{}
+\ModelTeXDefineShapeCommand\BpmnStart{bpmn/start}{bpmn start event}
+\ModelTeXDefineShapeCommand\BpmnTask{bpmn/task}{bpmn task}
+\ModelTeXDefineShapeCommand\BpmnUserTask{bpmn/user-task}{bpmn user task}
+\ModelTeXDefineShapeCommand\BpmnServiceTask{bpmn/service-task}{bpmn service task}
+\ModelTeXDefineShapeCommand\BpmnXor{bpmn/xor}{bpmn exclusive gateway}
+\ModelTeXDefineShapeCommand\BpmnAnd{bpmn/and}{bpmn parallel gateway}
+\ModelTeXDefineShapeCommand\BpmnEnd{bpmn/end}{bpmn end event}
+\ModelTeXDefineShapeCommand\BpmnDataObject{bpmn/data-object}{bpmn data object}
+\ModelTeXDefineShapeCommand\BpmnDataStore{bpmn/data-store}{bpmn data store}
+\ModelTeXDefineConnectorCommand\BpmnSeqFlow{bpmn/sequence-flow}{bpmn sequence flow}
+\ModelTeXDefineConnectorCommand\BpmnMsgFlow{bpmn/message-flow}{bpmn message flow}
+\ModelTeXDefineConnectorCommand\BpmnAssoc{bpmn/association}{bpmn association}
