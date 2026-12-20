@@ -309,6 +309,12 @@
     .shot summary { cursor:pointer; font-size:.85rem; font-weight:600; color:var(--ink,#16474d); padding:6px 0; }
     .shot pre { background:#0e3136; color:#e8f1f2; border-radius:8px; padding:12px 14px; font-size:.78rem; line-height:1.5; overflow:auto; max-height:320px; margin-top:6px; }
     .shot pre code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+.lang-switch { display:inline-flex; gap:4px; border-radius:999px; padding:2px; background:#edf1f7; white-space:nowrap; }
+.lang-switch a { padding:4px 9px; border-radius:999px; }
+.lang-switch a[aria-current="page"] { background:#1b2540; color:white; }
+.flag { display:inline-block; margin-right:4px; }
+.flag-us::before { content:"🇺🇸"; }
+.flag-br::before { content:"🇧🇷"; }
   </style>
 </head>
 <body>
@@ -324,6 +330,7 @@
         <a href="#docs">Documentação</a>
         <a href="#faq">FAQ</a>
         <a href="https://github.com/xexeo/ModelTeX-bpmn" target="_blank" rel="noopener">GitHub</a>
+        <span class="lang-switch" aria-label="Idioma"><a href="../"><span class="flag flag-us" aria-hidden="true"></span>EN</a><a href="./" aria-current="page"><span class="flag flag-br" aria-hidden="true"></span>PT-BR</a></span>
       </nav>
     </div>
   </header>
@@ -336,17 +343,19 @@
         <p class="lead">
           Desenhe modelos de processo e de colaboração com qualidade de publicação: raias, os 13 gatilhos de evento, gateways, eventos de borda, verificações automáticas e importação direta de <code>.bpmn</code> / <code>.bpm</code> no LuaLaTeX.
         </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-bpmn">GitHub</a>
+          <a class="btn btn-secondary" href="../modeltex-bpmn.pdf">Manual</a>
+          <a class="btn btn-secondary" href="../modeltex-bpmn-quickref.pdf">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
         <div class="badges">
           <span class="badge">v1.0</span>
           <span class="badge">BPMN 2.0.2</span>
           <span class="badge">LuaLaTeX · pdfLaTeX</span>
           <span class="badge amber">LPPL 1.3c+</span>
         </div>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="../modeltex-bpmn.pdf">Manual completo (PDF)</a>
-          <a class="btn btn-secondary" href="../modeltex-bpmn-quickref.pdf">Referência rápida (PDF)</a>
-          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-bpmn" target="_blank" rel="noopener">Ver no GitHub</a>
-        </div>
+
       </div>
     </section>
 
